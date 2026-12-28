@@ -12,7 +12,13 @@ const reviews = z.object({
   started: z.string(),
   method: z.string(),
   turns: z
-    .array(z.object({ number: z.number(), passed: z.boolean(), reason: z.string().min(1) }))
+    .array(
+      z.object({
+        number: z.number(),
+        passed: z.boolean(),
+        reason: z.string().min(1),
+      }),
+    )
     .min(1)
     .max(tasks.length),
 });
@@ -21,8 +27,17 @@ interface LogLine {
   event: string;
   data: Record<string, unknown>;
 }
-type Usage = { prompt_tokens: number; completion_tokens: number; total_tokens: number };
-type ModelReply = { proposal?: Proposal; visible?: string; model: string; usage?: Usage };
+type Usage = {
+  prompt_tokens: number;
+  completion_tokens: number;
+  total_tokens: number;
+};
+type ModelReply = {
+  proposal?: Proposal;
+  visible?: string;
+  model: string;
+  usage?: Usage;
+};
 
 // A snapshot can end during a write. Only the unfinished last line can be
 // discarded. Invalid complete lines always fail the export.
@@ -48,6 +63,7 @@ export function readRun(
     model: string;
     thinking: string;
     providerModel?: string;
+    protocol?: string;
     loops: number | null;
     partial?: boolean;
     cases?: number[];
@@ -63,6 +79,7 @@ export function readRun(
     assert.deepEqual(records.find((r) => r.event === "live.settings")?.data, {
       backend: gpu.model,
       thinking: gpu.thinking,
+      ...(gpu.protocol ? { protocol: gpu.protocol } : {}),
       ...(gpu.loops ? { loops: gpu.loops } : {}),
     });
   }
@@ -111,28 +128,46 @@ export function readRun(
     assert.equal(requests.length, replies.length);
     const stages = requests.map((r) => (r.data.observation as { stage?: string }).stage);
     const conversation = stages[0] === "plan";
-    if (conversation)
+    const cascade = gpu?.protocol === "cascade-v2" || gpu?.protocol === "cascade-v3";
+    if (cascade) {
+      assert(/^plan(,continue)?(,answer){0,2}$/.test(stages.join(",")));
+      const answers = stages.filter((s) => s === "answer").length;
+      if (answers === 2) {
+        assert((requests.at(-1)!.data.observation as { retry?: boolean }).retry);
+        assert(!replies.at(-2)!.proposal);
+      }
+    } else if (conversation)
       assert(
         ["plan", "plan,continue", "plan,answer", "plan,continue,answer"].includes(stages.join(",")),
       );
     else assert.equal(replies.length, gpu && get("actor.inspect") ? 2 : 1);
     const cells = trace.filter((r) => r.event === "cell.start");
     const usage = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
+    let nextCell = 0;
     for (const [j, response] of replies.entries()) {
       const request = requests[j]!.data;
       assert.equal(request.mode, gpu?.model ?? "inkling");
-      const observation = request.observation as { question: string; finalCell?: boolean };
+      const observation = request.observation as {
+        question: string;
+        finalCell?: boolean;
+      };
       assert.equal(observation.question, question);
       if (j && !conversation) assert.equal(observation.finalCell, true);
       if (gpu) assert.equal(response.model, gpu.providerModel ?? gpu.model);
       else assert.match(response.model, /^thinkingmachines\/Inkling-2-Mini:/);
-      if (stages[j] === "answer") assert(!response.proposal?.code && !cells[j]);
+      if (cascade) {
+        // A malformed preflight reply gets a format correction without running a cell.
+        if (stages[j] === "answer") assert(!response.proposal?.code);
+        else if (response.proposal)
+          assert.equal(response.proposal.code, cells[nextCell++]?.data.code);
+      } else if (stages[j] === "answer") assert(!response.proposal?.code && !cells[j]);
       else if (!(conversation && j && response.proposal?.again))
         assert.equal(response.proposal?.code, cells[j]?.data.code);
       usage.prompt_tokens += response.usage?.prompt_tokens ?? 0;
       usage.completion_tokens += response.usage?.completion_tokens ?? 0;
       usage.total_tokens += response.usage?.total_tokens ?? 0;
     }
+    if (cascade) assert.equal(nextCell, cells.length);
     inputs += usage.prompt_tokens;
     outputs += usage.completion_tokens;
     const proposals = replies.filter((r, i) => stages[i] !== "answer");

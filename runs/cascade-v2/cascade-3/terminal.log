@@ -1,0 +1,21 @@
+Live campaign log logs/2026-12-28T13-11-19.091Z-e2e2773a.jsonl
+1 Base camp r0 observation
+2 Fog on the ridge r1 UPDATED
+3 The rock face r2 COLLISION
+4 A small cache r3 CREATED
+5 Collect the wick r4 MOVED MOVED ARRIVED PICKED_UP
+6 A glint in the fog r4 observation
+7 The brass key r5 MOVED MOVED ARRIVED PICKED_UP
+8 Pack check r5 observation
+9 West approach r5 ValueError
+10 Test the lock r6 MOVED
+11 Open the pass r6 Incomplete cascade-3 response
+12 Through the ridge r6 observation
+13 A second errand r7 CREATED CREATED
+14 Beacon approach r7 No walkable route to (9,1).
+15 First light r7 No walkable route to (5,3).
+16 A change of plans r7 TypeScript cell failed: ReferenceError: 'north' is not defined
+17 The ranger’s parcel r7 Only travel to the item and pick it up. End the turn at pickup.
+18 Homeward r7 No walkable route to (9,5).
+19 Hand over the parcel r7 No walkable route to (9,5).
+20 Field report r7 observation

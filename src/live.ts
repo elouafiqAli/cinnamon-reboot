@@ -10,7 +10,8 @@ import { tasks } from "./tasks.ts";
 // No expected outcomes, reference cells or scripted advice are passed to the advisor.
 const backend = process.env.GRID_MODEL ?? "inkling";
 const hosted = backend === "inkling" || backend === "inkling-small";
-if (!hosted && !["neutrino-2", "dory", "cascade-3"].includes(backend)) throw Error("Unsupported model");
+if (!hosted && !["neutrino-2", "dory", "cascade-3"].includes(backend))
+  throw Error("Unsupported model");
 if (hosted && !process.env.THINKER_API_KEY && !process.env.TINKER_API_KEY) {
   throw Error("Inkling credentials are required for the live expedition.");
 }
@@ -18,7 +19,11 @@ if (!hosted && !["on", "off"].includes(process.env.GRID_THINKING ?? ""))
   throw Error("Set GRID_THINKING to on or off");
 if (backend === "dory" && !["1", "2", "3", "4"].includes(process.env.DORY_LOOPS ?? ""))
   throw Error("Set the Dory server loop count");
+const protocol = process.env.GRID_PROTOCOL;
+if (protocol && (backend !== "cascade-3" || !["cascade-v2", "cascade-v3"].includes(protocol)))
+  throw Error("Unsupported agent protocol for this model");
 log("live.settings", {
+  protocol,
   backend,
   thinking: hosted ? "minimal" : process.env.GRID_THINKING,
   loops: backend === "dory" ? Number(process.env.DORY_LOOPS) : undefined,
@@ -34,7 +39,13 @@ try {
   let before = await grid.observe();
   for (const [index, { question, title, expected }] of tasks.entries()) {
     const number = index + 1;
-    log("turn.start", { number, question, title, expected, memory: actor.memory });
+    log("turn.start", {
+      number,
+      question,
+      title,
+      expected,
+      memory: actor.memory,
+    });
 
     let receipt, error;
     try {
@@ -48,7 +59,14 @@ try {
     }
     const world = await grid.observe();
     const verified = isDeepStrictEqual(receipt?.world ?? before, world);
-    log("turn.end", { number, before, world, verified, memory: actor.memory, error });
+    log("turn.end", {
+      number,
+      before,
+      world,
+      verified,
+      memory: actor.memory,
+      error,
+    });
     before = world;
     const summary = error ?? (receipt?.events.map((e) => e.outcome).join(" ") || "observation");
     console.log(number, title, "r" + world.revision, summary.slice(0, 160));

@@ -1,4 +1,5 @@
 """Run a single Cascade 3 thinking campaign on an existing CUDA GPU."""
+import argparse
 import json
 import os
 import re
@@ -16,7 +17,17 @@ DIGEST = "82900b52e767786fe6511b198df0c92202a45fbec642801479dcbc16b4f69537"
 
 def main():
     os.umask(0o077)
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "logs" / ("cascade-" + str(int(time.time())))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", nargs="?", type=Path, default=ROOT / "logs" / ("cascade-" + str(int(time.time()))))
+    parser.add_argument("--original", action="store_true", help="Run the original advisor instead of v3")
+    parser.add_argument("--v2", action="store_true", help="Run the first redesign without v3 corrections")
+    parser.add_argument("--receipts", type=Path, help="Run a separate speech test using the original log")
+    opts = parser.parse_args()
+    if opts.original and opts.v2:
+        parser.error("Select only one protocol.")
+    if opts.receipts and not opts.v2:
+        parser.error("The frozen reporting test requires v2.")
+    target = opts.target
     folder = target / "cascade-3"
     name = gpu("name")
     if len(name.splitlines()) != 1:
@@ -33,6 +44,9 @@ def main():
         gpu=name, driver=gpu("driver_version"), checkpoint=CHECKPOINT, revision=REVISION,
         sha256=DIGEST, runtime="llama.cpp b13749", quantization="Q8_0",
     )
+    if not opts.original:
+        version = "v2" if opts.v2 else "v3"
+        config.update(protocol=f"cascade-{version}", name=f"Cascade 3 · Nooa {version} · Q8_0 · thinking on")
     args = [str(server), "-m", str(CACHE / "cascade.gguf"), "--alias", PROVIDER, "-lv", "4",
             "--host", LOCAL, "--port", str(PORT), "--parallel", "1", "-ngl", "999",
             "--ctx-size", str(config["context"]), "--flash-attn", "on", "--no-context-shift",
@@ -53,7 +67,15 @@ def main():
         print("Starting", PROVIDER, name, used, "MiB", flush=True)
         config["seconds"] = campaign(folder, config, deadline)
         path.write_text(json.dumps(config, indent=2) + "\n")
-        print("Finished", config["seconds"], "seconds", flush=True)
+        print("Campaign", config["seconds"], "seconds", flush=True)
+        if opts.receipts:
+            import subprocess
+            env.update(GRID_MODEL=config["model"], GRID_THINKING=config["thinking"],
+                       GRID_PROTOCOL=config["protocol"])
+            subprocess.run([sys.executable, str(ROOT / "gpu/cascade_receipts.py"),
+                            str(opts.receipts), str(folder / "frozen.jsonl")],
+                           check=True, env=env, timeout=max(1, deadline-time.monotonic()))
+        print("Finished", flush=True)
 
 
 if __name__ == "__main__":

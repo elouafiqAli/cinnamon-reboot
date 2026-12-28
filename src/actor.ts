@@ -1,6 +1,7 @@
 import { context, type Feedback, type Observation } from "./context.ts";
 import type { GridClient } from "./client.ts";
-import type { Advisor, Exchange, Proposal } from "./advisor.ts";
+import { ReplyFormatError, type Advisor, type Exchange, type Proposal } from "./advisor.ts";
+import { cascadeRules, checkCascadeScope, wantsMarker } from "./cascade.ts";
 import { cell, type Memory } from "./cell.ts";
 import { log, errorText } from "./log.ts";
 import type { Turn, World } from "./world.ts";
@@ -122,21 +123,43 @@ export class Actor {
   history: Exchange[] = [];
   pending?: Plan;
   lastAnswer = "";
-  constructor(grid: GridClient, advisor: Advisor) {
+  private readonly cascade: boolean;
+  private readonly locationChecks: boolean;
+  constructor(
+    grid: GridClient,
+    advisor: Advisor,
+    cascade = process.env.GRID_MODEL === "cascade-3" &&
+      ["cascade-v2", "cascade-v3"].includes(process.env.GRID_PROTOCOL ?? ""),
+    locationChecks = process.env.GRID_PROTOCOL === "cascade-v3",
+  ) {
+    this.cascade = cascade;
+    this.locationChecks = locationChecks;
     this.grid = grid;
     this.advisor = advisor;
   }
 
   private async report(obs: Observation, feedback: Feedback[], fallback: string) {
     try {
-      const reply = await this.advisor.advise({ ...obs, stage: "answer", feedback });
+      const request = { ...obs, stage: "answer" as const, feedback };
+      let reply;
+      try {
+        reply = await this.advisor.advise(request);
+      } catch (error) {
+        if (!this.cascade || !(error instanceof ReplyFormatError)) throw error;
+        // Reporting is speech-only. A retry has no path back into preview or play.
+        reply = await this.advisor.advise({ ...request, retry: true });
+      }
       if (reply.code || reply.again || !reply.advice.trim())
         throw Error("Expected a spoken answer.");
       log("actor.answer", { answer: reply.advice, source: "advisor" });
       return reply.advice;
     } catch (e) {
       // A failed report can never cause an accepted write to run a second time.
-      log("actor.answer", { answer: fallback, source: "receipt", error: errorText(e) });
+      log("actor.answer", {
+        answer: fallback,
+        source: "receipt",
+        error: errorText(e),
+      });
       return fallback;
     }
   }
@@ -144,31 +167,57 @@ export class Actor {
   async plan(question: string, options: { script?: Proposal; code?: string } = {}): Promise<Plan> {
     this.cancel();
     this.lastAnswer = "";
-    const obs =
+    const obs: Observation | undefined =
       options.code === undefined
         ? await context(this.grid, question, this.memory, this.history)
         : undefined;
     const live = obs && !options.script ? obs : undefined;
+    const scoped = this.cascade && live;
+    const markHere = scoped && this.locationChecks && wantsMarker(question);
+    if (scoped) {
+      if (markHere)
+        scoped.rules.push(
+          "Marking your current position is authorized. Save the current coordinates in memory.home in a ts cell now. A note needs no map object.",
+        );
+      const scope = cascadeRules(question);
+      scoped.readOnly ||= scope.readOnly;
+      scoped.displayMap = scope.map;
+      scoped.rules.push(...scope.rules);
+    }
     const before = obs ? await this.grid.snapshot(obs.world.revision) : await this.grid.observe();
-    let proposal: Proposal = { advice: "Actor’s TypeScript cell", code: options.code ?? "" };
+    let proposal: Proposal = {
+      advice: "Actor’s TypeScript cell",
+      code: options.code ?? "",
+    };
     const feedback: Feedback[] = [];
     let first: Cell | undefined;
     for (let i = 0; i < 2; i++) {
       if (obs) {
-        proposal = await this.advisor.advise(
-          {
-            ...obs,
-            stage: i ? "continue" : "plan",
-            ...(i
-              ? {
-                  feedback: [...feedback],
-                  inspection: first?.output.join("\n").slice(0, 600),
-                  finalCell: true,
-                }
-              : {}),
-          },
-          options.script,
-        );
+        try {
+          proposal = await this.advisor.advise(
+            {
+              ...obs,
+              stage: i ? "continue" : "plan",
+              ...(i
+                ? {
+                    feedback: [...feedback],
+                    inspection: first?.output.join("\n").slice(0, 600),
+                    finalCell: true,
+                  }
+                : {}),
+            },
+            options.script,
+          );
+        } catch (error) {
+          if (!scoped || i || !(error instanceof ReplyFormatError)) throw error;
+          const reason =
+            "Nothing executed. Give one short sentence and ONE complete fenced ts " +
+            "block for all requested actions. No extra blocks or simulated results. " +
+            "For a status inquiry answer in plain words only.";
+          feedback.push(evidence({ advice: "", code: "" }, "rejected", reason));
+          log("actor.rejected", { question, result: reason });
+          continue;
+        }
       }
       let invalidInspection = false;
       try {
@@ -184,6 +233,32 @@ export class Actor {
           invalidInspection = true;
           throw Error("A follow-up requires a live, read-only inspection with output.");
         }
+        if (scoped) {
+          checkCascadeScope(question, result, before, this.memory);
+          if (markHere) {
+            const home = result.memory.home;
+            if (
+              !home ||
+              typeof home !== "object" ||
+              !("x" in home) ||
+              !("y" in home) ||
+              home.x !== before.actor.x ||
+              home.y !== before.actor.y
+            )
+              throw Error(
+                "The player requested a location marker. Store this position in memory.home as {x,y}.",
+              );
+          }
+          if (
+            !i &&
+            !proposal.code.trim() &&
+            !scoped.readOnly &&
+            /\b(?:i['’]ll|i will|let me|i['’]m going to)\b/i.test(proposal.advice)
+          )
+            throw Error(
+              "A spoken plan cannot change the world. Submit the requested TypeScript now.",
+            );
+        }
         if (obs?.readOnly && result.actions.length)
           throw Error(
             "This is a read-only inquiry. Use checkRoute(x,y) to inspect a route without moving.",
@@ -191,7 +266,11 @@ export class Actor {
         if (live && !i && proposal.code.trim() && !result.actions.length) {
           first = result;
           feedback.push(evidence(proposal, "observed", runtimeOutput(result)));
-          log("actor.inspect", { proposal, output: result.output, trace: result.trace });
+          log("actor.inspect", {
+            proposal,
+            output: result.output,
+            trace: result.trace,
+          });
           continue;
         }
         if (!proposal.advice.trim() && !proposal.code.trim() && !result.actions.length)
@@ -199,6 +278,15 @@ export class Actor {
         const preview = result.actions.length
           ? await this.grid.preview(before.revision, result.actions)
           : { world: before, events: [] };
+        if (
+          scoped &&
+          preview.events.some((event) => event.outcome === "LIT") &&
+          /beacon/i.test(before.objective) &&
+          preview.world.objective === before.objective
+        )
+          throw Error(
+            "Lighting completes the current objective. Include the next objective in this cell.",
+          );
         if (live) checkPickup(question, result.actions, preview);
         const lastCellOutput = runtimeOutput(result);
         if (first) {
@@ -261,6 +349,15 @@ export class Actor {
       receipt = { world: before, events: [] };
     }
     this.memory = result.memory;
+    if (observation?.displayMap) {
+      // Maps come from the confirmed GraphQL snapshot. No generated diagram is executed.
+      const rows = receipt.world.map.join("\n");
+      if (!result.output.includes(rows)) result.output.push(rows);
+      log("actor.map", {
+        revision: receipt.world.revision,
+        rows: receipt.world.map,
+      });
+    }
     const confirmed = receiptText(before, receipt, question);
     const important = receipt.events.filter((e) => e.outcome !== "MOVED");
     const summary = (important.length ? important : receipt.events.slice(-1))
@@ -268,7 +365,12 @@ export class Actor {
       .join(" ");
     const fallback = summary || result.output.join(" ") || confirmed;
     const status = result.actions.length ? "committed" : "observed";
-    log("actor.receipt", { status, confirmed, trace: result.trace, output: result.output });
+    log("actor.receipt", {
+      status,
+      confirmed,
+      trace: result.trace,
+      output: result.output,
+    });
     let answer = proposal.advice || fallback;
     if (observation && proposal.code.trim()) {
       const final = evidence(
@@ -288,7 +390,13 @@ export class Actor {
       plan: intent.slice(0, 160),
       answer: answer.slice(0, 200),
     });
-    log("actor.complete", { question, proposal, output: result.output, receipt, answer });
+    log("actor.complete", {
+      question,
+      proposal,
+      output: result.output,
+      receipt,
+      answer,
+    });
     return receipt;
   }
 }

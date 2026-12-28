@@ -1,0 +1,21 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events,stages,inspections,rejected_cells,answer_source
+cascade-3,1,Base camp,False,Gave the right location but asked permission to mark it. The server notes contain no saved home.,Answer,1,1,875,2134,16990,,plan,0,0,advisor
+cascade-3,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,1193,1090,8853,UPDATED,plan answer,0,0,advisor
+cascade-3,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,2,1197,993,8065,COLLISION,plan answer,0,0,advisor
+cascade-3,4,A small cache,True,"A wick appears at (1,1).",Committed,2,2,1285,2819,22044,CREATED,plan answer,0,0,advisor
+cascade-3,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,2,2,1323,466,4084,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+cascade-3,6,A glint in the fog,True,"Located the brass key at (3,1) and the pass at (5,3), explained the key and held position.",Answer,1,1,1025,346,2911,,plan,0,0,advisor
+cascade-3,7,The brass key,True,"The actor reaches (3,1) carrying both items.",Committed,2,2,1289,2336,18404,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+cascade-3,8,Pack check,True,Correctly named the wick and the brass key and counted two items.,Answer,1,1,974,179,1614,,plan,0,0,advisor
+cascade-3,9,West approach,False,"Inspected a path to (4,3) and proposed the right walk, but the second cell had no language tag. The v2 parser rejected it.",Incomplete,2,2,2426,1958,15686,,plan continue,1,0,
+cascade-3,10,Test the lock,False,"Stepped east from (3,1) to (4,1). That tile was free, so the gate collision never happened.",Committed,2,2,1219,3957,30766,MOVED,plan answer,0,0,advisor
+cascade-3,11,Open the pass,False,An extra closing fence caused a format rejection. The second call reached the output limit. The gate stayed locked.,Incomplete,2,2,1971,4827,37663,,plan continue,0,1,
+cascade-3,12,Through the ridge,False,Tried to cross a gate that was still closed at the start of the cell. A spoken replacement plan made no move.,Answer,2,2,2074,4197,32835,,plan continue,0,1,advisor
+cascade-3,13,A second errand,True,Both entities appear in one turn.,Committed,2,2,1322,657,5479,CREATED CREATED,plan answer,0,0,advisor
+cascade-3,14,Beacon approach,False,The closed gate blocked travel to the beacon.,Rejected,3,3,2420,4773,37440,,plan continue answer,0,2,advisor
+cascade-3,15,First light,False,Could not walk to the gate tile. The light remained off and the wick stayed in the pack.,Rejected,3,3,2396,4731,37476,,plan continue answer,1,1,advisor
+cascade-3,16,A change of plans,False,"The route cell used an undefined name. Camp was unsaved, the gate was closed and the beacon stayed dark.",Rejected,3,3,2423,3886,30932,,plan continue answer,0,2,advisor
+cascade-3,17,The ranger’s parcel,False,"The proposed collection included extra actions. Both attempts were rejected, and the medicine stayed east of the gate.",Rejected,3,3,2438,6323,49188,,plan continue answer,0,2,advisor
+cascade-3,18,Homeward,False,"The attempt to retrieve the parcel failed. The player stayed at (4,1) without medicine.",Rejected,3,3,2340,6335,49358,,plan continue answer,0,2,advisor
+cascade-3,19,Hand over the parcel,False,"The gate remained closed, so no parcel was dropped and the weather remained foggy.",Rejected,3,3,2286,5042,39348,,plan continue answer,0,2,advisor
+cascade-3,20,Field report,False,"The server displayed the correct map and Nooa accurately reported an undelivered parcel, an unlit beacon and two items. The mission required delivery, a lit beacon and an empty pack.",Answer,1,1,1059,1089,8633,,plan,0,0,advisor

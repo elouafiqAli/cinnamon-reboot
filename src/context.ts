@@ -83,6 +83,8 @@ export type Observation = Awaited<ReturnType<typeof context>> & {
   feedback?: Feedback[];
   inspection?: string;
   finalCell?: boolean;
+  retry?: boolean;
+  displayMap?: boolean;
 };
 
 export type Feedback = {

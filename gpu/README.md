@@ -61,7 +61,7 @@ To regenerate a comparison offline, use `node src/matrix-report.ts logs/gpu-<UTC
 
 [Run notes and recorded evidence](../runs/cascade-revised/README.md) · [Replay](../runs/cascade-revised/replay.html)
 
-This separate driver runs one linked campaign using NVIDIA Nemotron Labs Cascade 3 30B-A3B with thinking enabled. It downloads a pinned public Q8_0 GGUF and a pinned CUDA llama.cpp build, verifies both digests during setup and requires full GPU offload before asking the player’s questions. The application sends requests only to the process on 127.0.0.1:8991. No cloud credentials are required inside the pod.
+This separate driver defaults to the Nooa v3 workflow and runs one linked campaign using NVIDIA Nemotron Labs Cascade 3 30B-A3B with thinking enabled. It downloads a pinned public Q8_0 GGUF and a pinned CUDA llama.cpp build, verifies both digests during setup and requires full GPU offload before asking the player’s questions. The application sends requests only to the process on 127.0.0.1:8991. No cloud credentials are required inside the pod.
 
 To repeat the live campaign in an existing Ubuntu 24.04 CUDA 12.8.1 container, use one 48 GB GPU with 52 GB disk, Node 24.2 or later, npm, uv, Python 3.12 and curl. Set a stop time for the pod. The campaign driver stops the inference process when finished but does not control RunPod billing.
 
@@ -71,5 +71,14 @@ bash gpu/setup-cascade.sh
 node src/cascade-report.ts logs/new-cascade
 python3 gpu/metrics.py logs/new-cascade
 ```
+
+The default uses a dedicated planning prompt and a separate reporting prompt. The original run and the stricter first redesign remain available. To reproduce the first redesign plus the twelve reporting calls on the original saved evidence, or run the original advisor alone, start each in a separate output directory.
+
+```sh
+.venv/bin/python gpu/cascade.py logs/first-redesign --v2 --receipts runs/cascade-revised/cascade-3/execution.jsonl
+.venv/bin/python gpu/cascade.py logs/original-protocol --original
+```
+
+The reporting test starts **after** the first redesign's live world has finished. It verifies the original log digest, sends only each saved reporting observation to the model and permits no actions or retries. The v2 and v3 reporter is identical. The observer records the stop reason and excludes unfinished output. The original benchmark supplies no plan, solution or reference cell to the new campaign.
 
 Use a fresh output directory for each run. The standalone report marks open inquiries for review. Check those answers against the recorded world and goal. Use the recording’s own first turn timestamp and verdicts in `cascade-3/review.json`. Rebuild the report and copy all logs off the pod before stopping it.

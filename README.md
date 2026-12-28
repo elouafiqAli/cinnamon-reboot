@@ -2,9 +2,9 @@
 
 In Griswold, a fogbound mountain pass separates camp from a signal beacon. The player is the **actor**. **Nooa**, a qilin built on NVIDIA’s NOOA framework, is the advisor. Nooa sees a compact observation and can answer directly or propose TypeScript. The actor sees the proposed actions and the server’s preview before deciding whether to move.
 
-Start with the [comparison of all nine revised runs](runs/compare.html) or the [Thinking Machines replay](runs/inkling-revised/replay.html). The [Inkling 2 Mini and Small results](runs/inkling-revised/README.md) document the observations, scores and the map parsing issue found during the experiment.
+Start with the [comparison of all eleven runs](runs/compare.html) or the [Thinking Machines replay](runs/inkling-revised/replay.html). The [Inkling 2 Mini and Small results](runs/inkling-revised/README.md) document the observations, scores and the map parsing issue found during the experiment.
 
-The [NVIDIA Cascade 3 replay](runs/cascade-revised/replay.html) shows all 20 turns. Read the [GPU run notes](runs/cascade-revised/README.md) and [Inkling Small diagnosis](runs/inkling-revised/diagnosis.md) for the reasons behind the scores.
+[Compare the three Nooa variants on NVIDIA Cascade 3](runs/cascade-compare.html). Each uses a fresh world. The [latest run](runs/cascade-v3/README.md), [first redesign](runs/cascade-v2/README.md) and [original](runs/cascade-revised/README.md) include recorded conversations, TypeScript, execution logs and grades. The [speech check](runs/cascade-v2/receipts.html) isolates the response prompt using the same twelve outcomes. The [comparison CSV](runs/comparison.csv) covers all eleven configurations. See also the [Inkling Small diagnosis](runs/inkling-revised/diagnosis.md).
 
 The [Neutrino-2 comparison](runs/revisit/replay.html) revisits four selected examples. Switch between **Revised Nooa** and **Recorded Neutrino-2** to compare the same starting position. In **Inspect trace**, select **Briefing & feedback** to see the guide, current facts, question and the evidence returned to the advisor. The [case notes](runs/revisit/README.md) separate the success of the action from the accuracy of the reply. The [separate pickup retest](runs/revisit-pickup/replay.html) shows Nooa correcting an incomplete walk before any steps are committed. The [early trial](runs/revisit-trial/replay.html) preserves the unsuccessful first attempt at the west approach.
 
@@ -34,7 +34,9 @@ The supplied cloud workspace already has the dependencies. If you use a differen
 | `npm run live` | Start a fresh isolated map, ask the configured model all 20 original questions with up to three requests per turn and automatically execute valid proposals. The default hosted Inkling model incurs inference charges. New output goes to a timestamped JSONL file in `logs/`. |
 | `npm run report:all` | Rebuild the hosted, GPU and combined comparisons from saved evidence, without new inference. |
 | `npm run bench:inkling` | Run the two hosted Inkling 2 sizes sequentially. This consumes Thinking Machines credits. |
-| `npm run report:cascade` | Rebuild the Cascade 3 replay, transcript and CSV reports offline. |
+| `npm run report:cascade` | Rebuild the original Cascade 3 replay offline. |
+| `npm run report:cascade-v2` | Rebuild the first redesign and its separate twelve-receipt speech comparison. |
+| `npm run report:cascade-v3` | Rebuild the corrected version from the saved A40 execution log. |
 | `npm run report:revised` | Rebuild the revised GPU replay and task and model-call CSVs offline. |
 | `npm run report` | Rebuild the three reviewed transcripts and the comparative replay offline. It uses the recorded logs and verdicts in `runs/`. |
 | `npm run demo` | Run the 20 linked tasks from a fresh map, write JSONL logs and export a portable HTML replay and JSON data in `logs/`. |

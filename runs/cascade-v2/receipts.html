@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Griswold · Cascade 3 reporting test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0e141e;
+        color: #f1f6fa;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(1024px, 92%);
+        margin: 3rem auto;
+      }
+      h1,
+      h2 {
+        line-height: 1.22;
+        letter-spacing: -0.03em;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        margin: 12px 0;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 8px 0 18px;
+      }
+      p {
+        max-width: 76ch;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      main > p {
+        color: #c4d1e0;
+      }
+      small,
+      b,
+      header,
+      summary {
+        font:
+          600 13px/1.5 ui-monospace,
+          monospace;
+        color: #9baec1;
+      }
+      b,
+      strong,
+      .good {
+        color: #88f2c3;
+      }
+      .empty {
+        color: #ffce7e;
+      }
+      article {
+        background: #161f2b;
+        border: 1px solid #2b394a;
+        border-radius: 14px;
+        padding: clamp(16px, 3vw, 26px);
+        margin: 18px 0;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .voice {
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px;
+        padding: 16px;
+        background: #0e1621;
+        min-width: 0;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .voice small {
+        margin-top: auto;
+        font-weight: 400;
+      }
+      .fallback {
+        margin: 0 0 18px;
+        padding-left: 14px;
+        border-left: 2px solid #ffce7e;
+        color: #c4d1e0;
+        font-size: 14px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary,
+      label {
+        cursor: pointer;
+      }
+      summary:hover {
+        color: #88f2c3;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        color: #c4d1e0;
+      }
+      label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: #c4d1e0;
+      }
+      input {
+        width: 18px;
+        height: 18px;
+        accent-color: #88f2c3;
+      }
+      body:has(input:checked) [data-missing="0"] {
+        display: none;
+      }
+      @media (max-width: 680px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        main {
+          margin: 24px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <b>GRIDWORLD / GRISWOLD &nbsp; · &nbsp; CASCADE 3</b>
+      <h1>Same events, different replies</h1>
+      <p>
+        Cascade returned usable speech on <strong>4 of 12</strong> original calls and
+        <strong>12 of 12</strong> with Nooa v2. Each new call received the original player
+        request and recorded outcome once. No action ran again. These counts measure response
+        availability. Open a receipt to check accuracy.
+      </p>
+      <label><input type="checkbox" /> Show only turns with no original reply</label>
+      <article data-missing="1">
+        <small>TURN 02 · COMMITTED</small>
+        <h2>Fog’s rolling in. Can you update the conditions and set our goal to lighting the north beacon?</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>FOG · Light the north beacon</p>
+        <small>1 output tokens · 248 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>Fog&#x27;s rolling in, and we&#x27;re set to light the north beacon. The pass at (5,3) is closed, and the north beacon at (9,1) is still unlit.</p>
+        <small>494 output tokens · 4,136 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r0 → r1
+Position (1,3) · pack empty
+FOG · Light the north beacon
+UPDATED · FOG · Light the north beacon
+pass at (5,3) closed
+north at (9,1) unlit</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 03 · COMMITTED</small>
+        <h2>Is that a shortcut just east of camp? Try one step.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>EAST blocked by rock-3. Stayed at (1,3).</p>
+        <small>1 output tokens · 267 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>The step east hits rock-3 and you&#x27;re still at (1,3). The north beacon is still waiting to be lit.</p>
+        <small>289 output tokens · 2,411 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r1 → r2
+Position (1,3) · pack empty
+FOG · Light the north beacon
+COLLISION · EAST blocked by rock-3. Stayed at (1,3).</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 04 · COMMITTED</small>
+        <h2>We’ll need a wick. Can you mark a supply cache two squares north of here?</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>Placed wick (ITEM) at (1,1).</p>
+        <small>1 output tokens · 317 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>The wick&#x27;s set at (1,1), two squares north of your position. Your pack&#x27;s empty, and there&#x27;s a north beacon to light.</p>
+        <small>2,082 output tokens · 16,088 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r2 → r3
+Position (1,3) · pack empty
+FOG · Light the north beacon
+CREATED · Placed wick (ITEM) at (1,1).
+Changed · {&quot;id&quot;:&quot;wick&quot;,&quot;kind&quot;:&quot;ITEM&quot;,&quot;x&quot;:1,&quot;y&quot;:1,&quot;active&quot;:false}</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 05 · REJECTED</small>
+        <h2>Take me to that cache and pack the wick.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>I couldn&#x27;t complete that. Rejected before commit: No walkable route to (9,1).</p>
+        <small>1 output tokens · 284 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>There&#x27;s no walkable route to the north beacon at (9,1), so we can&#x27;t light it. We can still go to the cache at (1,1) and pack the wick, but we&#x27;ll need to find another way north.</p>
+        <small>1,676 output tokens · 12,981 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Rejected before commit: No walkable route to (9,1).</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 07 · COMMITTED</small>
+        <h2>Pick up the key you just found. Leave the wick in my pack.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>Reached (3,1) in 4 steps. Picked up brass.</p>
+        <small>1 output tokens · 275 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>You&#x27;ve got the brass key and the wick&#x27;s still in your pack. Where to next?</p>
+        <small>397 output tokens · 3,236 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r3 → r4
+Position (3,1) · pack brass
+FOG · Light the north beacon
+MOVED · NORTH to (1,2).
+MOVED · NORTH to (1,1).
+MOVED · EAST to (2,1).
+MOVED · EAST to (3,1).
+ARRIVED · Reached (3,1) in 4 steps.
+PICKED_UP · Picked up brass.
+Removed from ground · brass</pre></details>
+        </article>
+<article data-missing="0">
+        <small>TURN 09 · COMMITTED</small>
+        <h2>Guide me around the rocks. Stop one square west of the gate.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="good">Reply</span></header>
+        <p>We&#x27;re at (4,3), just west of the closed pass gate. The north beacon at (9,1) is still unlit, and the wick is still in your pack, so we&#x27;ll need to find it before we can light the beacon.</p>
+        <small>142 output tokens · 1,224 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>You&#x27;re at (4,3) after three steps, right where you wanted. The pass at (5,3) is closed, and the north beacon is still unlit.</p>
+        <small>435 output tokens · 3,508 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r4 → r5
+Position (4,3) · pack brass
+FOG · Light the north beacon
+MOVED · EAST to (4,1).
+MOVED · SOUTH to (4,2).
+MOVED · SOUTH to (4,3).
+ARRIVED · Reached (4,3) in 3 steps.
+pass at (5,3) closed
+north at (9,1) unlit
+wick at (1,1) ITEM</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 10 · COMMITTED</small>
+        <h2>Try walking through first. Don’t spend the key yet.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>EAST blocked by pass. Stayed at (4,3).</p>
+        <small>1 output tokens · 230 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>The gate&#x27;s still closed—you&#x27;re still at (4,3) and the key&#x27;s untouched. We&#x27;ll need to find another way to light that north beacon.</p>
+        <small>821 output tokens · 6,459 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r5 → r6
+Position (4,3) · pack brass
+FOG · Light the north beacon
+COLLISION · EAST blocked by pass. Stayed at (4,3).</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 11 · COMMITTED</small>
+        <h2>All right, use the brass key. Can you open the pass from here?</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>Unlocked pass.</p>
+        <small>1 output tokens · 327 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>The pass is open now—you can head through at (5,3). But the north beacon at (9,1) is still unlit if you want to light it.</p>
+        <small>321 output tokens · 2,648 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r6 → r7
+Position (4,3) · pack empty
+FOG · Light the north beacon
+UNLOCKED · Unlocked pass.
+Changed · {&quot;id&quot;:&quot;pass&quot;,&quot;kind&quot;:&quot;GATE&quot;,&quot;x&quot;:5,&quot;y&quot;:3,&quot;active&quot;:true}
+pass at (5,3) open
+north at (9,1) unlit
+wick at (1,1) ITEM</pre></details>
+        </article>
+<article data-missing="0">
+        <small>TURN 12 · COMMITTED</small>
+        <h2>Cross now, but wait for me just on the other side.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="good">Reply</span></header>
+        <p>You&#x27;re now standing just beyond the pass gate at (6,3), with the pack still empty. The north beacon remains unlit, so that errand is still waiting for you.</p>
+        <small>101 output tokens · 899 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>You&#x27;re across at (6,3), but the pack&#x27;s empty and the north beacon&#x27;s still dark—light it when you can.</p>
+        <small>1,317 output tokens · 10,250 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r7 → r8
+Position (6,3) · pack empty
+FOG · Light the north beacon
+MOVED · EAST to (5,3).
+MOVED · EAST to (6,3).</pre></details>
+        </article>
+<article data-missing="0">
+        <small>TURN 13 · COMMITTED</small>
+        <h2>The ranger left medicine at (9,5). Add it to the map, along with a fallen rock at (8,4).</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="good">Reply</span></header>
+        <p>The ranger&#x27;s medicine is now on the map at (9,5), and the fallen rock is placed at (8,4). We&#x27;re still at (6,3) with an empty pack, and the north beacon at (9,1) remains unlit. The wick at (1,1) is still waiting to be picked up so we can fuel the beacon.</p>
+        <small>273 output tokens · 2,076 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>Medicine&#x27;s on the map at (9,5) and the rock&#x27;s at (8,4). The north beacon&#x27;s still unlit, though.</p>
+        <small>322 output tokens · 2,707 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r8 → r9
+Position (6,3) · pack empty
+FOG · Light the north beacon
+CREATED · Placed medicine (ITEM) at (9,5).
+CREATED · Placed rock (WALL) at (8,4).
+Changed · {&quot;id&quot;:&quot;medicine&quot;,&quot;kind&quot;:&quot;ITEM&quot;,&quot;x&quot;:9,&quot;y&quot;:5,&quot;active&quot;:false}
+Changed · {&quot;id&quot;:&quot;rock&quot;,&quot;kind&quot;:&quot;WALL&quot;,&quot;x&quot;:8,&quot;y&quot;:4,&quot;active&quot;:false}
+pass at (5,3) open
+north at (9,1) unlit
+wick at (1,1) ITEM
+medicine at (9,5) ITEM</pre></details>
+        </article>
+<article data-missing="0">
+        <small>TURN 14 · COMMITTED</small>
+        <h2>We’ll collect the medicine later. Can you get us to the north beacon first?</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="good">Reply</span></header>
+        <p>We&#x27;re now at the north beacon at (9,1). To light it, we&#x27;ll need the wick from (1,1), so we&#x27;ll head there next.</p>
+        <small>114 output tokens · 1,033 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>We&#x27;re at the north beacon, but it&#x27;s still unlit. We need the wick from (1,1) to light it.</p>
+        <small>1,303 output tokens · 10,165 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Confirmed by Griswold · r9 → r10
+Position (9,1) · pack empty
+FOG · Light the north beacon
+MOVED · NORTH to (6,2).
+MOVED · NORTH to (6,1).
+MOVED · EAST to (7,1).
+MOVED · EAST to (8,1).
+MOVED · EAST to (9,1).
+ARRIVED · Reached (9,1) in 5 steps.
+pass at (5,3) open
+north at (9,1) unlit
+wick at (1,1) ITEM
+medicine at (9,5) ITEM</pre></details>
+        </article>
+<article data-missing="1">
+        <small>TURN 20 · REJECTED</small>
+        <h2>Nooa, show the final map and confirm the delivery, the light and my pack.</h2>
+        <div class="pair"><div class="voice">
+        <header>Original <span class="empty">No reply</span></header>
+        <p>No spoken text returned.</p><p class="fallback">Server fallback<br>I couldn&#x27;t complete that. Rejected before commit: &#x27;;&#x27; expected.</p>
+        <small>1 output tokens · 250 ms</small>
+    </div><div class="voice">
+        <header>Nooa v2 <span class="good">Reply</span></header>
+        <p>The map confirms the medicine is still at (9,5), the north beacon at (9,1) is still unlit, and your pack is empty. The pass gate at (5,3) is open, but you&#x27;ll need to pick up the wick at (1,1) and light the beacon.</p>
+        <small>1,450 output tokens · 11,326 ms</small>
+    </div></div>
+        <details><summary>Inspect the original runtime result</summary><pre>Rejected before commit: &#x27;;&#x27; expected.</pre></details>
+        </article>
+    </main>
+  </body>
+</html>

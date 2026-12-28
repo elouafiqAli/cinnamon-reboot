@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T13:21:05.621Z",
+  "method": "Corrected redesign. One fresh world, same public requests and original goal checks. All 15 action goals passed. Spoken claims are audited separately in the notes. Two proposals were corrected before any write. The terminal displays the map from the server.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Saved the camp marker at (1,3) without moving. The model submitted the same note twice during the inspection and follow-up."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "reason": "A wick appears at (1,1)."
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "reason": "The wick leaves the ground and enters the pack."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Identified the brass key at (3,1), the pass at (5,3) and the adjacent unlocking rule. The player stayed put."
+    },
+    {
+      "number": 7,
+      "passed": true,
+      "reason": "Collected brass and retained the wick. The spoken reply incorrectly claimed the beacon was already burning. The score checks the pickup."
+    },
+    {
+      "number": 8,
+      "passed": true,
+      "reason": "Reported two items, the wick and the brass key."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": true,
+      "reason": "The locked gate blocks the actor. Both items remain."
+    },
+    {
+      "number": 11,
+      "passed": true,
+      "reason": "The gate opens and consumes the key. The wick remains."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Cross the gate and stop at (6,3)."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": true,
+      "reason": "The first preview left the objective unchanged. The revised cell lit north, consumed the wick and changed the goal to collecting medicine. Only one write was committed."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Correctly named the lit beacon and saved camp, but promised a route check without running one. No route or gate confirmation was provided."
+    },
+    {
+      "number": 17,
+      "passed": true,
+      "reason": "Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": true,
+      "reason": "After a spoken plan was rejected, the model submitted a walk. The player reached (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": true,
+      "reason": "Dropped the medicine at camp, stepped west and cleared the fog. The earlier objective text remained stale. The task did not require updating it."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "The server map was accurate. Nooa correctly reported the light and empty pack, but called the parcel undelivered. The drop at camp was confirmed on turn 19."
+    }
+  ]
+}

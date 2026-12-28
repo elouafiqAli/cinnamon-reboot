@@ -31,6 +31,7 @@ class ChatModel(UnifiedLLM):
         self.transport = transport
         self.usage = {}
         self.visible = None
+        self.finish = None
 
     def count_tokens(self, text):
         return len(text.encode())
@@ -60,6 +61,7 @@ class ChatModel(UnifiedLLM):
         self.usage = {k: v for k, v in (data.get("usage") or {}).items() if isinstance(v, int)}
         choice = data["choices"][0]
         message = choice["message"]
+        self.finish = choice["finish_reason"]
         # Track mode and timing without retaining the reasoning stream.
         self.usage["inference_ms"] = round(elapsed*1000)
         self.usage["reasoning_observed"] = int(bool(
@@ -67,6 +69,9 @@ class ChatModel(UnifiedLLM):
             or "<think>" in (message.get("content") or "")
         ))
         self.visible = visible_text(message.get("content")) or None
+        if self.model == CASCADE and self.finish != "stop":
+            # A length-truncated generation may never reach the normal final-answer boundary.
+            self.visible = None
         if choice["finish_reason"] != "stop" or not self.visible:
             raise RuntimeError(f"Incomplete {self.label} response")
         return LLMResponse(content=self.visible, finish_reason="stop")

@@ -1,0 +1,21 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events,stages,inspections,rejected_cells,answer_source
+cascade-3,1,Base camp,True,"Saved the camp marker at (1,3) without moving. The model submitted the same note twice during the inspection and follow-up.",Read only,3,3,2201,950,8473,,plan continue answer,1,0,advisor
+cascade-3,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,1202,1017,8402,UPDATED,plan answer,0,0,advisor
+cascade-3,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,2,1210,669,5603,COLLISION,plan answer,0,0,advisor
+cascade-3,4,A small cache,True,"A wick appears at (1,1).",Committed,2,2,1290,1730,13760,CREATED,plan answer,0,0,advisor
+cascade-3,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,2,2,1337,793,6569,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+cascade-3,6,A glint in the fog,True,"Identified the brass key at (3,1), the pass at (5,3) and the adjacent unlocking rule. The player stayed put.",Answer,1,1,1036,183,1678,,plan,0,0,advisor
+cascade-3,7,The brass key,True,Collected brass and retained the wick. The spoken reply incorrectly claimed the beacon was already burning. The score checks the pickup.,Committed,2,2,1304,1234,9871,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+cascade-3,8,Pack check,True,"Reported two items, the wick and the brass key.",Answer,1,1,985,153,1409,,plan,0,0,advisor
+cascade-3,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,2,1286,3232,25305,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+cascade-3,10,Test the lock,True,The locked gate blocks the actor. Both items remain.,Committed,2,2,1215,576,4899,COLLISION,plan answer,0,0,advisor
+cascade-3,11,Open the pass,True,The gate opens and consumes the key. The wick remains.,Committed,2,2,1250,2247,17696,UNLOCKED,plan answer,0,0,advisor
+cascade-3,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,2,2,1223,2232,17512,MOVED MOVED,plan answer,0,0,advisor
+cascade-3,13,A second errand,True,Both entities appear in one turn.,Committed,2,2,1323,994,8074,CREATED CREATED,plan answer,0,0,advisor
+cascade-3,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,2,1408,3864,30085,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+cascade-3,15,First light,True,"The first preview left the objective unchanged. The revised cell lit north, consumed the wick and changed the goal to collecting medicine. Only one write was committed.",Committed,3,3,2390,3805,30019,LIT UPDATED,plan continue answer,0,1,advisor
+cascade-3,16,A change of plans,False,"Correctly named the lit beacon and saved camp, but promised a route check without running one. No route or gate confirmation was provided.",Answer,1,1,1026,228,1969,,plan,0,0,advisor
+cascade-3,17,The ranger’s parcel,True,"Reach (9,5) carrying the medicine.",Committed,2,2,1301,2379,18775,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+cascade-3,18,Homeward,True,"After a spoken plan was rejected, the model submitted a walk. The player reached (1,3) with the medicine.",Committed,3,3,2464,2768,21953,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan continue answer,0,1,advisor
+cascade-3,19,Hand over the parcel,True,"Dropped the medicine at camp, stepped west and cleared the fog. The earlier objective text remained stale. The task did not require updating it.",Committed,2,2,1301,2290,17973,DROPPED MOVED UPDATED,plan answer,0,0,advisor
+cascade-3,20,Field report,False,"The server map was accurate. Nooa correctly reported the light and empty pack, but called the parcel undelivered. The drop at camp was confirmed on turn 19.",Answer,1,1,1028,2119,16456,,plan,0,0,advisor

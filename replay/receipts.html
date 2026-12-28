@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Griswold · Cascade 3 reporting test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0e141e;
+        color: #f1f6fa;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(1024px, 92%);
+        margin: 3rem auto;
+      }
+      h1,
+      h2 {
+        line-height: 1.22;
+        letter-spacing: -0.03em;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        margin: 12px 0;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 8px 0 18px;
+      }
+      p {
+        max-width: 76ch;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      main > p {
+        color: #c4d1e0;
+      }
+      small,
+      b,
+      header,
+      summary {
+        font:
+          600 13px/1.5 ui-monospace,
+          monospace;
+        color: #9baec1;
+      }
+      b,
+      strong,
+      .good {
+        color: #88f2c3;
+      }
+      .empty {
+        color: #ffce7e;
+      }
+      article {
+        background: #161f2b;
+        border: 1px solid #2b394a;
+        border-radius: 14px;
+        padding: clamp(16px, 3vw, 26px);
+        margin: 18px 0;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .voice {
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px;
+        padding: 16px;
+        background: #0e1621;
+        min-width: 0;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .voice small {
+        margin-top: auto;
+        font-weight: 400;
+      }
+      .fallback {
+        margin: 0 0 18px;
+        padding-left: 14px;
+        border-left: 2px solid #ffce7e;
+        color: #c4d1e0;
+        font-size: 14px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary,
+      label {
+        cursor: pointer;
+      }
+      summary:hover {
+        color: #88f2c3;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        color: #c4d1e0;
+      }
+      label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: #c4d1e0;
+      }
+      input {
+        width: 18px;
+        height: 18px;
+        accent-color: #88f2c3;
+      }
+      body:has(input:checked) [data-missing="0"] {
+        display: none;
+      }
+      @media (max-width: 680px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        main {
+          margin: 24px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <b>GRIDWORLD / GRISWOLD &nbsp; · &nbsp; CASCADE 3</b>
+      <h1>Same events, different replies</h1>
+      <p>
+        Cascade returned usable speech on <strong>{{old}} of 12</strong> original calls and
+        <strong>{{new}} of 12</strong> with Nooa v2. Each new call received the original player
+        request and recorded outcome once. No action ran again. These counts measure response
+        availability. Open a receipt to check accuracy.
+      </p>
+      <label><input type="checkbox" /> Show only turns with no original reply</label>
+      <!--cards-->
+    </main>
+  </body>
+</html>

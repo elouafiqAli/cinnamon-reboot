@@ -1,0 +1,2 @@
+run,completed,partial,passed,failed,review,commits,seconds,calls,seconds_per_task,median_inference_ms_per_task,inference_seconds,input_tokens,output_tokens,reasoning_calls,gate_open,beacon_lit,medicine_at_camp,empty_pack,weather,gpu,allocated_mib,context_tokens,output_limit,thinking_budget,plan_calls,continue_calls,answer_calls,inspections,rejected_cells,receipt_fallbacks
+cascade-3,20,False,8,12,0,7,471.27,42,23.56,20224.0,457.769,33535,58138,42,False,False,False,False,FOG,NVIDIA A40,32237,16384,4096,2048,20,9,13,2,13,0

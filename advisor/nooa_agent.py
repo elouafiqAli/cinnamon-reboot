@@ -176,19 +176,39 @@ async def advise(request, transport=None, *, capture=False):
     script = request.get("script")
     llm = (FakeLLMClient.simple_message(json.dumps(script), strict_exhaustion=True)
            if script is not None else model_client(transport))
-    agent = Advisor(llm=llm)
+    protocol = os.getenv("GRID_PROTOCOL")
+    revised = (script is None and os.getenv("GRID_MODEL") == "cascade-3"
+          and protocol in ("cascade-v2", "cascade-v3"))
+    obs = request["observation"]
+    if revised:
+        from .cascade import CascadePlanner, CascadeReporter, parse_reply
+        final = obs.get("stage") == "answer"
+        agent = (CascadeReporter if final else CascadePlanner)(llm=llm)
+    else:
+        agent = Advisor(llm=llm)
+
+    def diagnostics():
+        if not revised:
+            return {}
+        return {"protocol": protocol, "finish_reason": llm.finish, "visibleChars": len(llm.visible or "")}
+
     set_hooks(None)
     try:
-        proposal = await agent.advise(request["observation"])
+        proposal = await agent.advise(obs)
+        if revised:
+            proposal = Proposal(**parse_reply(proposal, final, tolerant=protocol == "cascade-v3"))
         return {"proposal": {"advice": proposal.advice, "code": proposal.code, **({"again": True} if proposal.again else {})},
                 "model": "scripted" if script is not None else llm.model,
-                "usage": getattr(llm, "usage", {}),
+                "usage": getattr(llm, "usage", {}), **diagnostics(),
                 **({"visible": llm.visible} if isinstance(llm, ChatModel) else {})}
     except Exception as exc:
         if not capture or not isinstance(llm, ChatModel):
             raise
         # Preserve a rejected visible reply for the run. No reasoning or HTTP payloads.
-        return {"error": str(exc) if type(exc) is RuntimeError else type(exc).__name__,
+        repairable = revised and (isinstance(exc, ValueError) or
+                             (type(exc) is RuntimeError and str(exc) == "Incomplete cascade-3 response"))
+        return {**diagnostics(), **({"repairable": True} if repairable else {}),
+                "error": str(exc) if type(exc) is RuntimeError else type(exc).__name__,
                 "model": llm.model, "usage": llm.usage, "visible": llm.visible}
     finally:
         await agent.aclose()

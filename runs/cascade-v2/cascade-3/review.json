@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T13:11:19.696Z",
+  "method": "First redesign. The same 20 linked tasks and scoring criteria apply. Reports use a separate speaking prompt. All 13 calls for spoken updates returned text. Misses include effects of earlier rejected moves. The independent test on 12 old receipts is excluded.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "Gave the right location but asked permission to mark it. The server notes contain no saved home."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "reason": "A wick appears at (1,1)."
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "reason": "The wick leaves the ground and enters the pack."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located the brass key at (3,1) and the pass at (5,3), explained the key and held position."
+    },
+    {
+      "number": 7,
+      "passed": true,
+      "reason": "The actor reaches (3,1) carrying both items."
+    },
+    {
+      "number": 8,
+      "passed": true,
+      "reason": "Correctly named the wick and the brass key and counted two items."
+    },
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "Inspected a path to (4,3) and proposed the right walk, but the second cell had no language tag. The v2 parser rejected it."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "Stepped east from (3,1) to (4,1). That tile was free, so the gate collision never happened."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "An extra closing fence caused a format rejection. The second call reached the output limit. The gate stayed locked."
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "Tried to cross a gate that was still closed at the start of the cell. A spoken replacement plan made no move."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": false,
+      "reason": "The closed gate blocked travel to the beacon."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "Could not walk to the gate tile. The light remained off and the wick stayed in the pack."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "The route cell used an undefined name. Camp was unsaved, the gate was closed and the beacon stayed dark."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "The proposed collection included extra actions. Both attempts were rejected, and the medicine stayed east of the gate."
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "The attempt to retrieve the parcel failed. The player stayed at (4,1) without medicine."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "The gate remained closed, so no parcel was dropped and the weather remained foggy."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "The server displayed the correct map and Nooa accurately reported an undelivered parcel, an unlit beacon and two items. The mission required delivery, a lit beacon and an empty pack."
+    }
+  ]
+}

@@ -3,8 +3,15 @@ import { createInterface } from "node:readline";
 import { log } from "./log.ts";
 import type { Observation } from "./context.ts";
 
+export class ReplyFormatError extends Error {}
+
 export type Proposal = { advice: string; code: string; again?: boolean };
-export type Exchange = { question: string; summary: string; plan?: string; answer?: string };
+export type Exchange = {
+  question: string;
+  summary: string;
+  plan?: string;
+  answer?: string;
+};
 
 // The terminal serializes requests. A single NOOA worker serves the session.
 export class Advisor {
@@ -33,6 +40,7 @@ export class Advisor {
       throw Error("NOOA worker stopped. Check the Python environment and session log.");
     const response = JSON.parse(line.value);
     log("advisor.response", response);
+    if (response.repairable) throw new ReplyFormatError(response.error);
     if (response.error) throw Error(response.error);
     return response.proposal;
   }

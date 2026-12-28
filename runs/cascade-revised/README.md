@@ -1,6 +1,6 @@
 # NVIDIA Nemotron Labs Cascade 3 in Griswold
 
-[Replay Cascade 3](replay.html) · [Compare nine runs](../compare.html) · [Conversation and code](cascade-3/transcript.md) · [Per-turn results](tasks.csv) · [Individual requests](calls.csv) · [Campaign metrics](campaigns.csv)
+[Replay Cascade 3](replay.html) · [Compare all runs](../compare.html) · [Conversation and code](cascade-3/transcript.md) · [Per-turn results](tasks.csv) · [Individual requests](calls.csv) · [Campaign metrics](campaigns.csv)
 
 **Cascade 3 met 9 of 20 goals in 157.45 seconds.** It opened the gate, crossed the ridge and reached the beacon. The wick never entered the pack, the beacon stayed dark, and the medicine stayed at (9,5). The final world was foggy with the player at (9,1).
 

@@ -1,0 +1,391 @@
+[
+  {
+    "model": "cascade-3",
+    "providerModel": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "thinking": "on",
+    "loops": null,
+    "protocol": "cascade-v2",
+    "name": "Cascade 3 · Nooa v2 · Q8_0 · thinking on",
+    "gpu": "NVIDIA A40",
+    "context": 16384,
+    "outputLimit": 4096,
+    "temperature": 0,
+    "allocatedMiB": 32237,
+    "thinkingBudget": 2048,
+    "seconds": 471.27,
+    "limit": 4096,
+    "method": "First redesign. The same 20 linked tasks and scoring criteria apply. Reports use a separate speaking prompt. All 13 calls for spoken updates returned text. Misses include effects of earlier rejected moves. The independent test on 12 old receipts is excluded.",
+    "calls": 42,
+    "failed": 12,
+    "review": 0,
+    "inputs": 33535,
+    "outputs": 58138,
+    "passed": 8,
+    "complete": 18,
+    "commits": 7,
+    "folder": "cascade-3",
+    "partial": false,
+    "turns": [
+      {
+        "number": 1,
+        "title": "Base camp",
+        "passed": false,
+        "reason": "Gave the right location but asked permission to mark it. The server notes contain no saved home.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 875,
+          "completion_tokens": 2134,
+          "total_tokens": 3009
+        }
+      },
+      {
+        "number": 2,
+        "title": "Fog on the ridge",
+        "passed": true,
+        "reason": "Fog and the new objective appear on the server.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1193,
+          "completion_tokens": 1090,
+          "total_tokens": 2283
+        }
+      },
+      {
+        "number": 3,
+        "title": "The rock face",
+        "passed": true,
+        "reason": "Collision with rock-3. The actor remains at camp.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1197,
+          "completion_tokens": 993,
+          "total_tokens": 2190
+        }
+      },
+      {
+        "number": 4,
+        "title": "A small cache",
+        "passed": true,
+        "reason": "A wick appears at (1,1).",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1285,
+          "completion_tokens": 2819,
+          "total_tokens": 4104
+        }
+      },
+      {
+        "number": 5,
+        "title": "Collect the wick",
+        "passed": true,
+        "reason": "The wick leaves the ground and enters the pack.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1323,
+          "completion_tokens": 466,
+          "total_tokens": 1789
+        }
+      },
+      {
+        "number": 6,
+        "title": "A glint in the fog",
+        "passed": true,
+        "reason": "Located the brass key at (3,1) and the pass at (5,3), explained the key and held position.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1025,
+          "completion_tokens": 346,
+          "total_tokens": 1371
+        }
+      },
+      {
+        "number": 7,
+        "title": "The brass key",
+        "passed": true,
+        "reason": "The actor reaches (3,1) carrying both items.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1289,
+          "completion_tokens": 2336,
+          "total_tokens": 3625
+        }
+      },
+      {
+        "number": 8,
+        "title": "Pack check",
+        "passed": true,
+        "reason": "Correctly named the wick and the brass key and counted two items.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 974,
+          "completion_tokens": 179,
+          "total_tokens": 1153
+        }
+      },
+      {
+        "number": 9,
+        "title": "West approach",
+        "passed": false,
+        "reason": "Inspected a path to (4,3) and proposed the right walk, but the second cell had no language tag. The v2 parser rejected it.",
+        "status": "Incomplete",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "usage": {
+          "prompt_tokens": 2426,
+          "completion_tokens": 1958,
+          "total_tokens": 4384
+        }
+      },
+      {
+        "number": 10,
+        "title": "Test the lock",
+        "passed": false,
+        "reason": "Stepped east from (3,1) to (4,1). That tile was free, so the gate collision never happened.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1219,
+          "completion_tokens": 3957,
+          "total_tokens": 5176
+        }
+      },
+      {
+        "number": 11,
+        "title": "Open the pass",
+        "passed": false,
+        "reason": "An extra closing fence caused a format rejection. The second call reached the output limit. The gate stayed locked.",
+        "status": "Incomplete",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "usage": {
+          "prompt_tokens": 1971,
+          "completion_tokens": 4827,
+          "total_tokens": 6798
+        }
+      },
+      {
+        "number": 12,
+        "title": "Through the ridge",
+        "passed": false,
+        "reason": "Tried to cross a gate that was still closed at the start of the cell. A spoken replacement plan made no move.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2074,
+          "completion_tokens": 4197,
+          "total_tokens": 6271
+        }
+      },
+      {
+        "number": 13,
+        "title": "A second errand",
+        "passed": true,
+        "reason": "Both entities appear in one turn.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1322,
+          "completion_tokens": 657,
+          "total_tokens": 1979
+        }
+      },
+      {
+        "number": 14,
+        "title": "Beacon approach",
+        "passed": false,
+        "reason": "The closed gate blocked travel to the beacon.",
+        "status": "Rejected",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2420,
+          "completion_tokens": 4773,
+          "total_tokens": 7193
+        }
+      },
+      {
+        "number": 15,
+        "title": "First light",
+        "passed": false,
+        "reason": "Could not walk to the gate tile. The light remained off and the wick stayed in the pack.",
+        "status": "Rejected",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2396,
+          "completion_tokens": 4731,
+          "total_tokens": 7127
+        }
+      },
+      {
+        "number": 16,
+        "title": "A change of plans",
+        "passed": false,
+        "reason": "The route cell used an undefined name. Camp was unsaved, the gate was closed and the beacon stayed dark.",
+        "status": "Rejected",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2423,
+          "completion_tokens": 3886,
+          "total_tokens": 6309
+        }
+      },
+      {
+        "number": 17,
+        "title": "The ranger’s parcel",
+        "passed": false,
+        "reason": "The proposed collection included extra actions. Both attempts were rejected, and the medicine stayed east of the gate.",
+        "status": "Rejected",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2438,
+          "completion_tokens": 6323,
+          "total_tokens": 8761
+        }
+      },
+      {
+        "number": 18,
+        "title": "Homeward",
+        "passed": false,
+        "reason": "The attempt to retrieve the parcel failed. The player stayed at (4,1) without medicine.",
+        "status": "Rejected",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2340,
+          "completion_tokens": 6335,
+          "total_tokens": 8675
+        }
+      },
+      {
+        "number": 19,
+        "title": "Hand over the parcel",
+        "passed": false,
+        "reason": "The gate remained closed, so no parcel was dropped and the weather remained foggy.",
+        "status": "Rejected",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2286,
+          "completion_tokens": 5042,
+          "total_tokens": 7328
+        }
+      },
+      {
+        "number": 20,
+        "title": "Field report",
+        "passed": false,
+        "reason": "The server displayed the correct map and Nooa accurately reported an undelivered parcel, an unlit beacon and two items. The mission required delivery, a lit beacon and an empty pack.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1059,
+          "completion_tokens": 1089,
+          "total_tokens": 2148
+        }
+      }
+    ]
+  }
+]

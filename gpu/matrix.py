@@ -115,6 +115,8 @@ def wait_ready(server, model, path, deadline, baseline):
 def campaign(folder, setting, deadline):
     env = environment()
     env.update(GRID_MODEL=setting["model"], GRID_THINKING=setting["thinking"])
+    if setting.get("protocol"):
+        env["GRID_PROTOCOL"] = setting["protocol"]
     if setting["loops"]:
         env["DORY_LOOPS"] = str(setting["loops"])
     path = folder / "terminal.log"
