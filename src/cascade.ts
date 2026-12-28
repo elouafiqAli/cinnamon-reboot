@@ -70,7 +70,13 @@ export function cascadeRules(question: string) {
     rules.push("Walk to the requested item, pick it up and stop. Keep it in the pack.");
   if (approach)
     rules.push("Stop at the requested point. Leave interactions for the next instruction.");
-  return { readOnly, map, rules };
+  const measureHome =
+    home &&
+    /\b(?:check|measure|inspect|verify|calculate|find|test)\b/.test(question.toLowerCase()) &&
+    !/\b(?:do not|don['’]t|never|without)\s+(?:check|measure|inspect|verify|calculate|find|test)/i.test(
+      question,
+    );
+  return { readOnly, map, rules, measureHome };
 }
 
 export function checkCascadeScope(

@@ -1,6 +1,6 @@
 # Cascade 3 and Nooa in Griswold
 
-[Replay the three versions](../cascade-compare.html) · [Latest replay](replay.html) · [Compare all eleven configurations](../compare.html) · [Results CSV](../comparison.csv) · [Spoken replies on identical outcomes](../cascade-v2/receipts.html)
+[Replay the three versions](../cascade-compare.html) · [Latest replay](replay.html) · [Compare all configurations](../compare.html) · [Results CSV](../comparison.csv) · [Spoken replies on identical outcomes](../cascade-v2/receipts.html)
 
 **Nooa v3 completed all 15 actions and answered three of five inquiries correctly.** The player opened the pass, spent the wick to light the beacon, delivered medicine to camp and cleared the fog. The two missed inquiries concerned the route home and the final delivery report. Both remain failed in the replay.
 

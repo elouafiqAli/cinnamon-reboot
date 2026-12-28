@@ -32,6 +32,7 @@ class ChatModel(UnifiedLLM):
         self.usage = {}
         self.visible = None
         self.finish = None
+        self.messages = []
 
     def count_tokens(self, text):
         return len(text.encode())
@@ -44,6 +45,8 @@ class ChatModel(UnifiedLLM):
         payload = dict(model=self.model, stream=False, messages=[
             {"role": m["role"], "content": m["content"]} for m in messages
         ], **params)
+        # Record only the public role/content pairs submitted to the model, never headers.
+        self.messages = payload["messages"]
         # A cold CPU prefill can take several minutes, even for a short reply.
         timeout = 600 if self.model == "neutrino-2" else 240
         async with httpx.AsyncClient(

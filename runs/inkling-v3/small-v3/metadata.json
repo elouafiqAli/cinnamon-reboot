@@ -1,0 +1,12 @@
+{
+  "model": "inkling-small",
+  "thinking": "minimal",
+  "loops": null,
+  "providerModel": "thinkingmachines/Inkling-2-Small:peft:262144:serving",
+  "name": "Inkling 2 Small · Nooa v3",
+  "protocol": "inkling-v3",
+  "temperature": 0,
+  "context": 262144,
+  "outputLimit": 4096,
+  "seconds": 44.61
+}

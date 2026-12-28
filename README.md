@@ -2,9 +2,13 @@
 
 In Griswold, a fogbound mountain pass separates camp from a signal beacon. The player is the **actor**. **Nooa**, a qilin built on NVIDIA’s NOOA framework, is the advisor. Nooa sees a compact observation and can answer directly or propose TypeScript. The actor sees the proposed actions and the server’s preview before deciding whether to move.
 
-Start with the [comparison of all eleven runs](runs/compare.html) or the [Thinking Machines replay](runs/inkling-revised/replay.html). The [Inkling 2 Mini and Small results](runs/inkling-revised/README.md) document the observations, scores and the map parsing issue found during the experiment.
+Open the [combined experiment](runs/compare.html) for 12 complete expeditions and one interrupted run. **Compare agents** starts with Inkling 2 Small v4 and the original Small. Choose any two runs with A and B. **Architecture** compares the model settings, state, tools, validation, feedback and speech. **Prompts** shows public messages by turn and call, with a differences filter and copy buttons. **Outcomes** compares verdicts, replies, code and execution. **Replay A** or **Replay B** opens that turn on the map.
 
-[Compare the three Nooa variants on NVIDIA Cascade 3](runs/cascade-compare.html). Each uses a fresh world. The [latest run](runs/cascade-v3/README.md), [first redesign](runs/cascade-v2/README.md) and [original](runs/cascade-revised/README.md) include recorded conversations, TypeScript, execution logs and grades. The [speech check](runs/cascade-v2/receipts.html) isolates the response prompt using the same twelve outcomes. The [comparison CSV](runs/comparison.csv) covers all eleven configurations. See also the [Inkling Small diagnosis](runs/inkling-revised/diagnosis.md).
+[Small v4 scored 20/20 on Tinker Serving](runs/inkling-v4/README.md), up from [11/20](runs/inkling-revised/diagnosis.md). The [v3 attempt](runs/inkling-v3/README.md) stopped after 14 turns. [Compare Inkling only](runs/inkling-compare.html) or open the [original comparison](runs/inkling-revised/replay.html). The two new runs captured public request messages directly. The previous eleven use reconstructed prompts, labelled in the viewer.
+
+The combined score panel also contains the [14 earlier trials](runs/history.html) and a [separate speech test](runs/cascade-v2/receipts.html). These retain their own protocols and denominators. All viewers work offline.
+
+[Compare the three Nooa variants on NVIDIA Cascade 3](runs/cascade-compare.html). Each uses a fresh world. The [latest run](runs/cascade-v3/README.md), [first redesign](runs/cascade-v2/README.md) and [original](runs/cascade-revised/README.md) include recorded conversations, TypeScript, execution logs and grades. The [speech check](runs/cascade-v2/receipts.html) isolates the response prompt using the same twelve outcomes. The [comparison CSV](runs/comparison.csv) covers the thirteen main recordings. See also the [Inkling Small diagnosis](runs/inkling-revised/diagnosis.md).
 
 The [Neutrino-2 comparison](runs/revisit/replay.html) revisits four selected examples. Switch between **Revised Nooa** and **Recorded Neutrino-2** to compare the same starting position. In **Inspect trace**, select **Briefing & feedback** to see the guide, current facts, question and the evidence returned to the advisor. The [case notes](runs/revisit/README.md) separate the success of the action from the accuracy of the reply. The [separate pickup retest](runs/revisit-pickup/replay.html) shows Nooa correcting an incomplete walk before any steps are committed. The [early trial](runs/revisit-trial/replay.html) preserves the unsuccessful first attempt at the west approach.
 
@@ -31,8 +35,12 @@ The supplied cloud workspace already has the dependencies. If you use a differen
 | Command | What happens |
 | --- | --- |
 | `npm start` | Generate typed documents, start a fresh local server and open the interactive terminal. |
-| `npm run live` | Start a fresh isolated map, ask the configured model all 20 original questions with up to three requests per turn and automatically execute valid proposals. The default hosted Inkling model incurs inference charges. New output goes to a timestamped JSONL file in `logs/`. |
+| `npm run live` | Start a fresh isolated map, ask the configured model all 20 original questions with an optional follow-up and speech report and automatically execute valid proposals. The default hosted Inkling model incurs inference charges. New output goes to a timestamped JSONL file in `logs/`. |
 | `npm run report:all` | Rebuild the hosted, GPU and combined comparisons from saved evidence, without new inference. |
+| `npm run bench:small` | Run the corrected Small v4 agent on Tinker Serving. This uses inference credits and writes to a new folder. |
+| `npm run report:small-v4` | Rebuild the full Small v4 replay and metrics offline. |
+| `npm run report:small-v3` | Rebuild the interrupted Small v3 replay and metrics offline. |
+| `npm run report:prompts` | Verify stored public messages and reconstruct missing prompt files using mock HTTP transport. |
 | `npm run bench:inkling` | Run the two hosted Inkling 2 sizes sequentially. This consumes Thinking Machines credits. |
 | `npm run report:cascade` | Rebuild the original Cascade 3 replay offline. |
 | `npm run report:cascade-v2` | Rebuild the first redesign and its separate twelve-receipt speech comparison. |
@@ -43,7 +51,7 @@ The supplied cloud workspace already has the dependencies. If you use a differen
 | `npm run server` | Start a standalone loopback server at `http://127.0.0.1:4000/graphql`. Set `PORT` to override. |
 | `GRID_URL=http://127.0.0.1:4000/graphql npm start` | Connect a terminal to that shared world. |
 | `npm run codegen` | Generate the typed GraphQL client documents from the SDL and operations. |
-| `npm test` | Regenerate types, type-check, test the actor and server, run the scripted expedition and check all three model adapters with mock HTTP responses. |
+| `npm test` | Regenerate types, type-check, test the actor and server, run the scripted expedition and check the model adapters with mock HTTP responses. |
 
 Each server keeps one world in memory. Restart it for a clean map. The standalone server has no authentication and binds to loopback. Keep it local. Each terminal has its own notes, task pointer and conversation history.
 
@@ -69,15 +77,15 @@ ts const k = entity("brass"); say(k)
 
 ## Live Inkling inference
 
-Set `THINKER_API_KEY` or `TINKER_API_KEY` in the process environment through your secret manager. The advisor calls Tinker Serving’s OpenAI-compatible chat endpoint with `thinkingmachines/Inkling-2-Mini:peft:262144:serving`. Live calls are metered. Use `GRID_MODEL=inkling-small` for Inkling 2 Small. There is no automatic fallback to another model.
+Set `THINKER_API_KEY` or `TINKER_API_KEY` in the process environment through your secret manager. The advisor calls Tinker Serving’s OpenAI-compatible chat endpoint with `thinkingmachines/Inkling-2-Mini:peft:262144:serving`. Live calls are metered. Use `GRID_MODEL=inkling-small GRID_PROTOCOL=inkling-v4 npm start` for the corrected Inkling Small agent or omit the protocol to use the original adapter. There is no automatic fallback to another model.
 
 * `ask Can you guide me to the brass key and pick it up?` starts a live turn.
 * `next live` asks Inkling the next campaign question without the scripted solution. This advances the conversation after a successful observation or accepted turn. The model can choose a different plan. Inspect its effect before accepting.
 * `npm start -- --live` also treats unrecognized free text as a live inquiry. `next` remains scripted.
-* The model receives a field guide from the server, a compact observation, up to eight small notes, the two latest plans and outcomes, then the player’s question. Its completion limit is 4,096 tokens. The GraphQL Brief query returns actor, dimensions, revision, weather, objective and up to ten objects selected by ID, type and proximity. Each object is serialized as `[id,kind,x,y,active?]`. Unseen objects can still exist. The local actor uses the complete revision for TypeScript, display and auditing. The full map, complete entity list and previous cells stay out of the normal model request.
+* The model receives a field guide from the server, a compact observation, up to eight small notes, the two latest plans and outcomes, then the player’s question. Its completion limit is 4,096 tokens. The GraphQL Brief query returns actor, dimensions, revision, weather, objective and up to ten objects selected by ID, type and proximity. The original advisor sees `[id,kind,x,y,active?]` arrays. The revised Small and Cascade planners expand them into typed objects matching TypeScript. Unseen objects can still exist. The local actor uses the complete revision for TypeScript, display and auditing. The full map, complete entity list and previous cells stay out of the normal model request.
 * One extra planning call can use inspection output or fix a rejected cell before a commit. The final speaking call has no way to run actions. The actor never retries a commit. Each batch has a fresh initial world and its own session memory.
 
-Keep sensitive data out of terminal input, world labels and session notes. The local JSONL log records queries, variables, replies, model ID and reported usage, advice, TypeScript, proposed actions, previews, cancellations, committed events and errors. The adapter excludes authorization headers and private model reasoning. Log files are private to the local user and ignored by Git.
+Keep sensitive data out of terminal input, world labels and session notes. The local JSONL log records public model requests, queries, variables, replies, model ID and reported usage, advice, TypeScript, proposed actions, previews, cancellations, committed events and errors. The adapter excludes authorization headers and private model reasoning. Log files are private to the local user and ignored by Git.
 
 ## TypeScript CodeAct
 

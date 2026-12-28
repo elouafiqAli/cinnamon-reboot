@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cascadeRoots, readCascade } from "./cascade-report.ts";
+import { buildLab } from "./lab.ts";
 import { readRun } from "./report.ts";
 import { writeViewer } from "./replay.ts";
 
@@ -18,24 +19,28 @@ type Setting = NonNullable<Parameters<typeof readRun>[3]> & {
   gpu?: string;
   context: number;
 };
-const runs = ["runs/inkling-revised", "runs/gpu-revised"].flatMap((dir) => {
+const suites = ["runs/inkling-v4", "runs/inkling-revised", "runs/inkling-v3", "runs/gpu-revised"];
+const base = suites.flatMap((dir) => {
   const rows = JSON.parse(readFileSync(join(dir, "summary.json"), "utf8")) as Setting[];
   return rows.map((meta) => {
     const id =
       meta.folder ?? meta.model + (meta.loops ? "-" + meta.loops + "L" : "") + "-" + meta.thinking;
     const run = readRun(join(dir, id), meta.name, meta.limit, meta);
-    assert.equal(run.frames.length, 20);
+    if (meta.partial) assert(run.frames.length > 0 && run.frames.length < 20);
+    else assert.equal(run.frames.length, 20);
     assert.equal(run.review, 0);
     for (const key of ["passed", "failed", "calls"] as const) assert.equal(meta[key], run[key]);
     return {
       ...run,
+      dir: join(dir, id),
+      partial: meta.partial ?? false,
       gpu: meta.gpu ?? "Thinking Machines hosted",
       context: meta.context,
       seconds: meta.seconds,
     };
   });
 });
-assert.equal(runs.length, 8);
+assert.equal(base.length, 10);
 // Keep earlier checkouts usable. A partial or unreviewed Cascade recording can
 // have a standalone replay, but cannot replace the reviewed comparison.
 function reviewedCascade(root: string) {
@@ -68,7 +73,10 @@ for (const [index, root] of cascadeRoots.entries()) {
   assert(!variants.some((run) => run.name === variant.name), "Use distinct Cascade names.");
   variants.push(variant);
 }
-runs.push(...variants);
+const runs = [
+  ...base,
+  ...variants.map((run, i) => ({ ...run, dir: join(cascadeRoots[i]!, run.folder) })),
+];
 for (const run of runs) assert.deepEqual(run.frames[0]!.before, runs[0]!.frames[0]!.before);
 if (variants.length > 1) {
   writeViewer("runs/cascade-compare.html", {
@@ -76,7 +84,28 @@ if (variants.length > 1) {
     runs: variants.toReversed(),
   });
 }
-writeViewer("runs/compare.html", { label: "Nooa · Gridworld", runs });
+function comparison(
+  path: string,
+  label: string,
+  data: typeof runs,
+  extras?: { title: string; html: string }[],
+) {
+  const lab = buildLab(data);
+  assert.equal(new Set(lab.profiles.map((p) => p.id)).size, data.length);
+  writeViewer(path, { label, runs: data, lab, extras });
+}
+comparison("runs/compare.html", "Nooa · Gridworld", runs, [
+  { title: "Earlier experiments · 14 recordings", html: readFileSync("runs/history.html", "utf8") },
+  {
+    title: "Cascade speech test · 12 saved outcomes",
+    html: readFileSync("runs/cascade-v2/receipts.html", "utf8"),
+  },
+]);
+comparison(
+  "runs/inkling-compare.html",
+  "Thinking Machines · Inkling 2",
+  base.filter((r) => r.dir.startsWith("runs/inkling-")),
+);
 console.log(
   runs.length,
   "runs,",

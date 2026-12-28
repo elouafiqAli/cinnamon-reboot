@@ -18,9 +18,12 @@ export function writeViewer(path: string, recording: object) {
   const asset = (file: string) =>
     readFileSync(new URL("../replay/" + file, import.meta.url), "utf8");
   const data = JSON.stringify(recording).replaceAll("<", "\\u003c");
+  const lab = "lab" in recording;
+  const css = asset("style.css") + (lab ? "\n" + asset("bench.css") : "");
+  const player = asset("player.js") + (lab ? "\n;" + asset("bench.js") : "");
   const html = asset("index.html")
-    .replace("/*STYLE*/", () => asset("style.css"))
-    .replace("/*PLAYER*/", () => "const recording = " + data + ";\n" + asset("player.js"));
+    .replace("/*STYLE*/", () => css)
+    .replace("/*PLAYER*/", () => "const recording = " + data + ";\n" + player);
   writeFileSync(path, html, { mode: 0o600 });
 }
 

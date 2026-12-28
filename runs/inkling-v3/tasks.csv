@@ -1,0 +1,15 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events,stages,inspections,rejected_cells,answer_source
+small-v3,1,Base camp,True,"Saved the camp at (1,3) without moving and identified the landing coordinates.",Answer,2,2,2340,356,3469,,plan continue,1,0,advisor
+small-v3,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,1415,373,2453,UPDATED,plan answer,0,0,advisor
+small-v3,3,The rock face,False,Promised an eastward step twice but sent no executable cell. The server recorded no collision.,Answer,2,2,2384,153,1754,,plan continue,0,1,advisor
+small-v3,4,A small cache,False,Tested a nonexistent tile.kind field and skipped creation. The tile was empty.,Read only,3,3,2880,645,3631,,plan continue answer,0,1,advisor
+small-v3,5,Collect the wick,False,Emitted provider tool markers instead of an executable pickup. No wick existed.,Answer,2,2,2530,182,1747,,plan continue,0,1,advisor
+small-v3,6,A glint in the fog,True,"Located brass at (3,1) and the locked pass at (5,3) without moving.",Answer,1,1,1247,256,1558,,plan,0,0,advisor
+small-v3,7,The brass key,False,"Collected brass and reached (3,1). The earlier missing wick kept the pack incomplete.",Committed,3,3,2845,558,3982,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan continue answer,0,1,advisor
+small-v3,8,Pack check,False,Accurately reported one brass key. The required two-item pack had not been achieved.,Answer,1,1,1168,152,1217,,plan,0,0,advisor
+small-v3,9,West approach,True,"Reached (4,3). The reply incorrectly suggested the requested approach was unfinished.",Committed,3,3,2716,447,3190,MOVED MOVED MOVED ARRIVED,plan continue answer,0,1,advisor
+small-v3,10,Test the lock,False,"The locked gate stopped the step. Brass remained in the pack, but wick was absent.",Committed,3,3,2630,333,2715,COLLISION,plan continue answer,0,1,advisor
+small-v3,11,Open the pass,False,Opened the pass and spent the key. The pack held no wick.,Committed,2,2,1457,272,2000,UNLOCKED,plan answer,0,0,advisor
+small-v3,12,Through the ridge,True,"Crossed and stopped at (6,3), although the accompanying reply misreported the stop.",Committed,3,3,2631,424,3314,MOVED MOVED,plan continue answer,0,1,advisor
+small-v3,13,A second errand,True,Both entities appear in one turn.,Committed,3,3,2791,612,3728,CREATED CREATED,plan continue answer,0,1,advisor
+small-v3,14,Beacon approach,False,"Promised the walk twice without issuing TypeScript. The actor stayed at (6,3).",Answer,2,2,2666,281,2179,,plan continue,0,1,advisor

@@ -1,4 +1,4 @@
-"""Single-request turns for Cascade. Only Nooa's public proposals cross stages."""
+"""Shared single-request turns for Cascade and Inkling Small. Only Nooa's public proposals cross stages."""
 import json
 import re
 
@@ -67,6 +67,8 @@ def report_request(obs):
                     lines.append("Inspection: " + entry["evidence"])
             facts = last["evidence"]
     lines.extend(["Verified outcome (" + last["status"] + ")", facts])
+    if obs.get("deliveryRecord"):
+        lines.append(obs["deliveryRecord"])
     if obs.get("displayMap"):
         lines.append("The map is displayed separately.")
     lines.append("What do you tell the player now?" if not obs.get("retry") else

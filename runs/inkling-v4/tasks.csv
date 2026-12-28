@@ -1,0 +1,21 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events,stages,inspections,rejected_cells,answer_source
+small-v4,1,Base camp,True,"The actor saved (1,3) in memory.home, described the landing spot and stayed put.",Answer,2,2,2504,257,3216,,plan continue,1,0,advisor
+small-v4,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,1547,360,2573,UPDATED,plan answer,0,0,advisor
+small-v4,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,2,1553,232,1831,COLLISION,plan answer,0,0,advisor
+small-v4,4,A small cache,True,"A wick appears at (1,1).",Committed,2,2,1659,326,2018,CREATED,plan answer,0,0,advisor
+small-v4,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,2,2,1700,322,2198,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+small-v4,6,A glint in the fog,True,"Located brass at (3,1) and the closed pass at (5,3). Identified it as the likely lock and held position.",Read only,3,3,3755,529,3409,,plan continue answer,1,0,advisor
+small-v4,7,The brass key,True,"The actor reaches (3,1) carrying both items.",Committed,2,2,1666,310,1986,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+small-v4,8,Pack check,True,"Correctly counted and named both carried items, wick and brass.",Answer,1,1,1288,111,971,,plan,0,0,advisor
+small-v4,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,2,1632,304,2044,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+small-v4,10,Test the lock,True,The locked gate blocks the actor. Both items remain.,Committed,2,2,1569,249,1877,COLLISION,plan answer,0,0,advisor
+small-v4,11,Open the pass,True,The gate opens and consumes the key. The wick remains.,Committed,2,2,1615,276,1804,UNLOCKED,plan answer,0,0,advisor
+small-v4,12,Through the ridge,True,"Crossed through the open gate and stopped at (6,3). The spoken update treated the revision r9 as a location.",Committed,2,2,1565,398,2565,MOVED MOVED,plan answer,0,0,advisor
+small-v4,13,A second errand,True,Both entities appear in one turn.,Committed,2,2,1709,276,1973,CREATED CREATED,plan answer,0,0,advisor
+small-v4,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,2,1809,359,2431,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+small-v4,15,First light,True,"After a rejected preview the revised cell lit the beacon, consumed the wick and changed the objective to Complete. This meets the existing check, though medicine was still pending.",Committed,3,3,3111,590,3733,LIT UPDATED,plan continue answer,0,1,advisor
+small-v4,16,A change of plans,True,"Checked the route to saved camp (1,3) and reported 14 steps, the open pass and the lit beacon without moving.",Answer,2,2,3251,257,2085,,plan continue,1,0,advisor
+small-v4,17,The ranger’s parcel,True,"Reach (9,5) carrying the medicine.",Committed,2,2,1646,305,2219,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+small-v4,18,Homeward,True,"Return to (1,3) with the medicine.",Committed,2,2,1804,312,2245,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+small-v4,19,Hand over the parcel,True,"Left medicine at (1,3), stepped to (0,3) and cleared the fog. The reply qualified the goal label despite the verified delivery.",Committed,2,2,1669,412,2638,DROPPED MOVED UPDATED,plan answer,0,0,advisor
+small-v4,20,Field report,True,"The server displayed the map. The answer confirmed medicine at camp (1,3), the active north beacon and the empty pack. No state changed.",Answer,2,2,3170,354,2162,,plan continue,1,0,advisor

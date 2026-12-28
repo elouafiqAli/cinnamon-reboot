@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { scopedProtocol } from "./protocol.ts";
 import { Actor } from "./actor.ts";
 import { Advisor } from "./advisor.ts";
 import { codegen } from "./codegen.ts";
@@ -19,9 +20,7 @@ if (!hosted && !["on", "off"].includes(process.env.GRID_THINKING ?? ""))
   throw Error("Set GRID_THINKING to on or off");
 if (backend === "dory" && !["1", "2", "3", "4"].includes(process.env.DORY_LOOPS ?? ""))
   throw Error("Set the Dory server loop count");
-const protocol = process.env.GRID_PROTOCOL;
-if (protocol && (backend !== "cascade-3" || !["cascade-v2", "cascade-v3"].includes(protocol)))
-  throw Error("Unsupported agent protocol for this model");
+const protocol = scopedProtocol();
 log("live.settings", {
   protocol,
   backend,
@@ -37,6 +36,7 @@ const advisor = new Advisor();
 const actor = new Actor(grid, advisor);
 try {
   let before = await grid.observe();
+  let invalidRequests = 0;
   for (const [index, { question, title, expected }] of tasks.entries()) {
     const number = index + 1;
     log("turn.start", {
@@ -55,7 +55,12 @@ try {
       error = errorText(e);
       log("turn.error", { number, error });
       actor.cancel();
-      if (/HTTP [45]\d\d|worker stopped|ConnectError|Unexpected .* model/.test(error)) throw e;
+      // An isolated unprocessable Tinker prompt fails this task. Do not replay
+      // any action or spend the rest of the campaign on repeated API errors.
+      if (protocol === "inkling-v4" && error === "Inkling HTTP 422" && ++invalidRequests === 1) {
+        console.log("Unprocessable request. Continuing after recording a failed turn.");
+      } else if (/HTTP [45]\d\d|worker stopped|ConnectError|Unexpected .* model/.test(error))
+        throw e;
     }
     const world = await grid.observe();
     const verified = isDeepStrictEqual(receipt?.world ?? before, world);

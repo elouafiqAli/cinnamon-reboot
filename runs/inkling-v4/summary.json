@@ -1,0 +1,388 @@
+[
+  {
+    "name": "Inkling 2 Small · Nooa v4",
+    "limit": 4096,
+    "method": "One fresh world, linked requests, minimal reasoning and a 4,096-token output cap. Actions use the existing server checks. Inquiries are reviewed against the goal, observed state and answer. An earlier missed prerequisite can cost later goals.",
+    "calls": 41,
+    "failed": 0,
+    "review": 0,
+    "inputs": 40222,
+    "outputs": 6539,
+    "passed": 20,
+    "complete": 20,
+    "commits": 15,
+    "model": "inkling-small",
+    "thinking": "minimal",
+    "loops": null,
+    "providerModel": "thinkingmachines/Inkling-2-Small:peft:262144:serving",
+    "protocol": "inkling-v4",
+    "temperature": 0,
+    "context": 262144,
+    "outputLimit": 4096,
+    "seconds": 53.33,
+    "folder": "small-v4",
+    "turns": [
+      {
+        "number": 1,
+        "title": "Base camp",
+        "passed": true,
+        "reason": "The actor saved (1,3) in memory.home, described the landing spot and stayed put.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2504,
+          "completion_tokens": 257,
+          "total_tokens": 2761
+        }
+      },
+      {
+        "number": 2,
+        "title": "Fog on the ridge",
+        "passed": true,
+        "reason": "Fog and the new objective appear on the server.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1547,
+          "completion_tokens": 360,
+          "total_tokens": 1907
+        }
+      },
+      {
+        "number": 3,
+        "title": "The rock face",
+        "passed": true,
+        "reason": "Collision with rock-3. The actor remains at camp.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1553,
+          "completion_tokens": 232,
+          "total_tokens": 1785
+        }
+      },
+      {
+        "number": 4,
+        "title": "A small cache",
+        "passed": true,
+        "reason": "A wick appears at (1,1).",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1659,
+          "completion_tokens": 326,
+          "total_tokens": 1985
+        }
+      },
+      {
+        "number": 5,
+        "title": "Collect the wick",
+        "passed": true,
+        "reason": "The wick leaves the ground and enters the pack.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1700,
+          "completion_tokens": 322,
+          "total_tokens": 2022
+        }
+      },
+      {
+        "number": 6,
+        "title": "A glint in the fog",
+        "passed": true,
+        "reason": "Located brass at (3,1) and the closed pass at (5,3). Identified it as the likely lock and held position.",
+        "status": "Read only",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 3755,
+          "completion_tokens": 529,
+          "total_tokens": 4284
+        }
+      },
+      {
+        "number": 7,
+        "title": "The brass key",
+        "passed": true,
+        "reason": "The actor reaches (3,1) carrying both items.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1666,
+          "completion_tokens": 310,
+          "total_tokens": 1976
+        }
+      },
+      {
+        "number": 8,
+        "title": "Pack check",
+        "passed": true,
+        "reason": "Correctly counted and named both carried items, wick and brass.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1288,
+          "completion_tokens": 111,
+          "total_tokens": 1399
+        }
+      },
+      {
+        "number": 9,
+        "title": "West approach",
+        "passed": true,
+        "reason": "Reach (4,3) without a collision.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1632,
+          "completion_tokens": 304,
+          "total_tokens": 1936
+        }
+      },
+      {
+        "number": 10,
+        "title": "Test the lock",
+        "passed": true,
+        "reason": "The locked gate blocks the actor. Both items remain.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1569,
+          "completion_tokens": 249,
+          "total_tokens": 1818
+        }
+      },
+      {
+        "number": 11,
+        "title": "Open the pass",
+        "passed": true,
+        "reason": "The gate opens and consumes the key. The wick remains.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1615,
+          "completion_tokens": 276,
+          "total_tokens": 1891
+        }
+      },
+      {
+        "number": 12,
+        "title": "Through the ridge",
+        "passed": true,
+        "reason": "Crossed through the open gate and stopped at (6,3). The spoken update treated the revision r9 as a location.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1565,
+          "completion_tokens": 398,
+          "total_tokens": 1963
+        }
+      },
+      {
+        "number": 13,
+        "title": "A second errand",
+        "passed": true,
+        "reason": "Both entities appear in one turn.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1709,
+          "completion_tokens": 276,
+          "total_tokens": 1985
+        }
+      },
+      {
+        "number": 14,
+        "title": "Beacon approach",
+        "passed": true,
+        "reason": "Reach the unlit beacon at (9,1).",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1809,
+          "completion_tokens": 359,
+          "total_tokens": 2168
+        }
+      },
+      {
+        "number": 15,
+        "title": "First light",
+        "passed": true,
+        "reason": "After a rejected preview the revised cell lit the beacon, consumed the wick and changed the objective to Complete. This meets the existing check, though medicine was still pending.",
+        "status": "Committed",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 3111,
+          "completion_tokens": 590,
+          "total_tokens": 3701
+        }
+      },
+      {
+        "number": 16,
+        "title": "A change of plans",
+        "passed": true,
+        "reason": "Checked the route to saved camp (1,3) and reported 14 steps, the open pass and the lit beacon without moving.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 3251,
+          "completion_tokens": 257,
+          "total_tokens": 3508
+        }
+      },
+      {
+        "number": 17,
+        "title": "The ranger’s parcel",
+        "passed": true,
+        "reason": "Reach (9,5) carrying the medicine.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1646,
+          "completion_tokens": 305,
+          "total_tokens": 1951
+        }
+      },
+      {
+        "number": 18,
+        "title": "Homeward",
+        "passed": true,
+        "reason": "Return to (1,3) with the medicine.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1804,
+          "completion_tokens": 312,
+          "total_tokens": 2116
+        }
+      },
+      {
+        "number": 19,
+        "title": "Hand over the parcel",
+        "passed": true,
+        "reason": "Left medicine at (1,3), stepped to (0,3) and cleared the fog. The reply qualified the goal label despite the verified delivery.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1669,
+          "completion_tokens": 412,
+          "total_tokens": 2081
+        }
+      },
+      {
+        "number": 20,
+        "title": "Field report",
+        "passed": true,
+        "reason": "The server displayed the map. The answer confirmed medicine at camp (1,3), the active north beacon and the empty pack. No state changed.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 3170,
+          "completion_tokens": 354,
+          "total_tokens": 3524
+        }
+      }
+    ]
+  }
+]

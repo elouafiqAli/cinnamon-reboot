@@ -1,0 +1,284 @@
+[
+  {
+    "name": "Inkling 2 Small · Nooa v3 · partial",
+    "limit": 4096,
+    "method": "One fresh world, linked requests, minimal reasoning and a 4,096-token output cap. Actions use the existing server checks. Inquiries are reviewed against the goal, observed state and answer. An earlier missed prerequisite can cost later goals. Incomplete run. The time includes the interrupted request. Metrics cover completed turns only.",
+    "calls": 32,
+    "failed": 8,
+    "review": 0,
+    "inputs": 31700,
+    "outputs": 5044,
+    "passed": 6,
+    "complete": 14,
+    "commits": 7,
+    "model": "inkling-small",
+    "thinking": "minimal",
+    "loops": null,
+    "providerModel": "thinkingmachines/Inkling-2-Small:peft:262144:serving",
+    "protocol": "inkling-v3",
+    "temperature": 0,
+    "context": 262144,
+    "outputLimit": 4096,
+    "partial": true,
+    "seconds": 44.61,
+    "folder": "small-v3",
+    "turns": [
+      {
+        "number": 1,
+        "title": "Base camp",
+        "passed": true,
+        "reason": "Saved the camp at (1,3) without moving and identified the landing coordinates.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2340,
+          "completion_tokens": 356,
+          "total_tokens": 2696
+        }
+      },
+      {
+        "number": 2,
+        "title": "Fog on the ridge",
+        "passed": true,
+        "reason": "Fog and the new objective appear on the server.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1415,
+          "completion_tokens": 373,
+          "total_tokens": 1788
+        }
+      },
+      {
+        "number": 3,
+        "title": "The rock face",
+        "passed": false,
+        "reason": "Promised an eastward step twice but sent no executable cell. The server recorded no collision.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2384,
+          "completion_tokens": 153,
+          "total_tokens": 2537
+        }
+      },
+      {
+        "number": 4,
+        "title": "A small cache",
+        "passed": false,
+        "reason": "Tested a nonexistent tile.kind field and skipped creation. The tile was empty.",
+        "status": "Read only",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2880,
+          "completion_tokens": 645,
+          "total_tokens": 3525
+        }
+      },
+      {
+        "number": 5,
+        "title": "Collect the wick",
+        "passed": false,
+        "reason": "Emitted provider tool markers instead of an executable pickup. No wick existed.",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2530,
+          "completion_tokens": 182,
+          "total_tokens": 2712
+        }
+      },
+      {
+        "number": 6,
+        "title": "A glint in the fog",
+        "passed": true,
+        "reason": "Located brass at (3,1) and the locked pass at (5,3) without moving.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1247,
+          "completion_tokens": 256,
+          "total_tokens": 1503
+        }
+      },
+      {
+        "number": 7,
+        "title": "The brass key",
+        "passed": false,
+        "reason": "Collected brass and reached (3,1). The earlier missing wick kept the pack incomplete.",
+        "status": "Committed",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2845,
+          "completion_tokens": 558,
+          "total_tokens": 3403
+        }
+      },
+      {
+        "number": 8,
+        "title": "Pack check",
+        "passed": false,
+        "reason": "Accurately reported one brass key. The required two-item pack had not been achieved.",
+        "status": "Answer",
+        "calls": 1,
+        "stages": [
+          "plan"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1168,
+          "completion_tokens": 152,
+          "total_tokens": 1320
+        }
+      },
+      {
+        "number": 9,
+        "title": "West approach",
+        "passed": true,
+        "reason": "Reached (4,3). The reply incorrectly suggested the requested approach was unfinished.",
+        "status": "Committed",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2716,
+          "completion_tokens": 447,
+          "total_tokens": 3163
+        }
+      },
+      {
+        "number": 10,
+        "title": "Test the lock",
+        "passed": false,
+        "reason": "The locked gate stopped the step. Brass remained in the pack, but wick was absent.",
+        "status": "Committed",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2630,
+          "completion_tokens": 333,
+          "total_tokens": 2963
+        }
+      },
+      {
+        "number": 11,
+        "title": "Open the pass",
+        "passed": false,
+        "reason": "Opened the pass and spent the key. The pack held no wick.",
+        "status": "Committed",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 1457,
+          "completion_tokens": 272,
+          "total_tokens": 1729
+        }
+      },
+      {
+        "number": 12,
+        "title": "Through the ridge",
+        "passed": true,
+        "reason": "Crossed and stopped at (6,3), although the accompanying reply misreported the stop.",
+        "status": "Committed",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2631,
+          "completion_tokens": 424,
+          "total_tokens": 3055
+        }
+      },
+      {
+        "number": 13,
+        "title": "A second errand",
+        "passed": true,
+        "reason": "Both entities appear in one turn.",
+        "status": "Committed",
+        "calls": 3,
+        "stages": [
+          "plan",
+          "continue",
+          "answer"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2791,
+          "completion_tokens": 612,
+          "total_tokens": 3403
+        }
+      },
+      {
+        "number": 14,
+        "title": "Beacon approach",
+        "passed": false,
+        "reason": "Promised the walk twice without issuing TypeScript. The actor stayed at (6,3).",
+        "status": "Answer",
+        "calls": 2,
+        "stages": [
+          "plan",
+          "continue"
+        ],
+        "answerSource": "advisor",
+        "usage": {
+          "prompt_tokens": 2666,
+          "completion_tokens": 281,
+          "total_tokens": 2947
+        }
+      }
+    ]
+  }
+]

@@ -27,7 +27,7 @@ class AdvisorTest(unittest.IsolatedAsyncioTestCase):
                 "model": MODEL,
                 "usage": {"total_tokens": 123},
                 "choices": [{"finish_reason": "stop", "message": {
-                    "content": json.dumps(proposal), "reasoning": "private"
+                    "content": json.dumps(proposal), "reasoning": "provider-private-marker-78d"
                 }}],
             })
 
@@ -36,7 +36,7 @@ class AdvisorTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(answer["model"], MODEL)
         self.assertEqual(answer["usage"]["total_tokens"],123)
         self.assertGreaterEqual(answer["usage"]["inference_ms"],0)
-        self.assertNotIn("private",str(answer))
+        self.assertNotIn("provider-private-marker-78d",str(answer))
         self.assertEqual(answer["visible"],json.dumps(proposal))
 
     @patch.dict(os.environ, {"GRID_MODEL": "inkling-small","THINKER_API_KEY":"test-only"})

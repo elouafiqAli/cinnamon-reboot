@@ -128,8 +128,10 @@ export function readRun(
     assert.equal(requests.length, replies.length);
     const stages = requests.map((r) => (r.data.observation as { stage?: string }).stage);
     const conversation = stages[0] === "plan";
-    const cascade = gpu?.protocol === "cascade-v2" || gpu?.protocol === "cascade-v3";
-    if (cascade) {
+    const scoped = ["cascade-v2", "cascade-v3", "inkling-v3", "inkling-v4"].includes(
+      gpu?.protocol ?? "",
+    );
+    if (scoped) {
       assert(/^plan(,continue)?(,answer){0,2}$/.test(stages.join(",")));
       const answers = stages.filter((s) => s === "answer").length;
       if (answers === 2) {
@@ -155,7 +157,7 @@ export function readRun(
       if (j && !conversation) assert.equal(observation.finalCell, true);
       if (gpu) assert.equal(response.model, gpu.providerModel ?? gpu.model);
       else assert.match(response.model, /^thinkingmachines\/Inkling-2-Mini:/);
-      if (cascade) {
+      if (scoped) {
         // A malformed preflight reply gets a format correction without running a cell.
         if (stages[j] === "answer") assert(!response.proposal?.code);
         else if (response.proposal)
@@ -167,7 +169,7 @@ export function readRun(
       usage.completion_tokens += response.usage?.completion_tokens ?? 0;
       usage.total_tokens += response.usage?.total_tokens ?? 0;
     }
-    if (cascade) assert.equal(nextCell, cells.length);
+    if (scoped) assert.equal(nextCell, cells.length);
     inputs += usage.prompt_tokens;
     outputs += usage.completion_tokens;
     const proposals = replies.filter((r, i) => stages[i] !== "answer");

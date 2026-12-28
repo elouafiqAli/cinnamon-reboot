@@ -125,14 +125,16 @@ def collect(root):
 def comparison_table(root):
     """Aggregate mission goals and spoken report counts without mixing in the frozen test."""
     rows = []
-    for suite in ("inkling-revised", "gpu-revised", "cascade-revised", "cascade-v2", "cascade-v3"):
+    for suite in ("inkling-revised", "gpu-revised", "cascade-revised", "cascade-v2", "cascade-v3",
+                  "inkling-v3", "inkling-v4"):
         with (root / suite / "campaigns.csv").open() as stream:
             for row in csv.DictReader(stream):
                 turns = read(root / suite / row["run"] / "review.json")["turns"]
                 inquiries = {1, 6, 8, 16, 20}
                 actions = sum(t["passed"] for t in turns if t["number"] not in inquiries)
                 answers = sum(t["passed"] for t in turns if t["number"] in inquiries)
-                assert len(turns) == 20 and actions + answers == int(row["passed"])
+                assert len(turns) == int(row["completed"]) and actions + answers == int(row["passed"])
+                assert (len(turns) < 20) == (row["partial"] == "True")
                 if suite.startswith("cascade-"):
                     row["run"] = "cascade-3-" + suite.split("-")[1].replace("revised", "original")
                 row.update(actions_passed=actions, inquiries_passed=answers)

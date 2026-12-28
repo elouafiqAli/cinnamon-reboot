@@ -1,3 +1,5 @@
+import { scopedProtocol } from "./protocol.ts";
+import { briefSmall, DropRecords, smallReceipt } from "./inkling.ts";
 import { context, type Feedback, type Observation } from "./context.ts";
 import type { GridClient } from "./client.ts";
 import { ReplyFormatError, type Advisor, type Exchange, type Proposal } from "./advisor.ts";
@@ -70,7 +72,7 @@ function checkPickup(question: string, actions: Cell["actions"], preview: Turn) 
   );
 }
 
-export function receiptText(before: World, receipt: Turn, question: string) {
+export function receiptText(before: World, receipt: Turn, question: string, small = false) {
   const w = receipt.world;
   const previous = new Map(before.entities.map((e) => [e.id, e]));
   const changes = w.entities.filter(
@@ -85,8 +87,12 @@ export function receiptText(before: World, receipt: Turn, question: string) {
       w.actor.y +
       ") · pack " +
       (w.actor.inventory.map((i) => i.id).join(", ") || "empty"),
-    w.weather + " · " + w.objective,
-    ...receipt.events.map((e) => e.outcome + " · " + e.message),
+    ...(small
+      ? smallReceipt(w, receipt)
+      : [
+          w.weather + " · " + w.objective,
+          ...receipt.events.map((e) => e.outcome + " · " + e.message),
+        ]),
     ...changes.map((e) => "Changed · " + JSON.stringify(e)),
     ...gone.map((e) => "Removed from ground · " + e.id),
   ];
@@ -123,16 +129,18 @@ export class Actor {
   history: Exchange[] = [];
   pending?: Plan;
   lastAnswer = "";
-  private readonly cascade: boolean;
+  private readonly scoped: boolean;
+  private readonly drops?: DropRecords;
   private readonly locationChecks: boolean;
   constructor(
     grid: GridClient,
     advisor: Advisor,
-    cascade = process.env.GRID_MODEL === "cascade-3" &&
-      ["cascade-v2", "cascade-v3"].includes(process.env.GRID_PROTOCOL ?? ""),
-    locationChecks = process.env.GRID_PROTOCOL === "cascade-v3",
+    scoped = Boolean(scopedProtocol()),
+    locationChecks = scopedProtocol() !== undefined && scopedProtocol() !== "cascade-v2",
+    small = scopedProtocol()?.startsWith("inkling-") ?? false,
   ) {
-    this.cascade = cascade;
+    this.scoped = scoped;
+    if (small) this.drops = new DropRecords();
     this.locationChecks = locationChecks;
     this.grid = grid;
     this.advisor = advisor;
@@ -145,7 +153,7 @@ export class Actor {
       try {
         reply = await this.advisor.advise(request);
       } catch (error) {
-        if (!this.cascade || !(error instanceof ReplyFormatError)) throw error;
+        if (!this.scoped || !(error instanceof ReplyFormatError)) throw error;
         // Reporting is speech-only. A retry has no path back into preview or play.
         reply = await this.advisor.advise({ ...request, retry: true });
       }
@@ -172,8 +180,10 @@ export class Actor {
         ? await context(this.grid, question, this.memory, this.history)
         : undefined;
     const live = obs && !options.script ? obs : undefined;
-    const scoped = this.cascade && live;
+    const scoped = this.scoped && live;
     const markHere = scoped && this.locationChecks && wantsMarker(question);
+    const before = obs ? await this.grid.snapshot(obs.world.revision) : await this.grid.observe();
+    let requireRoute = false;
     if (scoped) {
       if (markHere)
         scoped.rules.push(
@@ -183,8 +193,8 @@ export class Actor {
       scoped.readOnly ||= scope.readOnly;
       scoped.displayMap = scope.map;
       scoped.rules.push(...scope.rules);
+      if (this.drops) requireRoute = briefSmall(scoped, before, this.drops, scope.measureHome);
     }
-    const before = obs ? await this.grid.snapshot(obs.world.revision) : await this.grid.observe();
     let proposal: Proposal = {
       advice: "Actor’s TypeScript cell",
       code: options.code ?? "",
@@ -235,6 +245,10 @@ export class Actor {
         }
         if (scoped) {
           checkCascadeScope(question, result, before, this.memory);
+          if (requireRoute && !result.checks.length && !first?.checks.length)
+            throw Error(
+              "Missing route evidence. Use checkRoute(memory.home.x, memory.home.y) before reporting.",
+            );
           if (markHere) {
             const home = result.memory.home;
             if (
@@ -358,7 +372,8 @@ export class Actor {
         rows: receipt.world.map,
       });
     }
-    const confirmed = receiptText(before, receipt, question);
+    this.drops?.accept(receipt);
+    const confirmed = receiptText(before, receipt, question, Boolean(this.drops));
     const important = receipt.events.filter((e) => e.outcome !== "MOVED");
     const summary = (important.length ? important : receipt.events.slice(-1))
       .map((e) => e.message)

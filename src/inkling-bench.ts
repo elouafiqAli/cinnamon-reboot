@@ -2,26 +2,28 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { strict as assert } from "node:assert";
-import { readRun, transcript } from "./report.ts";
+import { readExecution, readRun, transcript } from "./report.ts";
 import { writeViewer } from "./replay.ts";
 
 const mode = process.argv[2] ?? "report";
-const folder = process.argv[3] ?? "runs/inkling-revised";
-const sizes = ["mini", "small"] as const;
-function metadata(size: (typeof sizes)[number]) {
+const version = /^(?:run|report)-(v[34])$/.exec(mode)?.[1];
+const folder = process.argv[3] ?? "runs/inkling-" + (version ?? "revised");
+const sizes = version ? ["small-" + version] : ["mini", "small"];
+function metadata(size: string) {
   const variant = size === "mini" ? "Mini" : "Small";
   return {
     model: size === "mini" ? "inkling" : "inkling-small",
     thinking: "minimal",
     loops: null,
     providerModel: "thinkingmachines/Inkling-2-" + variant + ":peft:262144:serving",
-    name: "Inkling 2 " + variant,
+    name: "Inkling 2 " + variant + (version ? " · Nooa " + version : ""),
+    ...(version ? { protocol: "inkling-" + version } : {}),
     temperature: 0,
     context: 262144,
     outputLimit: 4096,
   };
 }
-if (mode === "run") {
+if (mode === "run" || (version && mode === "run-" + version)) {
   const root = process.argv[3] ?? "logs/inkling-" + Date.now();
   mkdirSync(root, { mode: 0o700 });
   console.log("Results", root);
@@ -33,7 +35,11 @@ if (mode === "run") {
     const start = performance.now();
     const child = spawnSync(process.execPath, ["src/live.ts"], {
       encoding: "utf8",
-      env: { ...process.env, GRID_MODEL: settings.model },
+      env: {
+        ...process.env,
+        GRID_MODEL: settings.model,
+        GRID_PROTOCOL: settings.protocol,
+      },
     });
     const seconds = Number(((performance.now() - start) / 1000).toFixed(2));
     const output = child.stdout ?? "";
@@ -48,19 +54,44 @@ if (mode === "run") {
       throw Error("Campaign interrupted. Check the local session log.");
     console.log(size, "completed in", seconds, "seconds");
   }
-  console.log("Export with node src/inkling-bench.ts report", root);
+  console.log(
+    "Export with node src/inkling-bench.ts",
+    version ? "report-" + version : "report",
+    root,
+  );
 } else {
-  assert.equal(mode, "report");
+  assert.equal(mode, version ? "report-" + version : "report");
   const runs = sizes.map((size) => {
     const dir = join(folder, size);
     const { seconds, ...settings } = JSON.parse(readFileSync(join(dir, "metadata.json"), "utf8"));
     assert.deepEqual(settings, metadata(size));
     assert(Number.isFinite(seconds) && seconds > 0);
-    const run = readRun(dir, settings.name, settings.outputLimit, settings);
-    writeFileSync(join(dir, "transcript.md"), transcript(run, true), { mode: 0o600 });
-    return { ...run, ...settings, seconds, folder: size };
+    const records = readExecution(dir);
+    const interrupted = version && !records.some((r) => r.event === "live.complete");
+    const extra = interrupted ? { partial: true } : {};
+    const run = readRun(
+      dir,
+      settings.name,
+      settings.outputLimit,
+      { ...settings, ...extra },
+      records,
+    );
+    if (interrupted) {
+      const failed = records.findLast((r) => r.event === "turn.error");
+      assert(failed && failed.data.number === run.frames.length + 1);
+      run.name += " · partial";
+      run.method +=
+        " Incomplete run. The time includes the interrupted request. Metrics cover completed turns only.";
+    }
+    writeFileSync(join(dir, "transcript.md"), transcript(run, true), {
+      mode: 0o600,
+    });
+    return { ...run, ...settings, ...extra, name: run.name, seconds, folder: size };
   });
-  writeViewer(join(folder, "replay.html"), { label: "Thinking Machines · Inkling 2", runs });
+  writeViewer(join(folder, "replay.html"), {
+    label: "Thinking Machines · Inkling 2",
+    runs,
+  });
   const summary = runs.map(({ frames, ...stats }) => ({
     ...stats,
     turns: frames.map((f) => ({
