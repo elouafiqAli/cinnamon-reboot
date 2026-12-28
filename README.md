@@ -2,9 +2,35 @@
 
 In Griswold, a fogbound mountain pass separates camp from a signal beacon. The player is the **actor**. **Nooa**, a qilin built on NVIDIA’s NOOA framework, is the advisor. Nooa sees a compact observation and can answer directly or propose TypeScript. The actor sees the proposed actions and the server’s preview before deciding whether to move.
 
-## Play in 3D
+## Watch a 3D simulation
 
-Download [Gridworld-3D.html](Gridworld-3D.html) and open it in a WebGL 2 browser. The game includes Three.js, the character drawings, scenery, fonts, sound effects and a recorded expedition. It runs offline. Progress lasts for the current page session.
+[Download Gridworld-3D.html](https://github.com/elouafiqAli/cinnamon-reboot/raw/refs/heads/main/Gridworld-3D.html) and open the saved file in a WebGL 2 browser. It runs offline. Inkling 2 Small v4 starts automatically. Select the portrait at top left to change agents, or **Stats** to compare all 12 complete recordings. Select **Exit** to play the adventure yourself.
+
+![Dory 2.0 with thinking off misses the cache goal. Pip reacts and the trail log shows the recorded conversation.](world/replay-example.jpg)
+
+Try the fourth goal with Dory 2.0, four loops and thinking off. Select **Next miss** to see the cache error. Open the portrait menu, check **Start the next agent at this goal**, then select Inkling 2 Small. Each agent arrives with the inventory and history from its own run.
+
+| Control | Effect |
+| --- | --- |
+| Space | Pause, resume or replay after the ending |
+| Comma and period | Step back or forward one simulation frame at 30 frames per second |
+| Left and right arrows | Step between dialogue pages, actions and verdicts |
+| Timeline slider | Seek to any frame |
+| Speed button | Cycle through 1×, 2×, 4× and 0.5× |
+| 20 goal segments | Replay a chosen goal |
+| A, S, F | Choose agent, compare stats, jump to the next miss |
+| G or the goal title | Inspect a turn, including its original conversation, TypeScript, committed actions and result |
+| M, B, C | Check the map and target, open the satchel or change camera view |
+
+The gold ring marks the target tile when a goal has one. The tracker fills green or red as each goal is graded. A miss gives Pip a dizzy reaction and an explanation. The two requested collisions count as successes when correctly performed. Reduced-motion preferences disable screen shake.
+
+On wide screens the **Trail log** keeps the conversation through the current point. Select any line to revisit it. Phones keep the current speech bubble and turn inspector. The game uses model names for speakers and greetings. The inspector preserves recorded wording. The characters and personalities are original illustrations, and the speech and outcomes come from the archived runs.
+
+### How runs are selected
+
+[The roster builder](world/roster.mjs) groups recordings by model, size, loop count and thinking setting. It keeps the highest number of goals met among reviewed, complete 20-turn runs in each group. This selects Small v4 and Cascade v3 and preserves separately selectable Dory settings. The three older Dory runs have no separate post-action reply. Dory's interrupted two-loop thinking run is excluded. The cards report the actual recorded action and question scores, model calls and elapsed campaign time. Playback uses a separate reading and animation clock. Hardware and protocols varied across recordings.
+
+## Free play
 
 Play Pip, a fox courier. Find a wick and brass key, unlock the pass, light the beacon and bring the ranger’s medicine back to camp. Eight trail stars are hidden around Griswold. Tap Nooa’s flying lantern or the quest card for a hint, the quest log or a guided walk. The trail map lets you choose a destination. A closed pass and the rocks still block movement.
 
@@ -18,11 +44,11 @@ Play Pip, a fox courier. Find a wick and brass key, unlock the pass, light the b
 | Change view | C for a wide or close view, drag to look around |
 | Pause, sound or restart | Esc or the pause button |
 
-**Watch Nooa** plays the recorded 20-turn Inkling 2 Small v4 expedition. Use the arrows to switch turns and the speed control for 1×, 2× or 4×. Select the turn title to inspect the conversation, public plan and TypeScript. Exit returns you to your last completed free-play action.
+**Agent replays** returns to the automatic simulation. Returning to the trail restores the last completed free-play action for this page session. Open the HTML with `#play` to go directly to free play.
 
 Both modes use the same `simulate` and `route` functions as the GraphQL server. Free play starts with the wick, parcel and landslide in place and uses scripted hints. The replay starts at revision zero and applies the recorded accepted actions, including the creation of those entities. Recorded code is displayed as text. No API key, inference service or server is needed.
 
-To rebuild, use Node 24.2 or newer, run `npm ci`, then `npm run world`. The build reads the checked-in Small v4 trace. The source is in [world/](world/). [Quest tests](test/quest.test.ts) cover alternate item orders and the handover. [Replay tests](test/expedition.test.ts) compare every turn with the server log.
+To rebuild, use Node 24.2 or newer, run `npm ci`, then `npm run world`. The build reads the checked-in model traces. The source is in [world/](world/). [Quest tests](test/quest.test.ts) cover alternate item orders and the handover. [Roster tests](test/roster.test.ts) compare all 240 turns with their source records. [Timeline tests](test/timeline.test.ts) verify cumulative scores, frame stepping, rewind and collision handling.
 
 ## Experiment reports
 

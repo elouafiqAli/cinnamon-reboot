@@ -206,7 +206,16 @@ function eye(c, x, y, side, p) {
   c.save();
   c.translate(x, y);
   c.rotate(0.05 * side);
-  if (p.ouch) {
+  if (p.dizzy) {
+    c.rotate(p.orbit * side);
+    oval(c, 0, 0, 23, 23, CREAM);
+    line(c, "M-2 1 C-2-7 9-5 9 3 C9 17-14 14-14-1 C-14-23 19-22 19 0 C19 24-13 29-21 7", 6);
+  } else if (p.disappointed) {
+    oval(c, 0, 2, 16, 17, INK);
+    oval(c, 0, 12, 11, 5, "#68cddd");
+    oval(c, -5, -3, 6, 6, "#fffef7");
+    oval(c, 6, 2, 3, 3, "#fff9d6");
+  } else if (p.ouch) {
     c.scale(-side, 1);
     line(c, "M-10-9 L8 1 L-10 10", 6.5);
   } else if (p.happy || p.blink > 0.75) {
@@ -222,7 +231,9 @@ function eye(c, x, y, side, p) {
   c.restore();
 }
 function muzzle(c, p) {
-  if (p.ouch) {
+  if (p.disappointed) {
+    line(c, "M12 182 Q26 165 45 180", 6);
+  } else if (p.ouch) {
     line(c, "M13 178 Q20 169 28 176 Q34 169 42 176", 4.5);
   } else if (p.air) {
     oval(c, 29, 176, 7, 9, INK);
@@ -280,7 +291,13 @@ function head(c, p, rim) {
     const brow = p.ouch ? 4 : -2 * p.joy;
     c.save();
     c.translate(0, brow);
-    line(c, "M-38 103 Q-30 96-21 99 M61 98 Q70 95 76 101", 5.3);
+    if (p.disappointed) {
+      line(c, "M-45 111 Q-29 111-17 97 M54 96 Q65 108 81 109", 6.5);
+      paint(c, "M-75 82 C-78 94-96 108-88 119 C-80 131-62 124-63 111 Q-64 100-75 82Z", "#69e2ff", 5);
+      line(c, "M-82 111 L-81 115", 4, PAPER);
+    } else {
+      line(c, "M-38 103 Q-30 96-21 99 M61 98 Q70 95 76 101", 5.3);
+    }
     c.restore();
     eye(c, -23, 130, -1, p);
     eye(c, 68, 128, 1, p);
@@ -292,7 +309,66 @@ function head(c, p, rim) {
 // Positive angles swing the paws out. Progress controls the whole gesture
 // while the caller remains responsible for moving the feet through the world.
 const pulse = (t) => (t <= 0 || t >= 1 ? 0 : Math.sin(Math.PI * t));
+
+function ease(t) {
+  const u = Math.max(0, Math.min(1, t));
+  return u * u * (3 - 2 * u);
+}
+
+// A missed goal is separate from a collision. Recoil, rattle, then slump.
+// Only action progress drives the gesture, including the held last frame.
+function failedPose(t) {
+  const recoil = pulse(t / 0.24);
+  const wobble = Math.sin(8 * Math.PI * (t - 0.13)) * pulse((t - 0.13) / 0.57);
+  const drop = ease((t - 0.59) / 0.25);
+  const flop = ease(t / 0.17);
+  const settle = pulse((t - 0.71) / 0.22);
+  return {
+    jump: 0,
+    kick: 0.88 * recoil,
+    joy: 0,
+    step: 0,
+    stride: 0,
+    gait: 0,
+    bob: -2 - 13 * recoil + 10 * drop + 6 * settle,
+    lean: -0.17 * recoil + 0.048 * wobble - 0.032 * drop,
+    tilt: -0.04 - 0.08 * recoil + 0.13 * wobble + 0.145 * drop,
+    nod: -3 * recoil + 9 * drop + 4 * settle,
+    look: -6 * drop - 10 * wobble,
+    leftEar: -flop * (0.69 + 0.42 * drop + 0.16 * wobble),
+    rightEar: flop * (0.35 + 0.47 * drop - 0.14 * wobble),
+    tail: 0.17 * recoil - 0.27 * drop + 0.13 * wobble,
+    wind: 0.32 * recoil - 0.48 * drop + 0.2 * wobble,
+    nearArm: 0.62 + 1.11 * recoil + 0.26 * wobble - 0.48 * drop,
+    farArm: 0.53 + 1.23 * recoil - 0.33 * wobble - 0.41 * drop,
+    blink: pulse((t - 0.59) / 0.13),
+    dizzy: t > 0.025 && t < 0.63,
+    air: t > 0.025 && t < 0.68,
+    disappointed: t >= 0.68,
+    orbit: t * Math.PI * 3.8,
+    stars: ease((t - 0.045) / 0.105) * (1 - ease((t - 0.56) / 0.21)),
+  };
+}
+
+function stars(c, p) {
+  const star = "M0-22 L7-8 L22-6 L11 5 L14 20 L0 13 L-14 20 L-11 5 L-22-6 L-7-8Z";
+  for (let i = 0; i < 3; i++) {
+    const angle = p.orbit + (i * Math.PI * 2) / 3;
+    const depth = Math.sin(angle);
+    const size = p.stars * (0.86 + 0.19 * depth);
+    c.save();
+    c.translate(-11 + 104 * Math.cos(angle), 9 + 23 * depth);
+    c.rotate(0.33 * Math.sin(2 * angle));
+    c.scale(size, size);
+    edge(c, star, GOLD, true, 5);
+    edge(c, star, GOLD, false, 5);
+    line(c, "M-9-3 L-4-4", 4, PAPER);
+    c.restore();
+  }
+}
+
 function pose(t, phase, walk, action, progress) {
+  if (action === "fail") return failedPose(progress);
   const wave = pulse(progress);
   const jump = action === "jump" ? wave : 0;
   const bump = action === "bump" ? wave : 0;
@@ -384,6 +460,7 @@ function draw(c, p, face, avatar = false) {
     head(c, p, rim);
     c.restore();
   }
+  if (p.stars > 0) stars(c, p);
   c.restore();
 }
 function sheet(size) {
@@ -427,9 +504,19 @@ export function createHero() {
     turned = 1,
     landed = 1,
     last = -1,
+    lastFailProgress,
     lastFace,
     lastAction;
-  function update({ time = 0, dt = 0, walking = false, face = 1, action = "idle", progress = 0 } = {}) {
+  function update({
+    time = 0,
+    dt = 0,
+    walking = false,
+    face = 1,
+    action = "idle",
+    progress = 0,
+    stride,
+    reverse = 1,
+  } = {}) {
     const moving = walking || action === "walk";
     walk += (Number(moving) - walk) * (1 - Math.exp(-22 * dt));
     phase += dt * 16 * walk;
@@ -445,6 +532,15 @@ export function createHero() {
     } else {
       openness = Math.min(1, openness + dt / 0.09);
     }
+    // Seeking a recording can skip the turn or move backwards through it.
+    if (stride !== undefined) {
+      walk = Number(moving);
+      phase = stride;
+      side = reverse < 0.5 ? -face : face;
+      openness = Math.abs(reverse * 2 - 1);
+      turned = 1;
+      landed = 1;
+    }
     // Scale around the soles every display frame, even between texture draws.
     // A turn always gets one frame on its edge, including at low frame rates.
     const spread = Math.sin((openness * Math.PI) / 2);
@@ -454,7 +550,14 @@ export function createHero() {
     const squash = 0.075 * pulse(landed / 0.1) - 0.022 * pulse((landed - 0.1) / 0.105);
     const width = 0.05 + spread * (0.95 + spring + squash * 0.6);
     sprite.scale.set(size * width, size * (1 - squash), 1);
-    if (time >= last && time - last < 1 / 40 && side === lastFace && action === lastAction) return;
+    if (
+      stride === undefined &&
+      side === lastFace &&
+      action === lastAction &&
+      (action === "fail" ? progress === lastFailProgress : time >= last && time - last < 1 / 40)
+    )
+      return;
+    if (action === "fail") lastFailProgress = progress;
     sprite.center.x = footX(side) / SIZE;
     draw(c, pose(time, phase, walk, action, progress), side);
     texture.needsUpdate = true;

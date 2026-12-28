@@ -379,8 +379,7 @@ kbd {
   padding: 6px 14px;
   background: white;
 }
-#interact:after,
-#speaking:after {
+#interact:after {
   content: "";
   position: absolute;
   top: 100%;
@@ -436,90 +435,6 @@ kbd {
   }
 }
 #touch {
-  display: none;
-}
-#film {
-  bottom: var(--edge);
-  left: 50%;
-  translate: -50% 0;
-  width: min(720px, 95%);
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-}
-#speaking {
-  position: relative;
-  background: white;
-  box-shadow: var(--shade);
-  border: 3px solid var(--ink);
-  border-radius: 32px;
-  padding: 16px 26px 14px;
-  pointer-events: auto;
-  width: 100%;
-}
-#speaking:after {
-  top: -3px;
-  left: 48%;
-  transform: translateY(-50%) rotate(225deg);
-}
-#who {
-  display: block;
-  position: absolute;
-  bottom: calc(100% - 6px);
-  left: 17px;
-  background: var(--teal);
-  border: 2px solid var(--ink);
-  border-radius: 35px;
-  padding: 3px 12px;
-  color: white;
-}
-#speech {
-  display: block;
-  max-height: 13vh;
-  overflow: auto;
-  touch-action: pan-y;
-}
-#player {
-  background: var(--dark);
-  padding: 4px 10px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border-radius: 30px;
-}
-#player button {
-  font: var(--title);
-  font-size: 17px;
-  color: white;
-  min-width: 34px;
-  height: 34px;
-  padding: 4px 8px;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-#player button:hover,
-#player button#toggle {
-  background: var(--sun);
-  color: var(--ink);
-}
-#player button:first-child,
-#player button:nth-child(3) {
-  font-size: 29px;
-  padding-bottom: 8px;
-}
-#player button#chapter {
-  color: var(--sun);
-  max-width: 34vw;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  display: block;
-  overflow: hidden;
-}
-#player button#chapter:hover {
-  color: var(--ink);
-}
-body.filming :is(#quest, #keys, #watch, #touch, #counters, #interact) {
   display: none;
 }
 #panel {
@@ -714,12 +629,6 @@ body.filming :is(#quest, #keys, #watch, #touch, #counters, #interact) {
   #quest {
     transform-origin: bottom left;
   }
-  #speech {
-    font-size: 14px;
-  }
-  #film {
-    gap: 6px;
-  }
 }
 @media (max-width: 540px) {
   #tools,
@@ -766,17 +675,6 @@ body.filming :is(#quest, #keys, #watch, #touch, #counters, #interact) {
   }
   #body {
     padding: 14px;
-  }
-  #player {
-    gap: 0;
-    padding: 3px;
-  }
-  #player button {
-    padding-inline: 5px;
-    font-size: 15px;
-  }
-  #speaking {
-    padding: 12px 17px;
   }
 }
 @media (pointer: coarse), (max-width: 540px) {
@@ -834,13 +732,6 @@ body.filming :is(#quest, #keys, #watch, #touch, #counters, #interact) {
     transform-origin: bottom;
     left: -9%;
     right: -9%;
-  }
-  #film {
-    bottom: 7px;
-    gap: 4px;
-  }
-  #speaking {
-    padding: 8px 14px;
   }
   #watch,
   #quest {

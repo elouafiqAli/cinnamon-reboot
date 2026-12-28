@@ -149,7 +149,7 @@
         ><span><kbd>E</kbd> Interact</span>
       </div>
       <button id="watch" class="gold" data-cmd="watch">
-        <svg><use href="#play" /></svg>Watch Nooa
+        <svg><use href="#play" /></svg>Agent replays
       </button>
       <button id="interact" data-cmd="act" hidden></button>
       <div id="touch">
@@ -161,17 +161,87 @@
         </div>
         <button class="round" data-cmd="jump">Jump</button>
       </div>
-      <div id="film" hidden>
-        <div id="speaking"><b id="who"></b><span id="speech"></span></div>
-        <div id="player">
-          <button data-cmd="prev" aria-label="Previous turn">‹</button>
-          <button data-cmd="play" aria-label="Play or pause" id="toggle"></button>
-          <button data-cmd="next" aria-label="Next turn">›</button>
-          <button id="chapter" data-cmd="chapters"></button>
-          <button id="speed" data-cmd="speed">1×</button>
-          <button data-cmd="exit">Exit</button>
+      <section id="film" hidden aria-label="Recorded simulation">
+        <div id="impact" hidden></div>
+        <nav id="topBar">
+          <button id="choose" data-cmd="agents" title="Switch agent">
+            <span id="agentFace"></span
+            ><span><b id="agentName"></b><small id="agentMode"></small></span>
+            <svg viewBox="0 0 20 20"><path d="m4 8 6 6 6-6" /></svg>
+          </button>
+          <button id="ratings" data-cmd="ratings">
+            <svg><use href="#star" /></svg>Stats
+          </button>
+          <button id="options" data-cmd="pause" title="Replay menu" aria-label="Replay menu">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </nav>
+        <div id="mission">
+          <button id="chapter" data-cmd="chapters" title="View goals, map and TypeScript">
+            <span id="gicon"></span><span><small id="glabel"></small><b id="gtext"></b></span>
+          </button>
+          <div id="marks" aria-label="Select a goal"></div>
         </div>
-      </div>
+        <div id="score" aria-label="Goals so far"></div>
+        <div id="stamp" hidden></div>
+        <div id="deck">
+          <button id="speaking" data-cmd="next" aria-label="Next conversation or action">
+            <span id="who"></span><span id="speech" role="status"></span><small id="pageNo"></small>
+          </button>
+          <nav id="transport" aria-label="Playback">
+            <input id="scrub" type="range" min="0" step="1" value="0" aria-label="Replay frame" />
+            <div id="buttons">
+              <button
+                data-cmd="prev"
+                title="Previous line or action (left)"
+                aria-label="Previous line or action"
+              >
+                <svg viewBox="0 0 24 24"><path d="m19 5-10 7 10 7zM5 5v14" /></svg>
+              </button>
+              <button data-cmd="frameBack" title="Back one frame (,)" aria-label="Back one frame">
+                <svg viewBox="0 0 24 24"><path d="m16 5-8 7 8 7" /></svg>
+              </button>
+              <button
+                data-cmd="play"
+                aria-label="Play or pause"
+                title="Play or pause (Space)"
+                id="toggle"
+              ></button>
+              <button data-cmd="frameNext" title="Advance one frame (.)" aria-label="Advance one frame">
+                <svg viewBox="0 0 24 24"><path d="m8 5 8 7-8 7" /></svg>
+              </button>
+              <button
+                data-cmd="next"
+                title="Next line or action (right)"
+                aria-label="Next line or action"
+              >
+                <svg viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14" /></svg>
+              </button>
+              <span id="frameTime"></span>
+              <button id="speed" data-cmd="speed" title="Playback speed">1×</button>
+              <button id="miss" data-cmd="miss" title="Jump to the next missed goal">Next miss</button>
+              <button data-cmd="exit" title="Return to free play">Exit</button>
+            </div>
+          </nav>
+        </div>
+        <aside id="journal">
+          <header>
+            <b>Trail log</b><button data-cmd="chapters" title="Inspect this turn">Inspect ↗</button>
+          </header>
+          <div id="log" tabindex="0" aria-label="Conversation history"></div>
+          <footer>
+            <button data-cmd="map">
+              <svg><use href="#map" /></svg>Map
+            </button>
+            <button data-cmd="bag">
+              <svg><use href="#bag" /></svg><span id="pack"></span>
+            </button>
+            <button data-cmd="stats">
+              <svg><use href="#step" /></svg><span id="odometer"></span>
+            </button>
+          </footer>
+        </aside>
+      </section>
     </div>
     <dialog id="panel" aria-labelledby="head">
       <header>

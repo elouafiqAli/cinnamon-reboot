@@ -1,8 +1,8 @@
 import { build } from "esbuild";
 import { readFileSync, writeFileSync } from "node:fs";
-import { expedition } from "./expedition.mjs";
+import { roster } from "./roster.mjs";
 const read = (name) => readFileSync(name, "utf8");
-const embedded = JSON.stringify(expedition());
+const embedded = JSON.stringify(roster());
 const game = await build({
   entryPoints: ["world/main.js"],
   bundle: true,
@@ -11,7 +11,7 @@ const game = await build({
   target: "es2021",
   minify: true,
   format: "iife",
-  define: { __EXPEDITION__: embedded },
+  define: { __ROSTER__: embedded },
 });
 const credits = [
   "three/LICENSE",
@@ -21,7 +21,7 @@ const credits = [
 ]
   .map((s) => s + "\n" + read("node_modules/" + s))
   .join("\n\n");
-const css = read("world/style.css").replace(
+const css = (read("world/style.css") + read("world/replay.css")).replace(
   /FONT\((\w+),\s*(\d+)\)/g,
   (_, font, weight) =>
     "url(data:font/woff2;base64," +

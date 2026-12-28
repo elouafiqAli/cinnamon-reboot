@@ -1,6 +1,7 @@
 import { griswold, simulate, route } from "../src/world.ts";
 import { initial, goals, interaction } from "./quest.js";
 import { effects } from "./effects.js";
+import { createPlayback } from "./playback.js";
 import { createScene } from "./scene.js";
 import { X, Z } from "./art.js";
 import { stars } from "./props.js";
@@ -27,26 +28,21 @@ const same = (p, q) => p.x === q.x && p.y === q.y;
 const starAt = (p) => stars.findIndex(([x, y]) => p.x === x && p.y === y);
 const sound = effects(),
   panel = $("panel"),
-  canvas = $("world"),
-  tape = __EXPEDITION__;
+  canvas = $("world");
 const fresh = () => ({ w: initial(), steps: 0, hearts: 3, found: new Set(), face: 1, regen: 0 });
 let free = fresh(),
   game = free,
   worldTime = 0,
   snap = true,
   muted = false;
-let paused = false,
-  turn = -1,
-  rate = 1,
-  ended = false,
-  toastTime = 0;
+let toastTime = 0;
 let destination = null,
   queue = [],
   jump = 0,
   pose,
   held = new Set(),
   lastTime;
-const watching = () => turn >= 0;
+const watching = () => playback.active;
 const goal = () => goals(game.w).find((g) => !g.done);
 const pending = () => queue.length || jump;
 const level = () =>
@@ -59,6 +55,7 @@ try {
     "This trail needs WebGL 2. Enable hardware acceleration or open it in a recent browser.";
   throw error;
 }
+const playback = createPlayback({ env, show, sound });
 $("avatar").append(portrait());
 
 function feedback(text) {
@@ -96,13 +93,6 @@ function hud() {
     objective?.name ?? (game.found.size === stars.length ? "Pass mastered!" : "Find all eight stars");
   $("film").hidden = !replay;
   document.body.classList.toggle("filming", replay);
-  if (replay) {
-    $("toggle").innerHTML = icon(paused ? "play" : "pause");
-    $("chapter").textContent = turn + 1 + " / " + tape.length + " · " + tape[turn].title;
-    $("speed").textContent = rate + "×";
-    $("player").firstElementChild.disabled = !turn;
-    $("player").children[2].disabled = turn === tape.length - 1;
-  }
 }
 function stand() {
   const { x, y } = game.w.actor;
@@ -278,58 +268,24 @@ function act() {
   });
 }
 
-// Replay from the prior accepted state, including inquiry turns with no world changes.
-const frames = [];
-let seed = { ...fresh(), w: griswold() };
-for (const entry of tape) {
-  frames.push(seed);
-  if (!entry.actions.length) continue;
-  const result = simulate(seed.w, seed.w.revision, entry.actions);
-  seed = {
-    ...seed,
-    w: result.world,
-    steps: seed.steps + result.events.filter((e) => e.outcome === "MOVED").length,
-  };
-}
-function speak(name, text) {
-  $("who").textContent = name;
-  $("speech").textContent = text;
-  $("speech").scrollTop = 0;
-}
-function runTurn(index, seek = true) {
-  if (index < 0 || index >= tape.length) return;
-  if (seek) {
-    game = { ...frames[index] };
-    clearMotion();
-  }
-  turn = index;
-  paused = false;
-  ended = false;
-  const t = tape[index];
-  speak("Player", t.question);
-  clip(0.96 + t.question.length * 0.021, null, () => {
-    const report = () => {
-      speak("Nooa", t.answer);
-      clip(1.3 + t.answer.length * 0.025, null, () => {
-        if (index < tape.length - 1) runTurn(index + 1, false);
-        else {
-          paused = true;
-          ended = true;
-          hud();
-          feedback("Run complete!");
-        }
-      });
-    };
-    if (t.actions.length) apply(t.actions, report);
-    else report();
-  });
+function startReplay() {
+  clearMotion();
+  game = fresh();
+  playback.start();
+  syncReplay();
   hud();
 }
+function syncReplay() {
+  const { w, steps, face } = playback.state;
+  Object.assign(game, { w, steps, face });
+  if ($("pack").textContent !== String(w.actor.inventory.length))
+    $("pack").textContent = w.actor.inventory.length;
+  if ($("odometer").textContent !== String(steps)) $("odometer").textContent = steps;
+}
 function exit() {
+  playback.reset();
+  canvas.style.transform = "";
   game = free;
-  turn = -1;
-  paused = false;
-  ended = false;
   clearMotion();
   hud();
 }
@@ -369,10 +325,11 @@ function tick(ms) {
   requestAnimationFrame(tick);
   let dt = Math.max(0, Math.min(0.1, (ms - (lastTime ?? ms)) / 1000));
   lastTime = ms;
-  if (paused || panel.open) dt = 0;
+  if (panel.open || (watching() && !playback.playing)) dt = 0;
   if (
     !dt &&
     !snap &&
+    !playback.dirty &&
     canvas.width &&
     canvas.clientWidth === lastWidth &&
     canvas.clientHeight === lastHeight
@@ -380,17 +337,23 @@ function tick(ms) {
     return;
   lastWidth = canvas.clientWidth;
   lastHeight = canvas.clientHeight;
-  dt *= watching() ? rate : 1;
-  if (dt) advance(dt);
-  const renderPose = { ...pose };
-  if (jump) {
-    const progress = 1 - jump / 0.58;
-    Object.assign(renderPose, { progress, air: 4 * 1.14 * progress * (1 - progress), action: "jump" });
+  if (watching()) {
+    const current = playback.animate(dt);
+    syncReplay();
+    env.draw({ ...current, snap: current.snap || snap }, game.w);
+  } else {
+    if (dt) advance(dt);
+    const renderPose = { ...pose };
+    if (jump) {
+      const progress = 1 - jump / 0.58;
+      Object.assign(renderPose, {
+        progress,
+        air: 4 * 1.14 * progress * (1 - progress),
+        action: "jump",
+      });
+    }
+    env.draw({ ...renderPose, time: worldTime, dt, face: game.face, snap, found: game.found }, game.w);
   }
-  env.draw(
-    { ...renderPose, time: worldTime, dt, face: game.face, snap, found: game.found, watch: watching() },
-    game.w,
-  );
   snap = false;
   $("loading").hidden = true;
   $("hud").hidden = false;
@@ -402,6 +365,7 @@ function show(title, html) {
   held.clear();
   destination = null;
   env.props.hover();
+  panel.className = "";
   $("head").textContent = title;
   $("body").innerHTML = html;
   if (!panel.open) panel.showModal();
@@ -467,21 +431,27 @@ function questLog() {
 function summary(win = false) {
   const a = game.w.actor;
   show(
-    win ? "Delivery complete!" : "Pip · Level " + level(),
+    watching() ? "Pip · Trail stats" : win ? "Delivery complete!" : "Pip · Level " + level(),
     '<div class="list">' +
       [
         [
           "star",
-          watching() ? "Recorded turn " + (turn + 1) + " of 20" : game.found.size + " of 8 trail stars",
+          watching()
+            ? "Recorded turn " + playback.state.entry.number + " of 20"
+            : game.found.size + " of 8 trail stars",
         ],
         ["step", game.steps + " steps · Tile (" + a.x + ", " + a.y + ")"],
-        ["heart", game.hearts + " of 3 hearts"],
+        watching()
+          ? ["mount", "Weather · " + game.w.weather.toLowerCase()]
+          : ["heart", game.hearts + " of 3 hearts"],
         ["bag", a.inventory.length + " items in satchel"],
       ]
         .map(([key, text]) => '<div class="row">' + icon(key) + text + "</div>")
         .join("") +
       "</div>" +
-      "<p>A bump costs a heart. Take a breather and they’ll fill back up.</p>" +
+      (watching()
+        ? button("ratings", "Agent stats")
+        : "<p>A bump costs a heart. Take a breather and they’ll fill back up.</p>") +
       button("close", watching() ? "Back to replay" : "Keep exploring", true),
   );
   if (win)
@@ -506,6 +476,7 @@ function satchel() {
 }
 function map() {
   const w = game.w;
+  const target = playback.state?.pose.target;
   let html = "";
   for (let y = 0; y < w.height; y++)
     for (let x = 0; x < w.width; x++) {
@@ -547,6 +518,7 @@ function map() {
         '" class="tile ' +
         (here ? "here " : entity?.active ? "active " : "") +
         (block ? "block" : "") +
+        (target?.[0] === x && target?.[1] === y ? " target" : "") +
         '" ' +
         (block || watching() ? "disabled" : "") +
         ">" +
@@ -558,12 +530,40 @@ function map() {
     '<div id="grid">' +
       html +
       "</div><p>North is up. The orange ring marks Pip." +
-      (watching() ? "" : " Choose a tile to walk there.") +
+      (watching()
+        ? target
+          ? " The gold outline marks the goal."
+          : ""
+        : " Choose a tile to walk there.") +
       "</p>" +
       (watching() ? "" : button("quest", "Ask Nooa for directions")),
   );
 }
 function menu() {
+  if (watching()) {
+    show(
+      "Replay menu",
+      button("close", "Back to the trail", true) +
+        '<div class="row">' +
+        button("agents", "Agents") +
+        button("ratings", "Stats") +
+        "</div>" +
+        '<div class="row">' +
+        button("map", icon("map") + "Map") +
+        button("bag", icon("bag") + "Satchel") +
+        "</div>" +
+        button("chapters", "Goals and code") +
+        '<div class="row">' +
+        button("camera", env.options.zoom ? "Close view" : "Wide view") +
+        button("mute", muted ? "Sound off" : "Sound on") +
+        "</div>" +
+        "<p>Space plays or pauses. Left and right step between lines or actions. Comma and period move one frame at a time. Select a bar under the goal to replay it.</p>" +
+        button("restartMovie", "Restart recording") +
+        button("exit", "Free play"),
+    );
+    return;
+  }
+
   show(
     "Gridworld · The Lantern Run",
     button("close", "Resume", true) +
@@ -574,39 +574,20 @@ function menu() {
       "<p>Tap Nooa for a clue. Walk with WASD or the arrow keys. Tap the ground to follow a path, or choose a tile on the map (M).</p>" +
       "<p>Press Space to jump. Land on an item to take it, or use E to interact. Press E on an empty tile to talk to Nooa.</p>" +
       "<p>B opens your satchel. C changes the camera. Drag the scenery to look around.</p>" +
-      (watching() ? button("exit", "Return to Pip") : button("confirm", "Restart trail")),
+      button("confirm", "Restart trail"),
   );
-}
-function chapters() {
-  const t = tape[turn];
-  show(
-    "Nooa · Recorded run",
-    '<div class="label">Inkling Small v4 · Turn ' +
-      (turn + 1) +
-      ' of 20</div><b id="q"></b><p id="a"></p><details><summary>Plan and TypeScript</summary><p id="advice"></p><pre id="code"></pre></details><div class="list">' +
-      tape
-        .map((t) =>
-          button(
-            "seek-" + (t.number - 1),
-            t.number + " · " + t.title + "<span>" + (t.passed ? "✓" : "×") + "</span>",
-            t.number === turn,
-          ),
-        )
-        .join("") +
-      "</div>",
-  );
-  $("q").textContent = t.question;
-  $("a").textContent = t.answer;
-  $("advice").textContent = t.advice;
-  $("code").textContent = t.code || "No code on this turn.";
 }
 function command(cmd, source) {
   sound.play("click");
+  if (watching() && playback.handle(cmd)) {
+    syncReplay();
+    return;
+  }
   if (cmd === "camera") {
     env.options.zoom = 1 - env.options.zoom;
     env.options.yaw = 0;
     panel.close();
-    snap = paused;
+    snap = watching() && !playback.playing;
     return;
   }
   if (cmd === "mute") {
@@ -631,7 +612,6 @@ function command(cmd, source) {
     stats: () => summary(),
     quest: () => ask(),
     log: questLog,
-    chapters,
   };
   if (screens[cmd]) {
     screens[cmd]();
@@ -642,7 +622,7 @@ function command(cmd, source) {
     case "close":
       break;
     case "watch":
-      runTurn(0);
+      startReplay();
       break;
     case "jump":
       hop();
@@ -663,25 +643,6 @@ function command(cmd, source) {
     case "exit":
       exit();
       break;
-    case "prev":
-      runTurn(turn - 1);
-      break;
-    case "next":
-      runTurn(turn + 1);
-      break;
-    case "speed":
-      rate = rate === 1 ? 2 : rate === 2 ? 4 : 1;
-      hud();
-      break;
-    case "play":
-      if (ended) runTurn(0);
-      else {
-        paused = !paused;
-        hud();
-      }
-      break;
-    default:
-      if (cmd.startsWith("seek-")) runTurn(Number(cmd.slice(5)));
   }
 }
 document.addEventListener("click", (e) => {
@@ -693,23 +654,34 @@ document.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || panel.open) return;
   const key = e.key.toLowerCase();
   if (key === " " && keyboardFocus && e.target.matches("button")) return;
-  const cmd = {
-    m: "map",
-    b: "bag",
-    escape: "pause",
-    c: "camera",
-    " ": watching() ? "play" : "jump",
-    e: "act",
-  }[key];
+  const navigation = watching()
+    ? {
+        ",": "frameBack",
+        ".": "frameNext",
+        arrowleft: "prev",
+        arrowright: "next",
+        a: "agents",
+        g: "chapters",
+        s: "ratings",
+        f: "miss",
+      }
+    : {};
+  const cmd =
+    navigation[key] ??
+    {
+      m: "map",
+      b: "bag",
+      escape: "pause",
+      c: "camera",
+      " ": watching() ? "play" : "jump",
+      e: "act",
+    }[key];
   if (!cmd && !moves[key]) return;
   e.preventDefault();
-  if (e.repeat) return;
+  if (e.repeat && cmd !== "frameBack" && cmd !== "frameNext") return;
   sound.unlock();
   if (cmd) command(cmd);
-  else if (watching()) {
-    if (key === "arrowleft") command("prev");
-    if (key === "arrowright") command("next");
-  } else press(moves[key]);
+  else if (!watching()) press(moves[key]);
 });
 let keyboardFocus = false;
 document.addEventListener("keydown", (e) => {
@@ -737,7 +709,7 @@ canvas.addEventListener("pointermove", (e) => {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 7) drag.moved = true;
     if (drag.moved) {
       env.options.yaw = Math.min(0.72, Math.max(-0.72, drag.yaw + (e.clientX - drag.x) * 0.004));
-      if (paused) snap = true;
+      if (watching() && !playback.playing) snap = true;
     }
   } else if (!watching() && e.pointerType === "mouse") {
     const p = env.tileAt(e.clientX, e.clientY);
@@ -754,6 +726,8 @@ canvas.addEventListener("pointerup", (e) => {
   drag = null;
 });
 
-stand();
-hud();
+if (location.hash === "#play") {
+  stand();
+  hud();
+} else startReplay();
 requestAnimationFrame(tick);

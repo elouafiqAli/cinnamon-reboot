@@ -245,10 +245,11 @@ export function makeProps(scene) {
     mouse.visible = Number.isInteger(x);
     if (mouse.visible) mouse.position.set(X(x), 0.028, Z(y));
   };
-  function update(time, dt, w, found, isWatch, snap) {
+  function update(time, dt, w, found, isWatch, snap, door) {
     const opened = w.entities.find((e) => e.kind === "GATE")?.active;
     doors.panels.position.y +=
       ((opened ? -2.2 : 0) - doors.panels.position.y) * (snap ? 1 : 1 - Math.exp(-dt * 6));
+    if (door !== undefined) doors.panels.position.y = door;
     for (const { id, mesh, group, proj, shine } of trinkets) {
       const bonus = typeof id === "number";
       const obj = bonus
@@ -323,5 +324,23 @@ export function makeProps(scene) {
     if (selected) return selected;
     if (ray.intersectObject(doors.main).length) return { x: 5, y: 3 };
   }
-  return { hover, update, burst, pick };
+  const targetRing = new T.Mesh(
+    new T.RingGeometry(0.72, 0.78, 48),
+    new T.MeshBasicMaterial({ color: 0xffe047, transparent: true, opacity: 0.95, depthWrite: false }),
+  );
+  targetRing.rotation.x = -Math.PI / 2;
+  const edge = new T.Mesh(
+    new T.RingGeometry(0.79, 0.82, 48),
+    new T.MeshBasicMaterial({ color: 0x4c2e36, transparent: true, opacity: 0.79, depthWrite: false }),
+  );
+  targetRing.add(edge);
+  scene.add(targetRing);
+  function marker(tile, time, mood) {
+    targetRing.visible = !!tile;
+    if (!tile) return;
+    targetRing.position.set(X(tile[0]), 0.04, Z(tile[1]));
+    targetRing.scale.setScalar(1 + 0.08 * Math.sin(time * 5));
+    targetRing.material.color.setHex(mood === "miss" ? 0xff4f4c : mood === "win" ? 0x53f7c0 : 0xffda29);
+  }
+  return { hover, update, burst, pick, marker };
 }

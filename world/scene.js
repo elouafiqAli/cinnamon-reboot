@@ -91,6 +91,13 @@ export function createScene(canvas, initial) {
       snap = false,
       found = new Set(),
       watch = false,
+      mood = "idle",
+      target: tile,
+      stride,
+      reverse,
+      speaking,
+      elapsed,
+      tracking,
     },
     world,
   ) {
@@ -99,6 +106,11 @@ export function createScene(canvas, initial) {
     fx += (x - fx) * a;
     fz += (z - fz) * a;
     fog += ((world.weather === "FOG" ? 1 : 0) - fog) * (snap ? 1 : Math.min(dt * 2, 1));
+    if (tracking) {
+      fx = tracking.x;
+      fz = tracking.z;
+      fog = tracking.fog;
+    }
     far += (options.zoom - far) * (snap ? 1 : 1 - Math.exp(-dt * 6));
     // Swing behind Pip on the approach so the keyhole and both posts stay in view.
     const gateView = Math.exp(-((fx - 7.75) ** 2 / 9 + (fz * fz) / 14));
@@ -106,33 +118,47 @@ export function createScene(canvas, initial) {
       depth = 7.45 + far * 3.2 + 0.73 * gateView;
     const lookAhead = camera.aspect < 1 ? 1.04 : 0.26;
     camera.position.set(fx + Math.sin(phi) * depth, 2.63 + far * 6.3, fz + Math.cos(phi) * depth);
-    target.set(fx + lookAhead * gateView, 1.22 + far * 0.18 - (watch ? 0.34 : 0) + air * 0.19, fz);
+    target.set(
+      fx + lookAhead * gateView,
+      1.22 + far * 0.18 - (watch ? (height < 520 ? 0.65 : 0.47) : 0) + air * 0.19,
+      fz,
+    );
     camera.lookAt(target);
     scene.fog.near = 9.5 - fog * 2 + far * 6;
     scene.fog.far = 27 - fog * 10 + far * 6;
     sky(camera);
+    props.marker(tile, time, mood);
     hero.group.position.set(x, air + 0.022, z);
-    hero.update({ time, dt, walking, face, action, progress });
+    hero.update({ time, dt, walking, face, action, progress, stride, reverse });
     const follow = snap ? 1 : 1 - Math.exp(-dt * 5.5);
     const narrow = Math.max(0, Math.min(1, (0.86 - camera.aspect) * 2.6));
     const offset = 1.36 - 0.26 * narrow;
     gx += (x - offset * face + gateView * 0.72 * narrow - gx) * follow;
     gz += (z - 0.22 - gz) * follow;
+    if (tracking) {
+      gx = tracking.gx - offset * tracking.side + gateView * 0.72 * narrow;
+      gz = tracking.gz - 0.22;
+    }
+    // On its own line the companion bobs forward, then settles above the path.
+    const talking = speaking === "plan" || speaking === "answer";
+    const cue = talking ? Math.sin(Math.PI * Math.min(1, elapsed / 0.42)) ** 2 : 0;
+    guide.group.scale.setScalar(1 + cue * 0.13);
     guide.group.position.set(
       gx,
       1 +
+        cue * 0.16 +
         narrow * (0.25 + 0.48 * gateView) +
         0.11 * Math.sin(time * 4) +
         0.17 * air +
         0.33 * Math.max(0, 1 - Math.abs(gx - x)),
       gz,
     );
-    guide.update({ time, dt, face });
+    guide.update({ time, dt, face, mood });
     shade.position.set(x, 0.022, z);
     shade.scale.setScalar(1 - air * 0.3);
     terrain(time, world, camera, target);
-    props.update(time, dt, world, found, watch, snap);
+    props.update(time, dt, world, found, watch, snap, tracking?.door);
     render.render(scene, camera);
   }
-  return { draw, props, options, tileAt };
+  return { draw, props, options, tileAt, setAgent: guide.setAgent };
 }
