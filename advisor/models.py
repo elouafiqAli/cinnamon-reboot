@@ -10,6 +10,7 @@ ENDPOINT = "https://serving.thinkingmachines.dev/prod/oai/api/v1/chat/completion
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:262144:serving"
 SMALL_MODEL = "thinkingmachines/Inkling-2-Small:peft:262144:serving"
 HOSTED = {"inkling": MODEL, "inkling-small": SMALL_MODEL}
+CASCADE = "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
 OUTPUT_LIMIT = 4096
 
 
@@ -26,7 +27,7 @@ def visible_text(text):
 
 class ChatModel(UnifiedLLM):
     def __init__(self, model, transport=None):
-        super().__init__(model=model, context_window=262144 if model in HOSTED.values() else 8192)
+        super().__init__(model=model, context_window=262144 if model in HOSTED.values() else 16384 if model == CASCADE else 8192)
         self.transport = transport
         self.usage = {}
         self.visible = None
@@ -90,15 +91,15 @@ class LocalGPU(ChatModel):
     """Dory runs at a fixed recurrence count per llama-server process."""
 
     def __init__(self, model, thinking, transport=None):
-        if model not in ("dory", "neutrino-2") or thinking not in ("on", "off"):
+        if model not in ("dory", "neutrino-2", "cascade-3") or thinking not in ("on", "off"):
             raise ValueError("Invalid GPU model or thinking mode")
-        super().__init__(model, transport)
+        super().__init__(CASCADE if model == "cascade-3" else model, transport)
         self.label = model
         self.thinking = thinking == "on"
 
     def settings(self):
         params = dict(max_tokens=OUTPUT_LIMIT, temperature=0)
-        if self.model == "dory":
+        if self.model in ("dory", CASCADE):
             params.update(chat_template_kwargs={"enable_thinking": self.thinking},
                           reasoning_budget_tokens=2048 if self.thinking else 0)
         else:

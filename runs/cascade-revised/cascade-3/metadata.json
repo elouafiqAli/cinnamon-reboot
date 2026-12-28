@@ -1,0 +1,21 @@
+{
+  "model": "cascade-3",
+  "providerModel": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "loops": null,
+  "thinking": "on",
+  "name": "Cascade 3 \u00b7 30B-A3B Q8_0 \u00b7 thinking on",
+  "context": 16384,
+  "temperature": 0,
+  "outputLimit": 4096,
+  "thinkingBudget": 2048,
+  "gpu": "NVIDIA RTX A6000",
+  "driver": "595.112.13",
+  "checkpoint": "bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+  "revision": "c7f1d2f6a84bee199e8f31f2d7ae92b308beb1f5",
+  "sha256": "82900b52e767786fe6511b198df0c92202a45fbec642801479dcbc16b4f69537",
+  "runtime": "llama.cpp b13749",
+  "quantization": "Q8_0",
+  "allocatedMiB": 32237,
+  "offloadedLayers": 53,
+  "seconds": 157.45
+}

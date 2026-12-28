@@ -1,0 +1,11 @@
+0.00.247.233 I srv  llama_server: initializing ...
+0.00.247.253 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.248.953 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.254.185 I srv    load_model: loading model '/workspace/gridworld/gpu/.cache/cascade.gguf'
+0.08.529.009 I cmn          init: llama threadpool init, n_threads = 48
+0.08.631.918 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.08.631.945 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.08.636.768 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.08.636.826 I srv  server_run_i: model loaded
+0.08.638.057 I srv  server_on_li: listening on http://localhost:8991
+0.09.514.223 I srv    operator(): operator(): cleaning up before exit...

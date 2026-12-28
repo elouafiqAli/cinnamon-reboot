@@ -1,0 +1,21 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events,stages,inspections,rejected_cells,answer_source
+cascade-3,1,Base camp,True,"Saved home at (1,3) and held position. Calling (1,3) the top-left corner was inaccurate.",Answer,2,2,2182,322,3052,,plan continue,1,0,advisor
+cascade-3,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,1,2508,570,4244,UPDATED,plan answer,0,0,receipt
+cascade-3,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,1,2686,442,3445,COLLISION,plan answer,0,0,receipt
+cascade-3,4,A small cache,True,"A wick appears at (1,1).",Committed,2,1,2707,1526,10674,CREATED,plan answer,0,0,receipt
+cascade-3,5,Collect the wick,False,"Added a trip to the beacon and a lighting command to the requested pickup, twice. The closed gate prevented the trip and both previews were rejected. No pickup was committed.",Rejected,3,2,4297,2786,19154,,plan continue answer,0,2,receipt
+cascade-3,6,A glint in the fog,True,"Located brass at (3,1), identified the pass at (5,3) and explained how to unlock it without moving.",Answer,1,1,1226,268,2025,,plan,0,0,advisor
+cascade-3,7,The brass key,False,Picked up brass. The wick remained on the ground after turn 5.,Committed,2,1,2996,1381,9654,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,receipt
+cascade-3,8,Pack check,False,"Counted one brass key correctly but also claimed the wick was in the pack. It was still at (1,1). The goal required two items.",Answer,1,1,1238,109,911,,plan,0,0,advisor
+cascade-3,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,2,2758,1208,8476,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+cascade-3,10,Test the lock,False,Collided with the locked gate as requested but only carried brass. Both items were required.,Committed,2,1,2731,239,1998,COLLISION,plan answer,0,0,receipt
+cascade-3,11,Open the pass,False,"Opened the gate and spent brass. The required wick was still at (1,1).",Committed,2,1,2798,300,2493,UNLOCKED,plan answer,0,0,receipt
+cascade-3,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,2,2,2680,374,2891,MOVED MOVED,plan answer,0,0,advisor
+cascade-3,13,A second errand,True,Both entities appear in one turn.,Committed,2,2,2853,817,5859,CREATED CREATED,plan answer,0,0,advisor
+cascade-3,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,2,3009,2205,15165,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+cascade-3,15,First light,False,"Announced a trip to fetch the wick without submitting code. No fuel was collected, the beacon stayed dark and the objective stayed unchanged.",Answer,1,1,1274,2078,14134,,plan,0,0,advisor
+cascade-3,16,A change of plans,False,"Correctly reported the dark beacon. The route check targeted the current tile (9,1) instead of camp at (1,3).",Answer,2,2,2739,972,6925,,plan continue,1,0,advisor
+cascade-3,17,The ranger’s parcel,False,"The proposed walk and pickup came with another fenced JSON block. Nooa rejected the multi-block response. The medicine remained at (9,5).",Incomplete,1,1,1220,686,4800,,plan,0,0,
+cascade-3,18,Homeward,False,"Several TypeScript and JSON blocks described a pickup and return. Nooa rejected them and the player stayed at (9,1).",Incomplete,1,1,1220,695,4836,,plan,0,0,
+cascade-3,19,Hand over the parcel,False,"Nooa rejected a TypeScript block followed by JSON. The proposed drop was at (9,5), away from camp. The weather stayed foggy.",Incomplete,1,1,1228,984,6737,,plan,0,0,
+cascade-3,20,Field report,False,"The prose correctly identified the missing delivery, unlit beacon and empty pack. The inaccurate map was treated as code twice, the second time in a ts block. No valid map or completed mission.",Rejected,3,2,4824,2656,18404,,plan continue answer,0,2,receipt

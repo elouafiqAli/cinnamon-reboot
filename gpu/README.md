@@ -56,3 +56,20 @@ The driver prints the new `logs/gpu-<UTC time>/` path. Each completed setting ad
 The scorer checks the 15 action tasks against committed events and resulting world state. For the five open inquiries (1, 6, 8, 16 and 20), successful read-only turns stay **Review** until their answers and notes have been checked by a reader. Rejected turns and unintended writes fail. A print can fully answer an inquiry. An action request needs evidence of the action.
 
 To regenerate a comparison offline, use `node src/matrix-report.ts logs/gpu-<UTC time>` with the actual folder name. The exporter checks matching settings, responses, receipts and world continuity. The time for unfinished campaigns ends at the last verified result. The earlier Inkling replays remain separate.
+
+## Cascade 3
+
+[Run notes and recorded evidence](../runs/cascade-revised/README.md) · [Replay](../runs/cascade-revised/replay.html)
+
+This separate driver runs one linked campaign using NVIDIA Nemotron Labs Cascade 3 30B-A3B with thinking enabled. It downloads a pinned public Q8_0 GGUF and a pinned CUDA llama.cpp build, verifies both digests during setup and requires full GPU offload before asking the player’s questions. The application sends requests only to the process on 127.0.0.1:8991. No cloud credentials are required inside the pod.
+
+To repeat the live campaign in an existing Ubuntu 24.04 CUDA 12.8.1 container, use one 48 GB GPU with 52 GB disk, Node 24.2 or later, npm, uv, Python 3.12 and curl. Set a stop time for the pod. The campaign driver stops the inference process when finished but does not control RunPod billing.
+
+```sh
+bash gpu/setup-cascade.sh
+.venv/bin/python gpu/cascade.py logs/new-cascade
+node src/cascade-report.ts logs/new-cascade
+python3 gpu/metrics.py logs/new-cascade
+```
+
+Use a fresh output directory for each run. The standalone report marks open inquiries for review. Check those answers against the recorded world and goal. Use the recording’s own first turn timestamp and verdicts in `cascade-3/review.json`. Rebuild the report and copy all logs off the pod before stopping it.

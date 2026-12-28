@@ -1,0 +1,37 @@
+run,task,call,stage,model,reasoning_observed,input_tokens,output_tokens,inference_ms,error
+cascade-3,1,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,968,175,1791,
+cascade-3,1,2,continue,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1214,147,1261,
+cascade-3,2,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1100,569,3996,
+cascade-3,2,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1408,1,248,Incomplete cascade-3 response
+cascade-3,3,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1164,441,3178,
+cascade-3,3,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1522,1,267,Incomplete cascade-3 response
+cascade-3,4,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1198,1525,10357,
+cascade-3,4,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1509,1,317,Incomplete cascade-3 response
+cascade-3,5,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1207,2110,14168,
+cascade-3,5,2,continue,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1426,675,4702,
+cascade-3,5,3,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1664,1,284,Incomplete cascade-3 response
+cascade-3,6,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1226,268,2025,
+cascade-3,7,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1262,1380,9379,
+cascade-3,7,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1734,1,275,Incomplete cascade-3 response
+cascade-3,8,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1238,109,911,
+cascade-3,9,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1197,1066,7252,
+cascade-3,9,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1561,142,1224,
+cascade-3,10,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1211,238,1768,
+cascade-3,10,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1520,1,230,Incomplete cascade-3 response
+cascade-3,11,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1216,299,2166,
+cascade-3,11,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1582,1,327,Incomplete cascade-3 response
+cascade-3,12,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1168,273,1992,
+cascade-3,12,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1512,101,899,
+cascade-3,13,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1207,544,3783,
+cascade-3,13,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1646,273,2076,
+cascade-3,14,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1310,2091,14132,
+cascade-3,14,2,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1699,114,1033,
+cascade-3,15,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1274,2078,14134,
+cascade-3,16,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1227,639,4474,
+cascade-3,16,2,continue,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1512,333,2451,
+cascade-3,17,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1220,686,4800,ValueError
+cascade-3,18,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1220,695,4836,ValueError
+cascade-3,19,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1228,984,6737,ValueError
+cascade-3,20,1,plan,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1224,2271,15311,
+cascade-3,20,2,continue,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,1,1606,384,2843,
+cascade-3,20,3,answer,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,0,1994,1,250,Incomplete cascade-3 response

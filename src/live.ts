@@ -10,7 +10,7 @@ import { tasks } from "./tasks.ts";
 // No expected outcomes, reference cells or scripted advice are passed to the advisor.
 const backend = process.env.GRID_MODEL ?? "inkling";
 const hosted = backend === "inkling" || backend === "inkling-small";
-if (!hosted && !["neutrino-2", "dory"].includes(backend)) throw Error("Unsupported model");
+if (!hosted && !["neutrino-2", "dory", "cascade-3"].includes(backend)) throw Error("Unsupported model");
 if (hosted && !process.env.THINKER_API_KEY && !process.env.TINKER_API_KEY) {
   throw Error("Inkling credentials are required for the live expedition.");
 }

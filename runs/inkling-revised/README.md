@@ -1,6 +1,6 @@
 # Inkling 2 Mini and Small in Griswold
 
-[Compare the two hosted runs](replay.html) · [All eight runs](../compare.html) · [Campaigns](campaigns.csv) · [Tasks](tasks.csv) · [Calls](calls.csv) · [Summary](summary.json)
+[Compare the two hosted runs](replay.html) · [All models](../compare.html) · [Campaigns](campaigns.csv) · [Tasks](tasks.csv) · [Calls](calls.csv) · [Summary](summary.json)
 
 **Mini met 18 goals and Small met 11.** Both delivered the medicine to camp. Only Mini lit the beacon. Small created an item named `cache`, which could not fuel the beacon, and carried that item to the end.
 
@@ -8,6 +8,8 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Inkling 2 Mini](mini/transcript.md) | 14/15 | 4/5 | 18/20 | 45 | 15 | 75,862 | 5,709 | 43.61 s |
 | [Inkling 2 Small](small/transcript.md) | 9/15 | 2/5 | 11/20 | 40 | 14 | 65,654 | 5,237 | 46.74 s |
+
+[Diagnosing Small’s nine misses](diagnosis.md) includes two offline experiments with the recorded code.
 
 ## Where the results diverged
 
@@ -23,4 +25,4 @@ The five inquiries were reviewed against the published goals and recorded state.
 
 [Mini execution log](mini/execution.jsonl) · [Small execution log](small/execution.jsonl) · [Mini review](mini/review.json) · [Small review](small/review.json)
 
-Run `npm run report:all` from the project root to rebuild all eight revised recordings offline. The command `npm run bench:inkling` starts a new metered experiment in a fresh timestamped folder. Its console output gives the command to export that recording.
+Run `npm run report:all` from the project root to rebuild the revised recordings offline. The command `npm run bench:inkling` starts a new metered experiment in a fresh timestamped folder. Its console output gives the command to export that recording.

@@ -1,8 +1,9 @@
 // Build the cross-provider viewer offline. Each frame is revalidated against its
 // source recording. Do not trust stored pass counts or reconstruct missing calls.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { cascadeRoot, readCascade } from "./cascade-report.ts";
 import { readRun } from "./report.ts";
 import { writeViewer } from "./replay.ts";
 
@@ -35,6 +36,27 @@ const runs = ["runs/inkling-revised", "runs/gpu-revised"].flatMap((dir) => {
   });
 });
 assert.equal(runs.length, 8);
+// Keep earlier checkouts usable. A partial or unreviewed Cascade recording can
+// have a standalone replay, but cannot replace the reviewed comparison.
+const cascadeSummary = join(cascadeRoot, "summary.json");
+if (existsSync(cascadeSummary)) {
+  const rows = JSON.parse(readFileSync(cascadeSummary, "utf8")) as Setting[];
+  assert.equal(rows.length, 1);
+  const cascade = readCascade(cascadeRoot);
+  assert(!cascade.partial && cascade.frames.length === 20, "Cascade is still incomplete.");
+  assert.equal(cascade.review, 0, "Review the Cascade inquiries before comparing all runs.");
+  for (const key of [
+    "model",
+    "providerModel",
+    "thinking",
+    "passed",
+    "failed",
+    "calls",
+    "seconds",
+  ] as const)
+    assert.equal(rows[0]![key], cascade[key], "Regenerate the Cascade summary first.");
+  runs.push(cascade);
+}
 for (const run of runs) assert.deepEqual(run.frames[0]!.before, runs[0]!.frames[0]!.before);
 writeViewer("runs/compare.html", { label: "Nooa · Gridworld", runs });
 console.log(

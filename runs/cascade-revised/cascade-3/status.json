@@ -1,0 +1,19 @@
+{
+  "image": "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404",
+  "cloud": "SECURE",
+  "gpu": {
+    "count": 1,
+    "id": "NVIDIA RTX A6000",
+    "memory": 50,
+    "vcpuCount": 9
+  },
+  "createdAt": "2026-12-28T12:52:35.155Z",
+  "startedAt": "2026-12-28T12:52:35.151Z",
+  "disk": 52,
+  "cudaVersion": "13.2",
+  "status": "EXITED",
+  "runtime": null,
+  "hourlyUSD": 0.69,
+  "lastEvent": "2026-12-28T12:58:05Z",
+  "autoStopAt": "2026-12-28T13:22:34+00:00"
+}

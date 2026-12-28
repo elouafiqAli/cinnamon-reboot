@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "source": "system",
+      "line": "create container runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404",
+      "ts": "2026-12-28T12:52:36Z"
+    },
+    {
+      "source": "system",
+      "line": "rcr.runpod.io/runpod/pytorch@sha256:60baa36d3fb6b98fd4f4ece6b96776c83c01a8b7c540e54460ab4d496816141f Pulling from runpod/pytorch",
+      "ts": "2026-12-28T12:52:37Z"
+    },
+    {
+      "source": "system",
+      "line": "Digest: sha256:60baa36d3fb6b98fd4f4ece6b96776c83c01a8b7c540e54460ab4d496816141f",
+      "ts": "2026-12-28T12:52:38Z"
+    },
+    {
+      "source": "system",
+      "line": "Status: Image is up to date for rcr.runpod.io/runpod/pytorch@sha256:60baa36d3fb6b98fd4f4ece6b96776c83c01a8b7c540e54460ab4d496816141f",
+      "ts": "2026-12-28T12:52:38Z"
+    },
+    {
+      "source": "system",
+      "line": "start container for runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404: begin",
+      "ts": "2026-12-28T12:52:38Z"
+    },
+    {
+      "source": "system",
+      "line": "stop container 322018287c984acdec833a4fe79795cb4a5e22b443b01c7a8dba4a39e0ca4a05",
+      "ts": "2026-12-28T12:58:05Z"
+    },
+    {
+      "source": "system",
+      "line": "container exited with code 143",
+      "ts": "2026-12-28T12:58:05Z"
+    },
+    {
+      "source": "system",
+      "line": "remove container",
+      "ts": "2026-12-28T12:58:05Z"
+    }
+  ],
+  "count": 8,
+  "truncated": false
+}

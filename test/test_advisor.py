@@ -66,7 +66,8 @@ class AdvisorTest(unittest.IsolatedAsyncioTestCase):
 
     @patch.dict(os.environ, {"THINKER_API_KEY": "must-never-be-sent"})
     async def test_local_inference_modes_and_public_prints(self):
-        for model in ("dory", "neutrino-2"):
+        for model in ("dory", "neutrino-2", "cascade-3"):
+            expected = "nvidia/Nemotron-Labs-Cascade-3-30B-A3B" if model == "cascade-3" else model
             for thinking in ("on", "off"):
                 enabled = thinking == "on"
                 with self.subTest(model=model, thinking=thinking), patch.dict(
@@ -76,19 +77,19 @@ class AdvisorTest(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual(str(request.url), "http://127.0.0.1:8991/v1/chat/completions")
                         self.assertNotIn("authorization", request.headers)
                         body = json.loads(request.content)
-                        self.assertEqual(body["model"], model)
+                        self.assertEqual(body["model"], expected)
                         self.assertEqual(body["max_tokens"], 4096)
                         system = body["messages"][0]["content"]
                         for hint in ("print(", "if/else", "loops", "final answer"):
                             self.assertIn(hint, system)
-                        if model == "dory":
+                        if model in ("dory", "cascade-3"):
                             self.assertEqual(body["chat_template_kwargs"]["enable_thinking"], enabled)
                             self.assertEqual(body["reasoning_budget_tokens"], 2048 if enabled else 0)
                         else:
                             self.assertEqual(body["enable_thinking"], enabled)
                             self.assertEqual(body["reasoning_effort"], "medium" if enabled else "none")
                             self.assertEqual(body["thinking_budget"], 2048 if enabled else 0)
-                        return httpx.Response(200, json={"model": model, "choices": [
+                        return httpx.Response(200, json={"model": expected, "choices": [
                             {"finish_reason": "stop", "message": {
                                 "reasoning_content": "hidden",
                                 "content": "<think>hidden</think>" + json.dumps({"code": "print(world.name)"})

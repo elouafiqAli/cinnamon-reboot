@@ -1,0 +1,2 @@
+{"time":"2026-12-28T12:52:55.623Z","event":"codegen.start","data":{"output":"src/generated.ts"}}
+{"time":"2026-12-28T12:52:55.783Z","event":"codegen.ready","data":{"output":"src/generated.ts"}}
