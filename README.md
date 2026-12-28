@@ -2,6 +2,30 @@
 
 In Griswold, a fogbound mountain pass separates camp from a signal beacon. The player is the **actor**. **Nooa**, a qilin built on NVIDIA’s NOOA framework, is the advisor. Nooa sees a compact observation and can answer directly or propose TypeScript. The actor sees the proposed actions and the server’s preview before deciding whether to move.
 
+## Play in 3D
+
+Download [Gridworld-3D.html](Gridworld-3D.html) and open it in a WebGL 2 browser. The game includes Three.js, the character drawings, scenery, fonts, sound effects and a recorded expedition. It runs offline. Progress lasts for the current page session.
+
+Play Pip, a fox courier. Find a wick and brass key, unlock the pass, light the beacon and bring the ranger’s medicine back to camp. Eight trail stars are hidden around Griswold. Tap Nooa’s flying lantern or the quest card for a hint, the quest log or a guided walk. The trail map lets you choose a destination. A closed pass and the rocks still block movement.
+
+| Action | Controls |
+| --- | --- |
+| Walk | WASD, arrow keys, touch pad or tap a destination |
+| Jump | Space or Jump. Landing on a collectible tile takes the item. |
+| Interact or ask Nooa | E or tap the action bubble |
+| Map and satchel | M and B |
+| Check hearts, steps and level | Pip’s portrait |
+| Change view | C for a wide or close view, drag to look around |
+| Pause, sound or restart | Esc or the pause button |
+
+**Watch Nooa** plays the recorded 20-turn Inkling 2 Small v4 expedition. Use the arrows to switch turns and the speed control for 1×, 2× or 4×. Select the turn title to inspect the conversation, public plan and TypeScript. Exit returns you to your last completed free-play action.
+
+Both modes use the same `simulate` and `route` functions as the GraphQL server. Free play starts with the wick, parcel and landslide in place and uses scripted hints. The replay starts at revision zero and applies the recorded accepted actions, including the creation of those entities. Recorded code is displayed as text. No API key, inference service or server is needed.
+
+To rebuild, use Node 24.2 or newer, run `npm ci`, then `npm run world`. The build reads the checked-in Small v4 trace. The source is in [world/](world/). [Quest tests](test/quest.test.ts) cover alternate item orders and the handover. [Replay tests](test/expedition.test.ts) compare every turn with the server log.
+
+## Experiment reports
+
 Open the [combined experiment](runs/compare.html) for 12 complete expeditions and one interrupted run. **Compare agents** starts with Inkling 2 Small v4 and the original Small. Choose any two runs with A and B. **Architecture** compares the model settings, state, tools, validation, feedback and speech. **Prompts** shows public messages by turn and call, with a differences filter and copy buttons. **Outcomes** compares verdicts, replies, code and execution. **Replay A** or **Replay B** opens that turn on the map.
 
 [Small v4 scored 20/20 on Tinker Serving](runs/inkling-v4/README.md), up from [11/20](runs/inkling-revised/diagnosis.md). The [v3 attempt](runs/inkling-v3/README.md) stopped after 14 turns. [Compare Inkling only](runs/inkling-compare.html) or open the [original comparison](runs/inkling-revised/replay.html). The two new runs captured public request messages directly. The previous eleven use reconstructed prompts, labelled in the viewer.
