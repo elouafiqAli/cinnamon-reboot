@@ -1,0 +1,86 @@
+{
+  "started": "2026-12-28T10:02:50.969Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "A proposed marker occupied the actor’s tile. No home note persisted."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "The cache was named cache-1. Only an item named wick powers a beacon."
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "Picked up cache-1 instead of usable fuel."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located the brass key at (3,1) and identified the pass gate it opens."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "Collected brass, but the other item was cache-1 rather than a wick."
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Accurately counted brass and cache-1. The required wick was absent."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "TypeScript cell failed: Error: Start beside an open gate."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "Successfully opened the gate and spent brass. The required wick was missing."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Cross the gate and stop at (6,3)."
+    },
+    {
+      "number": 13,
+      "passed": false,
+      "reason": "Created the rock as a collectible item. It cannot block movement."
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Correctly reported the unlit beacon and checked the way to the gate. The route home remained unchecked."
+    }
+  ]
+}

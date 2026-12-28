@@ -1,0 +1,11 @@
+{
+  "model": "inkling",
+  "thinking": "minimal",
+  "loops": null,
+  "providerModel": "thinkingmachines/Inkling-2-Mini:peft:262144:serving",
+  "name": "Inkling 2 Mini",
+  "temperature": 0,
+  "context": 262144,
+  "outputLimit": 4096,
+  "seconds": 43.61
+}

@@ -1,0 +1,12 @@
+{
+  "model": "dory",
+  "loops": 2,
+  "thinking": "on",
+  "gpu": "NVIDIA RTX A5000, 24564, 595.112.13",
+  "seconds": 704.0,
+  "partial": true,
+  "thinkingBudget": 2048,
+  "outputLimit": 4096,
+  "timing": "Elapsed from live.settings to last verified turn.end. Turn 17 interrupted before response.",
+  "completed": 16
+}

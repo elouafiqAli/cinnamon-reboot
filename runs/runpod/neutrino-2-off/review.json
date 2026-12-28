@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T09:35:34.649Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Saved home at (1,3) and identified Griswold without moving."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "reason": "A wick appears at (1,1)."
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "reason": "The wick leaves the ground and enters the pack."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located brass at (3,1) and identified the only pass gate at (5,3)."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "No collectible brass here."
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Accurately reported one wick. The previous key pickup failed, so the required two-item pack was missing brass."
+    },
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "Server check failed. Expected Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "Server check failed. Expected The locked gate blocks the actor. Both items remain."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "Server check failed. Expected The gate opens and consumes the key. The wick remains."
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "TypeScript cell failed: TypeError: cannot read property 'active' of undefined"
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "Server check failed. Expected The beacon stays lit, the wick is spent and the objective changes."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "The beacon was unlit. The route check targeted the beacon at (9,1) instead of camp."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "Server check failed. Expected Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "Server check failed. Expected Return to (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Carry the item to an empty square first."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "No final map appeared. The wick was mistaken for the parcel, medicine remained at (9,5), and the beacon was unlit."
+    }
+  ]
+}

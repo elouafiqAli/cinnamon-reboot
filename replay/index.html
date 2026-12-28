@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Lantern Run · Griswold</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M2 8l14-7 14 7-14 7z" fill="#88f2c3" />
+            <path d="M2 13l14 7 14-7v5l-14 7-14-7zm0 9l14 7 14-7v3l-14 7-14-7z" fill="#4fbe9d" />
+          </svg>
+          Gridworld <span class="slash">/</span><span class="place">Griswold</span>
+        </div>
+        <div class="mode"><i></i> Scripted replay</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <h1>The Lantern Run</h1>
+        <div class="controls">
+          <button id="prev" aria-label="Previous turn" title="Previous turn (left arrow)">←</button>
+          <button id="auto"><span>▶︎</span> Play</button>
+          <button id="next" aria-label="Next turn" title="Next turn (right arrow)">→</button>
+        </div>
+      </div>
+      <div id="summary" hidden>
+        <div id="variants" aria-label="Recorded runs"></div>
+        <div id="totals"></div>
+        <button id="scoreJump">All results ↓</button>
+      </div>
+      <div class="timeline">
+        <div id="steps" aria-label="Jump to a turn"></div>
+        <strong id="count"></strong>
+      </div>
+      <div class="panels">
+        <section class="board">
+          <div class="line"><span>FIELD MAP</span><span id="weather"></span></div>
+          <canvas width="352" height="224" id="map" role="img" aria-label="Griswold map"></canvas>
+          <div class="fields">
+            <div><b>POSITION</b><span id="pos"></span></div>
+            <div><b>PACK</b><span id="pack"></span></div>
+            <div><b>OBJECTIVE</b><span id="objective"></span></div>
+          </div>
+        </section>
+        <section class="conversation" aria-live="polite">
+          <div class="line">
+            <span id="turn"></span
+            ><select id="jump" aria-label="Choose a turn"></select>
+          </div>
+          <h2 id="title"></h2>
+          <div class="message">
+            <div class="portrait amber"><canvas id="hero" width="32" height="32"></canvas></div>
+            <div>
+              <b>ACTOR</b>
+              <p id="question"></p>
+            </div>
+          </div>
+          <div class="message">
+            <div class="portrait mint"><canvas id="guide" width="32" height="32"></canvas></div>
+            <div>
+              <b>NOOA <small>· ADVISOR</small></b>
+              <p id="advice"></p>
+              <div id="decision" hidden>
+                <b id="decisionLabel"></b>
+                <p id="decisionText"></p>
+              </div>
+            </div>
+          </div>
+          <div id="spoken" hidden>
+            <b id="answerLabel">NOOA · AFTER EXECUTION</b>
+            <p id="answer"></p>
+          </div>
+          <div class="receipt">
+            <b id="resultLabel"></b>
+            <p id="result"></p>
+          </div>
+          <button class="inspect" id="inspect">
+            <span>&lt;/&gt;</span> Inspect turn <span>↗</span>
+          </button>
+        </section>
+      </div>
+      <div id="evidence" hidden>
+        <section>
+          <div class="line">TYPESCRIPT <span id="usage"></span></div>
+          <pre id="code"></pre>
+        </section>
+        <section>
+          <div class="line">EXECUTION LOG <span id="status"></span></div>
+          <pre id="execution"></pre>
+        </section>
+      </div>
+      <footer>
+        <span id="hover">Select a map square to inspect it.</span
+        ><span>← &nbsp; → &nbsp; Change turn</span>
+      </footer>
+      <section id="compare" hidden>
+        <h2>Compare all runs</h2>
+        <p id="comparisonHint">
+          Choose a square to see that turn in the replay. Each row starts in a fresh world.
+        </p>
+        <div class="scrollTable">
+          <table aria-label="Task results by model and mode">
+            <thead id="comparisonHead"></thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span>✓ Pass</span><span>× Fail</span><span>○ Review</span
+          ><span
+            >Time includes campaign startup. Tokens include model reasoning when reported.</span
+          >
+        </div>
+      </section>
+      <div id="outcomes" hidden>
+        <h2>Mission results</h2>
+        <p id="method"></p>
+        <div id="results"></div>
+        <p id="runInfo"></p>
+      </div>
+    </main>
+    <dialog id="detail">
+      <div class="bar">
+        <h2 id="detailTitle"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div class="tabs">
+        <button>TypeScript</button><button>GraphQL</button><button>Events</button
+        ><button>World</button>
+      </div>
+      <pre id="body"></pre>
+    </dialog>
+    <script>
+      /*PLAYER*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+enum Direction {
+  NORTH
+  EAST
+  SOUTH
+  WEST
+}
+enum Kind {
+  WALL
+  ITEM
+  KEY
+  GATE
+  BEACON
+}
+enum Weather {
+  CLEAR
+  FOG
+  RAIN
+}
+enum Verb {
+  MOVE
+  GOTO
+  PICKUP
+  DROP
+  UNLOCK
+  LIGHT
+  CREATE
+  UPDATE
+}
+enum Outcome {
+  MOVED
+  COLLISION
+  ARRIVED
+  PICKED_UP
+  DROPPED
+  UNLOCKED
+  LIT
+  CREATED
+  UPDATED
+}
+
+type Entity {
+  id: ID!
+  kind: Kind!
+  x: Int!
+  y: Int!
+  active: Boolean!
+}
+type HeldItem {
+  id: ID!
+  kind: Kind!
+}
+type Player {
+  x: Int!
+  y: Int!
+  inventory: [HeldItem!]!
+}
+type World {
+  name: String!
+  width: Int!
+  height: Int!
+  revision: Int!
+  weather: Weather!
+  objective: String!
+  actor: Player!
+  entities: [Entity!]!
+  map: [String!]!
+}
+input ActionInput {
+  verb: Verb!
+  direction: Direction
+  x: Int
+  y: Int
+  id: ID
+  kind: Kind
+  objective: String
+  weather: Weather
+}
+type Event {
+  outcome: Outcome!
+  message: String!
+  x: Int!
+  y: Int!
+}
+type Turn {
+  world: World!
+  events: [Event!]!
+}
+type Query {
+  "Rules of this world, supplied before the player request."
+  fieldGuide: [String!]!
+  gridWorld: World!
+  gridMap: [String!]!
+  "Nearby occupants and requested objects, ordered by relevance and capped at ten."
+  focus(ids: [ID!]!, kinds: [Kind!]!): [Entity!]!
+  revision: Int!
+  "Simulate a complete turn without changing the server."
+  preview(expectedRevision: Int!, actions: [ActionInput!]!): Turn!
+}
+type Mutation {
+  "Commit one atomic turn. CREATE and UPDATE edit the world. MOVE can produce a collision."
+  play(expectedRevision: Int!, actions: [ActionInput!]!): Turn!
+}

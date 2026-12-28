@@ -1,0 +1,70 @@
+{
+  "dory-a100": {
+    "gpu": {
+      "count": 1,
+      "id": "NVIDIA A100-SXM4-80GB",
+      "memory": 250,
+      "vcpuCount": 16
+    },
+    "image": "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404",
+    "cloud": "SECURE",
+    "createdAt": "2026-12-28T11:23:13.858Z",
+    "startedAt": "2026-12-28T11:23:13.852Z",
+    "disk": 45,
+    "cudaVersion": "13.2",
+    "hourlyUSD": 2.19,
+    "observedStatus": "EXITED",
+    "lastEvent": "2026-12-28T12:24:44Z"
+  },
+  "neutrino-a40": {
+    "gpu": {
+      "count": 1,
+      "id": "NVIDIA A40",
+      "memory": 50,
+      "vcpuCount": 9
+    },
+    "image": "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404",
+    "cloud": "SECURE",
+    "createdAt": "2026-12-28T11:17:06.552Z",
+    "startedAt": "2026-12-28T11:17:06.547Z",
+    "disk": 32,
+    "cudaVersion": "13.2",
+    "hourlyUSD": 0.59,
+    "observedStatus": "EXITED",
+    "lastEvent": "2026-12-28T11:22:16Z"
+  },
+  "dory-a100-startup": {
+    "gpu": {
+      "count": 1,
+      "id": "NVIDIA A100-SXM4-80GB",
+      "memory": 251,
+      "vcpuCount": 32
+    },
+    "image": "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404",
+    "cloud": "COMMUNITY",
+    "createdAt": "2026-12-28T11:14:23.017Z",
+    "startedAt": "2026-12-28T11:14:23.01Z",
+    "disk": 45,
+    "cudaVersion": "13.2",
+    "hourlyUSD": 1.39,
+    "observedStatus": "EXITED",
+    "lastEvent": "2026-12-28T11:22:13Z"
+  },
+  "dory-a40-stopped": {
+    "gpu": {
+      "count": 1,
+      "id": "NVIDIA A40",
+      "memory": 50,
+      "vcpuCount": 9
+    },
+    "image": "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404",
+    "cloud": "SECURE",
+    "createdAt": "2026-12-28T12:16:22.546Z",
+    "startedAt": "2026-12-28T12:16:22.54Z",
+    "disk": 45,
+    "cudaVersion": "13.2",
+    "hourlyUSD": 0.59,
+    "observedStatus": "EXITED",
+    "lastEvent": "2026-12-28T12:33:15Z"
+  }
+}

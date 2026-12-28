@@ -1,0 +1,30 @@
+Live campaign log logs/2026-12-28T09-51-13.032Z-7cee33a1.jsonl
+1 Base camp r0 observation
+2 Fog on the ridge r1 UPDATED
+3 The rock face r1 No walkable route to (2,3).
+4 A small cache r1 Choose an empty square inside the map.
+5 Collect the wick r1 TypeScript cell failed: TypeError: cannot read property of undefined
+6 A glint in the fog r1 observation
+7 The brass key r1 ValidationError
+8 Pack check r1 observation
+9 West approach r2 MOVED ARRIVED COLLISION MOVED MOVED MOVED MOVED ARRIVED MOVED ARRIVED MOVED
+10 Test the lock r3 COLLISION
+11 Open the pass r3 [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "actions",
+      0,
+      "id"
+    ],
+    "message": "Invalid input: expected st
+12 Through the ridge r3 TypeScript cell failed: Error: Start beside an open gate.
+13 A second errand r4 CREATED CREATED
+14 Beacon approach r4 ValidationError
+15 First light r4 TypeScript cell failed: ReferenceError: 'brass' is not defined
+16 A change of plans r4 observation
+17 The ranger’s parcel r4 Incomplete dory response
+18 Homeward r5 MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED
+19 Hand over the parcel r5 observation
+20 Field report r5 observation

@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T09:51:13.561Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Saved (1,3) as home and printed the coordinates without moving."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": false,
+      "reason": "No walkable route to (2,3)."
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "Choose an empty square inside the map."
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "TypeScript cell failed: TypeError: cannot read property of undefined"
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Identified brass at (3,1) and the pass at (5,3) without moving."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Correctly reported an empty pack. The mission required the wick and brass."
+    },
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "Reached (4,3) after colliding. The requested approach had to avoid collisions."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "The gate blocked the step. The earlier pickups failed, so the two required items were absent."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"actions\",\n      0,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected string, received number\"\n  },\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"actions\",\n      2,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected string, received number\"\n  }\n]"
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "TypeScript cell failed: Error: Start beside an open gate."
+    },
+    {
+      "number": 13,
+      "passed": false,
+      "reason": "Both objects were created, but the fallen rock was a collectible ITEM instead of a blocking WALL."
+    },
+    {
+      "number": 14,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "TypeScript cell failed: ReferenceError: 'brass' is not defined"
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Reported an unlit beacon. The route check targeted the current square (4,3), not camp."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "Incomplete dory response"
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "Returned to camp without the medicine."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Server check failed. Expected Medicine rests at camp. The actor stands at (0,3) under clear skies."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "Displayed the map, empty pack and accurate negative status. The parcel was still at (9,5) and the light was off."
+    }
+  ]
+}

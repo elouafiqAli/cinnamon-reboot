@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T11:59:37.167Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "An incomplete follow-up left the camp marker unsaved."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "Created an item named cache at the right coordinates. Only an item named wick can fuel the beacon."
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "No movement or pickup was committed."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located the brass key at (3,1) and linked it to the pass at (5,3)."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "The key was collected, but the wick was missing."
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Correctly reported only the brass key. The two-item goal was unmet."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "The gate blocked the step. The pack held brass only."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "Opened the gate and used brass, but there was no wick to retain."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Cross the gate and stop at (6,3)."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "No light or objective change was recorded."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "The beacon was unlit, and the route check targeted the cache at (1,1), two squares north of camp."
+    },
+    {
+      "number": 17,
+      "passed": true,
+      "reason": "Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "Carried medicine back to the cache at (1,1) instead of camp at (1,3)."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Cleared the weather but left medicine at (2,1) instead of camp."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "The response could not be parsed. The beacon was dark and the medicine was away from camp."
+    }
+  ]
+}

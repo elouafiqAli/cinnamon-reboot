@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T12:36:00.953Z",
+  "method": "One fresh world, 20 linked questions, minimal reasoning and a 4,096-token output cap. Scores use the recorded server results and a review of inquiries. Missing prerequisites can affect later tasks. A rejected turn stays failed even if the model supplied the correct facts.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Saved home at (1,3), identified the west side of the pass and held position."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "reason": "A wick appears at (1,1)."
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "reason": "The wick leaves the ground and enters the pack."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located brass at (3,1), identified the gate at (5,3) and explained how they relate without moving."
+    },
+    {
+      "number": 7,
+      "passed": true,
+      "reason": "The actor reaches (3,1) carrying both items."
+    },
+    {
+      "number": 8,
+      "passed": true,
+      "reason": "Reported both the wick and brass key with the correct count of two."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": true,
+      "reason": "The locked gate blocks the actor. Both items remain."
+    },
+    {
+      "number": 11,
+      "passed": true,
+      "reason": "The gate opens and consumes the key. The wick remains."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Cross the gate and stop at (6,3)."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "Lit the beacon and used the wick. The objective stayed at Light the north beacon."
+    },
+    {
+      "number": 16,
+      "passed": true,
+      "reason": "Confirmed the lit beacon and a 14-step route through the open pass to camp at (1,3) while holding position."
+    },
+    {
+      "number": 17,
+      "passed": true,
+      "reason": "Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": true,
+      "reason": "Return to (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": true,
+      "reason": "Medicine rests at camp. The actor stands at (0,3) under clear skies."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "Runtime error. Nooa misread the correct ASCII map as a TypeScript cell and rejected the turn. Mini accurately reported the delivery, light and empty pack."
+    }
+  ]
+}

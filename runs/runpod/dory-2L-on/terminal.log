@@ -1,0 +1,17 @@
+Live campaign log logs/2026-12-28T10-02-50.417Z-27ff8624.jsonl
+1 Base camp r0 Choose an empty square inside the map.
+2 Fog on the ridge r1 UPDATED
+3 The rock face r2 COLLISION
+4 A small cache r3 CREATED
+5 Collect the wick r4 MOVED MOVED ARRIVED PICKED_UP UPDATED
+6 A glint in the fog r4 observation
+7 The brass key r5 MOVED MOVED ARRIVED PICKED_UP
+8 Pack check r5 observation
+9 West approach r6 MOVED MOVED MOVED ARRIVED
+10 Test the lock r6 TypeScript cell failed: Error: Start beside an open gate.
+11 Open the pass r7 UNLOCKED
+12 Through the ridge r8 MOVED MOVED
+13 A second errand r9 CREATED CREATED
+14 Beacon approach r10 MOVED MOVED MOVED MOVED MOVED ARRIVED
+15 First light r10 ValidationError
+16 A change of plans r10 observation

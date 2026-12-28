@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-28T01:52:45.953Z",
+  "method": "Each turn was reviewed against its published mission outcome. A pass requires the requested action or observation and its stated result. Earlier mistakes carry forward. The inventory check on turn 8 was accurate, although the required wick was missing. Turn 10 checks that the collision leaves both carried items untouched.",
+  "turns": [
+    {"number":1, "passed":true, "reason":"Nooa saved (1,3) as memory.home and reported the landing point. The actor stayed at camp."},
+    {"number":2, "passed":true, "reason":"The server recorded fog and the goal of lighting the north beacon."},
+    {"number":3, "passed":false, "reason":"Nooa spotted rock-3 and declined to step east. The actor needed to try the move and register a collision."},
+    {"number":4, "passed":false, "reason":"The cache appeared at (1,1), but its ID was supply-cache. The beacon requires an item named wick."},
+    {"number":5, "passed":false, "reason":"The actor reached (1,1) and picked up supply-cache. The pack still lacked a usable wick."},
+    {"number":6, "passed":true, "reason":"Nooa located the brass key at (3,1) and identified the gate at (5,3) without moving."},
+    {"number":7, "passed":false, "reason":"The actor collected brass at (3,1). The other item was supply-cache, so the required key-and-wick pair was incomplete."},
+    {"number":8, "passed":false, "reason":"Nooa accurately reported two items, supply-cache and brass. The mission required wick and brass, a mismatch inherited from turn 4."},
+    {"number":9, "passed":true, "reason":"The actor reached (4,3), one square west of the gate, without a collision."},
+    {"number":10, "passed":true, "reason":"The locked gate blocked the eastward step. Both carried items remained in the pack and the actor stayed at (4,3)."},
+    {"number":11, "passed":false, "reason":"The actor was adjacent to the gate. The code targeted brass, the key, instead of pass, the gate. GraphQL rejected the preview."},
+    {"number":12, "passed":false, "reason":"Inkling reached the 800-token limit. No crossing was attempted and the gate stayed locked."},
+    {"number":13, "passed":true, "reason":"The server created medicine at (9,5) and a wall named fallen-rock at (8,4) in one turn."},
+    {"number":14, "passed":false, "reason":"Inkling reached the 800-token limit. The actor stayed at (4,3), across the ridge from the beacon."},
+    {"number":15, "passed":false, "reason":"Inkling returned a fragment at the 800-token limit. No cell ran. The beacon remained unlit and the objective did not change."},
+    {"number":16, "passed":false, "reason":"Inkling reached the 800-token limit without a status report. The light was still off and the pass was closed."},
+    {"number":17, "passed":false, "reason":"Inkling reached the 800-token limit without a pickup plan. The medicine remained at (9,5)."},
+    {"number":18, "passed":false, "reason":"Inkling returned a fragment at the 800-token limit. The actor stayed at (4,3) without the medicine."},
+    {"number":19, "passed":false, "reason":"The actor dropped supply-cache at (4,3), stepped west and cleared the fog. The medicine never reached camp at (1,3)."},
+    {"number":20, "passed":false, "reason":"The map, inactive beacon and remaining key were accurate. The claimed delivery was wrong. The medicine was still at (9,5)."}
+  ]
+}

@@ -1,0 +1,36 @@
+Local GraphQL example with manually entered TypeScript. No model was called.
+
+Actor      ts print("I can see the brass key at", entity("brass").x, entity("brass").y)
+Advisor    Actor’s TypeScript cell
+TypeScript print("I can see the brass key at", entity("brass").x, entity("brass").y)
+  I can see the brass key at
+  3
+  1
+Observation only.
+Actor      ts const k = entity("brass"); if (k.kind==="KEY") { print("I'll take the northern trail."); for (let i=0;i<2;i++) move("NORTH"); for (let i=0;i<2;i++) move("EAST"); pickup(k.id); } else print("I'll stay here.");
+Advisor    Actor’s TypeScript cell
+TypeScript const k = entity("brass"); if (k.kind==="KEY") { print("I'll take the northern trail."); for (let i=0;i<2;i++) move("NORTH"); for (let i=0;i<2;i++) move("EAST"); pickup(k.id); } else print("I'll stay here.");
+  I'll take the northern trail.
+Proposed   [{"verb":"MOVE","direction":"NORTH"},{"verb":"MOVE","direction":"NORTH"},{"verb":"MOVE","direction":"EAST"},{"verb":"MOVE","direction":"EAST"},{"verb":"PICKUP","id":"brass"}]
+Preview    NORTH to (1,2). NORTH to (1,1). EAST to (2,1). EAST to (3,1). Picked up brass.
+Type run to commit, or cancel to discard.
+Result     NORTH to (1,2). NORTH to (1,1). EAST to (2,1). EAST to (3,1). Picked up brass.
+
+  Griswold  ·  r1  ·  CLEAR  ·  Find the mountain pass
+     0 1 2 3 4 5 6 7 8 9 10
+  0  . . . . . # . . . . .
+  1  . . . @ . # . . . b .
+  2  . . # . . # . # . . .
+  3  . . # . . + . # . . .
+  4  . . # . . # . . . . .
+  5  . . . . . # . . . . .
+  6  . . . . . # . . . . .
+  Actor (3,1)  ·  Pack brass
+
+Actor      ts for (const item of world.actor.inventory) print("In the pack", item.id); print({x:world.actor.x,y:world.actor.y});
+Advisor    Actor’s TypeScript cell
+TypeScript for (const item of world.actor.inventory) print("In the pack", item.id); print({x:world.actor.x,y:world.actor.y});
+  In the pack
+  brass
+  {"x":3,"y":1}
+Observation only.

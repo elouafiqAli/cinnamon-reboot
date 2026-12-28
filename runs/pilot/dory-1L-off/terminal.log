@@ -1,0 +1,30 @@
+Live campaign log logs/2026-12-28T09-46-09.848Z-b299bf58.jsonl
+1 Base camp r0 ValidationError
+2 Fog on the ridge r1 UPDATED
+3 The rock face r1 ValidationError
+4 A small cache r1 TypeScript cell failed: ReferenceError: 'cache' is not defined
+5 Collect the wick r1 TypeScript cell failed: ReferenceError: 'moveTo' is not defined
+6 A glint in the fog r1 observation
+7 The brass key r1 TypeScript cell failed: ReferenceError: 'brass' is not defined
+8 Pack check r1 observation
+9 West approach r1 observation
+10 Test the lock r1 ValidationError
+11 Open the pass r1 TypeScript cell failed: ReferenceError: 'brass' is not defined
+12 Through the ridge r1 TypeScript cell failed: ReferenceError: 'gateId' is not defined
+13 A second errand r1 ValidationError
+14 Beacon approach r1 No walkable route to (9,1).
+15 First light r1 [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "actions",
+      0,
+      "id"
+    ],
+    "message": "Invalid input: expected st
+16 A change of plans r1 observation
+17 The ranger’s parcel r1 No walkable route to (9,1).
+18 Homeward r1 No walkable route to (9,1).
+19 Hand over the parcel r1 Carry the item to an empty square first.
+20 Field report r1 Unexpected keyword or identifier.

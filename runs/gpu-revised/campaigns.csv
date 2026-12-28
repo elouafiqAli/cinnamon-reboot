@@ -1,0 +1,7 @@
+run,completed,partial,passed,failed,review,commits,seconds,calls,seconds_per_task,median_inference_ms_per_task,inference_seconds,input_tokens,output_tokens,reasoning_calls,gate_open,beacon_lit,medicine_at_camp,empty_pack,weather,gpu,allocated_mib,context_tokens,output_limit,thinking_budget,plan_calls,continue_calls,answer_calls,inspections,rejected_cells,receipt_fallbacks
+dory-4L-on,20,False,18,2,0,15,1696.34,40,84.82,81182.5,1685.967,55701,72565,40,True,True,True,True,CLEAR,"NVIDIA A100-SXM4-80GB, 81920, 595.112.07",9757,32768,4096,2048,20,3,17,2,1,0
+dory-4L-off,20,False,10,10,0,11,72.96,48,3.65,2899.5,65.969,66390,1946,0,True,False,True,True,CLEAR,"NVIDIA A100-SXM4-80GB, 81920, 595.112.07",9757,32768,4096,0,20,11,17,5,8,0
+dory-3L-on,20,False,8,12,0,13,1422.16,39,71.11,70500.0,1415.606,53098,75276,39,True,False,False,True,CLEAR,"NVIDIA A100-SXM4-80GB, 81920, 595.112.07",9355,32768,4096,2048,20,6,13,2,4,0
+dory-3L-off,20,False,5,15,0,7,71.45,50,3.57,3180.0,64.473,70374,2413,0,False,False,False,False,CLEAR,"NVIDIA A100-SXM4-80GB, 81920, 595.112.07",9355,32768,4096,0,20,14,16,7,12,1
+neutrino-2-on,20,False,13,7,0,12,149.85,39,7.49,5741.5,136.979,63190,13449,39,True,True,False,True,CLEAR,"NVIDIA A40, 46068, 595.112.13",22565,8192,4096,2048,20,6,13,6,0,0
+neutrino-2-off,20,False,11,9,0,13,40.63,45,2.03,1478.5,31.475,75102,2298,0,True,False,True,True,CLEAR,"NVIDIA A40, 46068, 595.112.13",22565,8192,4096,0,20,11,14,10,1,0

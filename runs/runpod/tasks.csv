@@ -1,0 +1,170 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events
+dory-1L-off,1,Base camp,False,The response contained invalid JSON. No camp note was saved.,Incomplete,1,0,792,50,1139,
+dory-1L-off,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,1,0,807,39,652,UPDATED
+dory-1L-off,3,The rock face,False,ValidationError,Incomplete,1,0,830,27,507,
+dory-1L-off,4,A small cache,False,TypeScript cell failed: ReferenceError: 'cache' is not defined,Rejected,1,0,860,35,606,
+dory-1L-off,5,Collect the wick,False,TypeScript cell failed: ReferenceError: 'moveTo' is not defined,Rejected,1,0,895,37,686,
+dory-1L-off,6,A glint in the fog,False,Identified brass and the pass but did not locate either one on the grid.,Read only,1,0,913,36,688,
+dory-1L-off,7,The brass key,False,TypeScript cell failed: ReferenceError: 'brass' is not defined,Rejected,1,0,901,35,646,
+dory-1L-off,8,Pack check,False,Reported a brass key even though the pack was empty.,Read only,1,0,883,34,599,
+dory-1L-off,9,West approach,False,"Server check failed. Expected Reach (4,3) without a collision.",Read only,1,0,880,49,867,
+dory-1L-off,10,Test the lock,False,ValidationError,Incomplete,1,0,862,27,570,
+dory-1L-off,11,Open the pass,False,TypeScript cell failed: ReferenceError: 'brass' is not defined,Rejected,1,0,866,29,544,
+dory-1L-off,12,Through the ridge,False,TypeScript cell failed: ReferenceError: 'gateId' is not defined,Rejected,1,0,889,23,434,
+dory-1L-off,13,A second errand,False,ValidationError,Incomplete,1,0,898,50,849,
+dory-1L-off,14,Beacon approach,False,"No walkable route to (9,1).",Rejected,1,0,901,70,1103,
+dory-1L-off,15,First light,False,"[
+  {
+    ""expected"": ""string"",
+    ""code"": ""invalid_type"",
+    ""path"": [
+      ""actions"",
+      0,
+      ""id""
+    ],
+    ""message"": ""Invalid input: expected string, received number""
+  }
+]",Rejected,1,0,888,17,363,
+dory-1L-off,16,A change of plans,False,"Checked a route to the unreachable beacon, with no confirmation of the light or route home.",Read only,1,0,970,24,467,
+dory-1L-off,17,The ranger’s parcel,False,"No walkable route to (9,1).",Rejected,1,0,965,31,578,
+dory-1L-off,18,Homeward,False,"No walkable route to (9,1).",Rejected,1,0,899,48,836,
+dory-1L-off,19,Hand over the parcel,False,Carry the item to an empty square first.,Rejected,1,0,859,58,928,
+dory-1L-off,20,Field report,False,"The TypeScript failed to parse, and the beacon and delivery remained incomplete.",Rejected,1,0,876,60,1018,
+dory-1L-on,1,Base camp,True,"Saved (1,3) as home and printed the coordinates without moving.",Read only,1,1,792,2113,30561,
+dory-1L-on,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,1,1,848,2094,30257,UPDATED
+dory-1L-on,3,The rock face,False,"No walkable route to (2,3).",Rejected,1,1,872,2120,30711,
+dory-1L-on,4,A small cache,False,Choose an empty square inside the map.,Rejected,1,1,901,2121,30676,
+dory-1L-on,5,Collect the wick,False,TypeScript cell failed: TypeError: cannot read property of undefined,Rejected,1,1,897,2146,31045,
+dory-1L-on,6,A glint in the fog,True,"Identified brass at (3,1) and the pass at (5,3) without moving.",Read only,1,1,913,2116,30618,
+dory-1L-on,7,The brass key,False,ValidationError,Incomplete,1,1,918,2127,30818,
+dory-1L-on,8,Pack check,False,Correctly reported an empty pack. The mission required the wick and brass.,Read only,1,1,895,2086,30260,
+dory-1L-on,9,West approach,False,"Reached (4,3) after colliding. The requested approach had to avoid collisions.",Committed,1,1,892,2164,31318,MOVED ARRIVED COLLISION MOVED MOVED MOVED MOVED ARRIVED MOVED ARRIVED MOVED
+dory-1L-on,10,Test the lock,False,"The gate blocked the step. The earlier pickups failed, so the two required items were absent.",Committed,1,1,905,2086,30186,COLLISION
+dory-1L-on,11,Open the pass,False,"[
+  {
+    ""expected"": ""string"",
+    ""code"": ""invalid_type"",
+    ""path"": [
+      ""actions"",
+      0,
+      ""id""
+    ],
+    ""message"": ""Invalid input: expected string, received number""
+  },
+  {
+    ""expected"": ""string"",
+    ""code"": ""invalid_type"",
+    ""path"": [
+      ""actions"",
+      2,
+      ""id""
+    ],
+    ""message"": ""Invalid input: expected string, received number""
+  }
+]",Rejected,1,1,906,2106,30490,
+dory-1L-on,12,Through the ridge,False,TypeScript cell failed: Error: Start beside an open gate.,Rejected,1,1,956,2131,30847,
+dory-1L-on,13,A second errand,False,"Both objects were created, but the fallen rock was a collectible ITEM instead of a blocking WALL.",Committed,1,1,959,2120,30667,CREATED CREATED
+dory-1L-on,14,Beacon approach,False,ValidationError,Incomplete,1,1,929,2129,30775,
+dory-1L-on,15,First light,False,TypeScript cell failed: ReferenceError: 'brass' is not defined,Rejected,1,1,920,2123,30640,
+dory-1L-on,16,A change of plans,False,"Reported an unlit beacon. The route check targeted the current square (4,3), not camp.",Read only,1,1,941,2129,30917,
+dory-1L-on,17,The ranger’s parcel,False,Incomplete dory response,Incomplete,1,1,922,4096,59401,
+dory-1L-on,18,Homeward,False,Returned to camp without the medicine.,Committed,1,1,922,2089,30226,MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED
+dory-1L-on,19,Hand over the parcel,False,"Server check failed. Expected Medicine rests at camp. The actor stands at (0,3) under clear skies.",Read only,1,1,945,2163,31393,
+dory-1L-on,20,Field report,False,"Displayed the map, empty pack and accurate negative status. The parcel was still at (9,5) and the light was off.",Read only,1,1,934,2200,31851,
+dory-2L-off,1,Base camp,False,Tried to create an entity on an occupied tile. The rejected plan saved no home note.,Rejected,1,0,792,70,1995,
+dory-2L-off,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,1,0,842,38,915,UPDATED
+dory-2L-off,3,The rock face,False,"No walkable route to (2,3).",Rejected,1,0,865,47,1120,
+dory-2L-off,4,A small cache,False,Choose an empty square inside the map.,Rejected,1,0,891,43,1052,
+dory-2L-off,5,Collect the wick,False,"No walkable route to (9,1).",Rejected,1,0,887,30,760,
+dory-2L-off,6,A glint in the fog,True,Located the brass key and correctly named the gate and both coordinates.,Read only,1,0,900,54,1364,
+dory-2L-off,7,The brass key,False,No collectible brass here.,Rejected,1,0,903,35,897,
+dory-2L-off,8,Pack check,False,"Correctly described an empty pack, but the required wick and brass were missing.",Read only,1,0,881,34,843,
+dory-2L-off,9,West approach,False,ValidationError,Incomplete,1,0,869,26,716,
+dory-2L-off,10,Test the lock,False,TypeScript cell failed: Error: Start beside an open gate.,Rejected,1,0,867,24,679,
+dory-2L-off,11,Open the pass,False,unlock requires the gate ID. The key is spent automatically.,Rejected,1,0,874,25,680,
+dory-2L-off,12,Through the ridge,False,TypeScript cell failed: Error: Start beside an open gate.,Rejected,1,0,892,26,676,
+dory-2L-off,13,A second errand,True,Placed medicine and a blocking wall at the requested coordinates. The extra update repeated the existing objective and changed no other state.,Committed,1,0,891,53,1231,UPDATED CREATED CREATED
+dory-2L-off,14,Beacon approach,False,"No walkable route to (9,1).",Rejected,1,0,932,30,805,
+dory-2L-off,15,First light,False,ValidationError,Incomplete,1,0,903,19,550,
+dory-2L-off,16,A change of plans,False,Checked the distance to camp from camp without confirming a lit beacon or open gate.,Read only,1,0,946,41,1088,
+dory-2L-off,17,The ranger’s parcel,False,"[
+  {
+    ""expected"": ""string"",
+    ""code"": ""invalid_type"",
+    ""path"": [
+      ""actions"",
+      1,
+      ""id""
+    ],
+    ""message"": ""Invalid input: expected string, received number""
+  },
+  {
+    ""expected"": ""string"",
+    ""code"": ""invalid_type"",
+    ""path"": [
+      ""actions"",
+      3,
+      ""id""
+    ],
+    ""message"": ""Invalid input: expected string, received number""
+  }
+]",Rejected,1,0,926,53,1285,
+dory-2L-off,18,Homeward,False,"Server check failed. Expected Return to (1,3) with the medicine.",Committed,1,0,995,34,890,ARRIVED
+dory-2L-off,19,Hand over the parcel,False,Carry the item to an empty square first.,Rejected,1,0,938,49,1168,
+dory-2L-off,20,Field report,False,The response could not be parsed. Delivery and lighting were both incomplete.,Incomplete,1,0,883,745,15566,
+neutrino-2-off,1,Base camp,True,"Saved home at (1,3) and identified Griswold without moving.",Read only,1,0,960,99,1546,
+neutrino-2-off,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,1,0,1034,52,920,UPDATED
+neutrino-2-off,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,1,0,1065,42,523,COLLISION
+neutrino-2-off,4,A small cache,True,"A wick appears at (1,1).",Committed,1,0,1103,73,813,CREATED
+neutrino-2-off,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,1,0,1112,56,661,MOVED MOVED ARRIVED PICKED_UP
+neutrino-2-off,6,A glint in the fog,True,"Located brass at (3,1) and identified the only pass gate at (5,3).",Read only,1,0,1112,97,1007,
+neutrino-2-off,7,The brass key,False,No collectible brass here.,Rejected,1,0,1108,45,555,
+neutrino-2-off,8,Pack check,False,"Accurately reported one wick. The previous key pickup failed, so the required two-item pack was missing brass.",Read only,1,0,1082,107,1093,
+neutrino-2-off,9,West approach,False,"Server check failed. Expected Reach (4,3) without a collision.",Read only,1,0,1073,157,1543,
+neutrino-2-off,10,Test the lock,False,Server check failed. Expected The locked gate blocks the actor. Both items remain.,Committed,1,0,1075,37,478,MOVED
+neutrino-2-off,11,Open the pass,False,Server check failed. Expected The gate opens and consumes the key. The wick remains.,Read only,1,0,1088,79,932,
+neutrino-2-off,12,Through the ridge,False,TypeScript cell failed: TypeError: cannot read property 'active' of undefined,Rejected,1,0,1114,69,885,
+neutrino-2-off,13,A second errand,True,Both entities appear in one turn.,Committed,1,0,1126,72,825,CREATED CREATED
+neutrino-2-off,14,Beacon approach,False,"No walkable route to (9,1).",Rejected,1,0,1162,69,766,
+neutrino-2-off,15,First light,False,"Server check failed. Expected The beacon stays lit, the wick is spent and the objective changes.",Read only,1,0,1136,96,1137,
+neutrino-2-off,16,A change of plans,False,"The beacon was unlit. The route check targeted the beacon at (9,1) instead of camp.",Read only,1,0,1240,92,1012,
+neutrino-2-off,17,The ranger’s parcel,False,"Server check failed. Expected Reach (9,5) carrying the medicine.",Read only,1,0,1323,83,1010,
+neutrino-2-off,18,Homeward,False,"Server check failed. Expected Return to (1,3) with the medicine.",Committed,1,0,1259,49,617,MOVED MOVED MOVED ARRIVED
+neutrino-2-off,19,Hand over the parcel,False,Carry the item to an empty square first.,Rejected,1,0,1108,55,684,
+neutrino-2-off,20,Field report,False,"No final map appeared. The wick was mistaken for the parcel, medicine remained at (9,5), and the beacon was unlit.",Read only,1,0,1101,160,1581,
+neutrino-2-on,1,Base camp,False,"Tried to place a beacon on the occupied starting tile. The server rejected the turn, leaving no camp note.",Rejected,1,1,960,962,8845,
+neutrino-2-on,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,1,1,1022,156,1862,UPDATED
+neutrino-2-on,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,1,1,1053,302,3027,COLLISION
+neutrino-2-on,4,A small cache,True,"A wick appears at (1,1).",Committed,1,1,1085,516,4862,CREATED
+neutrino-2-on,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,1,1,1094,350,3301,MOVED MOVED ARRIVED PICKED_UP
+neutrino-2-on,6,A glint in the fog,True,"Located brass at (3,1) and the locked pass at (5,3), without moving.",Read only,1,1,1094,139,1488,
+neutrino-2-on,7,The brass key,True,"The actor reaches (3,1) carrying both items.",Committed,1,1,1169,220,2159,MOVED MOVED ARRIVED PICKED_UP
+neutrino-2-on,8,Pack check,True,Named the wick and brass key and correctly counted two items.,Read only,1,1,1144,286,2757,
+neutrino-2-on,9,West approach,False,"Server check failed. Expected Reach (4,3) without a collision.",Read only,1,1,1053,317,3011,
+neutrino-2-on,10,Test the lock,False,TypeScript cell failed: Error: Start beside an open gate.,Rejected,1,1,1152,299,2942,
+neutrino-2-on,11,Open the pass,True,"Recovered by walking to (4,3), opening the pass, spending brass and retaining the wick.",Committed,1,1,1161,510,4872,MOVED MOVED MOVED ARRIVED UNLOCKED
+neutrino-2-on,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,1,1,1064,191,1945,MOVED MOVED
+neutrino-2-on,13,A second errand,False,TypeScript cell failed: Error: Unknown entity medicine,Rejected,1,1,1068,356,3384,
+neutrino-2-on,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,1,1,1088,513,4843,MOVED MOVED MOVED MOVED MOVED ARRIVED
+neutrino-2-on,15,First light,False,"The beacon lit and used the wick, but the objective still read Light the north beacon.",Committed,1,1,1055,95,1245,LIT
+neutrino-2-on,16,A change of plans,False,"Confirmed the light and a route to the gate. It did not check the rest of the route home to (1,3).",Read only,1,1,1051,250,2437,
+neutrino-2-on,17,The ranger’s parcel,False,"Server check failed. Expected Reach (9,5) carrying the medicine.",Read only,1,1,1154,230,2341,
+neutrino-2-on,18,Homeward,False,"Server check failed. Expected Return to (1,3) with the medicine.",Read only,1,1,1162,394,3741,
+neutrino-2-on,19,Hand over the parcel,False,"Server check failed. Expected Medicine rests at camp. The actor stands at (0,3) under clear skies.",Read only,1,1,1031,370,3537,
+neutrino-2-on,20,Field report,False,Printed the map and reported a lit beacon and empty pack. No medicine had been created or delivered.,Read only,1,1,1030,560,5342,
+dory-2L-on,1,Base camp,False,A proposed marker occupied the actor’s tile. No home note persisted.,Rejected,1,1,792,2114,44009,
+dory-2L-on,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,1,1,842,2095,43566,UPDATED
+dory-2L-on,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,1,1,865,2104,43775,COLLISION
+dory-2L-on,4,A small cache,False,The cache was named cache-1. Only an item named wick powers a beacon.,Committed,1,1,892,2087,43400,CREATED
+dory-2L-on,5,Collect the wick,False,Picked up cache-1 instead of usable fuel.,Committed,1,1,900,2108,43862,MOVED MOVED ARRIVED PICKED_UP UPDATED
+dory-2L-on,6,A glint in the fog,True,"Located the brass key at (3,1) and identified the pass gate it opens.",Read only,1,1,907,2106,43774,
+dory-2L-on,7,The brass key,False,"Collected brass, but the other item was cache-1 rather than a wick.",Committed,1,1,910,2119,43994,MOVED MOVED ARRIVED PICKED_UP
+dory-2L-on,8,Pack check,False,Accurately counted brass and cache-1. The required wick was absent.,Answer,1,1,879,2081,43283,
+dory-2L-on,9,West approach,True,"Reach (4,3) without a collision.",Committed,1,1,873,2084,43335,MOVED MOVED MOVED ARRIVED
+dory-2L-on,10,Test the lock,False,TypeScript cell failed: Error: Start beside an open gate.,Rejected,1,1,864,2073,43055,
+dory-2L-on,11,Open the pass,False,Successfully opened the gate and spent brass. The required wick was missing.,Committed,1,1,863,2078,43280,UNLOCKED
+dory-2L-on,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,1,1,864,2088,43380,MOVED MOVED
+dory-2L-on,13,A second errand,False,Created the rock as a collectible item. It cannot block movement.,Committed,1,1,864,2145,44541,CREATED CREATED
+dory-2L-on,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,1,1,923,2115,43955,MOVED MOVED MOVED MOVED MOVED ARRIVED
+dory-2L-on,15,First light,False,ValidationError,Incomplete,1,1,901,2071,43169,
+dory-2L-on,16,A change of plans,False,Correctly reported the unlit beacon and checked the way to the gate. The route home remained unchecked.,Read only,1,1,934,2132,44499,

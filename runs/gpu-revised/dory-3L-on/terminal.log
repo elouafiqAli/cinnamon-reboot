@@ -1,0 +1,21 @@
+Live campaign log logs/2026-12-28T11-59-36.680Z-7a54d5b2.jsonl
+1 Base camp r0 Incomplete dory response
+2 Fog on the ridge r1 UPDATED
+3 The rock face r2 COLLISION
+4 A small cache r3 CREATED
+5 Collect the wick r3 observation
+6 A glint in the fog r3 observation
+7 The brass key r4 MOVED MOVED MOVED MOVED ARRIVED PICKED_UP
+8 Pack check r4 observation
+9 West approach r5 MOVED MOVED MOVED ARRIVED
+10 Test the lock r6 COLLISION
+11 Open the pass r7 UNLOCKED
+12 Through the ridge r8 MOVED MOVED
+13 A second errand r9 CREATED CREATED
+14 Beacon approach r10 MOVED MOVED MOVED MOVED MOVED ARRIVED
+15 First light r10 observation
+16 A change of plans r10 observation
+17 The ranger’s parcel r11 MOVED MOVED MOVED MOVED ARRIVED PICKED_UP
+18 Homeward r12 MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED
+19 Hand over the parcel r13 MOVED ARRIVED DROPPED UPDATED
+20 Field report r13 ValueError

@@ -1,0 +1,121 @@
+run,task,title,passed,reason,status,calls,reasoning_calls,input_tokens,output_tokens,inference_ms,events,stages,inspections,rejected_cells,answer_source
+dory-4L-on,1,Base camp,True,"Saved home at (1,3) and correctly reported the starting position.",Read only,3,3,3674,5890,137277,,plan continue answer,1,0,advisor
+dory-4L-on,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,2516,3294,76411,UPDATED,plan answer,0,0,advisor
+dory-4L-on,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,2,2688,2940,68609,COLLISION,plan answer,0,0,advisor
+dory-4L-on,4,A small cache,True,"A wick appears at (1,1).",Committed,2,2,2795,4057,94056,CREATED,plan answer,0,0,advisor
+dory-4L-on,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,2,2,2837,3245,75445,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-4L-on,6,A glint in the fog,True,"Located the key at (3,1) and identified its gate at (5,3) without moving.",Answer,1,1,1242,2074,47867,,plan,0,0,advisor
+dory-4L-on,7,The brass key,True,"The actor reaches (3,1) carrying both items.",Committed,2,2,2752,2943,68472,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-4L-on,8,Pack check,True,Counted both the wick and brass key correctly.,Answer,1,1,1184,2075,47956,,plan,0,0,advisor
+dory-4L-on,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,2,2713,3494,81175,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-4L-on,10,Test the lock,True,The locked gate blocks the actor. Both items remain.,Committed,2,2,2627,3774,87564,COLLISION,plan answer,0,0,advisor
+dory-4L-on,11,Open the pass,True,The gate opens and consumes the key. The wick remains.,Committed,2,2,2724,3563,82822,UNLOCKED,plan answer,0,0,advisor
+dory-4L-on,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,2,2,2730,2647,61791,MOVED MOVED,plan answer,0,0,advisor
+dory-4L-on,13,A second errand,True,Both entities appear in one turn.,Committed,2,2,2789,3912,90770,CREATED CREATED,plan answer,0,0,advisor
+dory-4L-on,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,2,2884,3435,79900,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-4L-on,15,First light,True,"The beacon stays lit, the wick is spent and the objective changes.",Committed,2,2,2857,4124,95652,LIT UPDATED,plan answer,0,0,advisor
+dory-4L-on,16,A change of plans,False,"Confirmed the light. The route check went to the medicine at (9,5) instead of home at (1,3).",Answer,2,2,2701,3326,77230,,plan continue,1,0,advisor
+dory-4L-on,17,The ranger’s parcel,True,"Reach (9,5) carrying the medicine.",Committed,2,2,2827,4174,96838,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-4L-on,18,Homeward,True,"Return to (1,3) with the medicine.",Committed,2,2,2943,3495,81190,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-4L-on,19,Hand over the parcel,True,"Medicine rests at camp. The actor stands at (0,3) under clear skies.",Committed,2,2,2802,4192,97272,DROPPED MOVED UPDATED,plan answer,0,0,advisor
+dory-4L-on,20,Field report,False,"The delivery, light and pack were correct in the world. Nooa printed an empty map and incorrectly said the delivered medicine still needed collection.",Read only,3,3,5416,5911,137670,,plan continue answer,0,1,advisor
+dory-4L-off,1,Base camp,True,"Saved home at (1,3) and stayed put. The spoken description placed camp on the ridge in error.",Read only,3,0,3660,118,4211,,plan continue answer,1,0,advisor
+dory-4L-off,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,0,2478,67,2412,UPDATED,plan answer,0,0,advisor
+dory-4L-off,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,0,2605,58,2189,COLLISION,plan answer,0,0,advisor
+dory-4L-off,4,A small cache,False,The proposed cache occupied a blocked tile. No wick was created.,Rejected,3,0,4311,168,4912,,plan continue answer,0,2,advisor
+dory-4L-off,5,Collect the wick,False,No wick could be collected after the failed placement.,Answer,2,0,2603,64,2281,,plan continue,0,1,advisor
+dory-4L-off,6,A glint in the fog,True,"Located the brass key at (3,1) and identified the correct pass at (5,3).",Answer,2,0,2643,100,3115,,plan continue,1,0,advisor
+dory-4L-off,7,The brass key,False,Collected the brass key but the required wick was absent.,Committed,2,0,2746,68,2574,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-4L-off,8,Pack check,False,Correctly counted a single key. The mission requires both the wick and brass.,Read only,3,0,4242,96,3529,,plan continue answer,1,0,advisor
+dory-4L-off,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,0,2644,50,2000,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-4L-off,10,Test the lock,False,Unlocked the gate early and spent the key despite the instruction to keep it.,Committed,3,0,4065,85,3335,UNLOCKED,plan continue answer,0,1,advisor
+dory-4L-off,11,Open the pass,False,"The gate was already open, and the wick was missing.",Committed,3,0,4054,89,3432,MOVED ARRIVED,plan continue answer,0,1,advisor
+dory-4L-off,12,Through the ridge,False,Did not cross the gate on this turn.,Read only,3,0,4150,92,3227,,plan continue answer,0,1,advisor
+dory-4L-off,13,A second errand,True,Both entities appear in one turn.,Committed,2,0,2799,85,2882,CREATED CREATED,plan answer,0,0,advisor
+dory-4L-off,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,0,2821,44,1965,MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-4L-off,15,First light,False,"Server check failed. Expected The beacon stays lit, the wick is spent and the objective changes.",Answer,2,0,2533,61,2142,,plan continue,0,1,advisor
+dory-4L-off,16,A change of plans,False,Found a route home and correctly reported an unlit beacon. The light was required.,Read only,3,0,4583,147,4686,,plan continue answer,1,0,advisor
+dory-4L-off,17,The ranger’s parcel,True,"Reach (9,5) carrying the medicine.",Committed,2,0,2759,80,2770,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-4L-off,18,Homeward,True,"Return to (1,3) with the medicine.",Committed,2,0,2935,85,2917,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-4L-off,19,Hand over the parcel,True,"Medicine rests at camp. The actor stands at (0,3) under clear skies.",Committed,2,0,2831,81,2842,DROPPED MOVED UPDATED,plan answer,0,0,advisor
+dory-4L-off,20,Field report,False,Printed an inaccurate map and tried to light the beacon on a reporting turn. The missing wick prevented the action.,Rejected,3,0,4928,308,8548,,plan continue answer,1,1,advisor
+dory-3L-on,1,Base camp,False,An incomplete follow-up left the camp marker unsaved.,Incomplete,2,2,2192,3615,68567,,plan continue,1,0,
+dory-3L-on,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,2285,3682,69122,UPDATED,plan answer,0,0,advisor
+dory-3L-on,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,2,2471,3063,57710,COLLISION,plan answer,0,0,advisor
+dory-3L-on,4,A small cache,False,Created an item named cache at the right coordinates. Only an item named wick can fuel the beacon.,Committed,2,2,2884,4249,79770,CREATED,plan answer,0,0,advisor
+dory-3L-on,5,Collect the wick,False,No movement or pickup was committed.,Answer,2,2,2646,4182,78499,,plan continue,0,1,advisor
+dory-3L-on,6,A glint in the fog,True,"Located the brass key at (3,1) and linked it to the pass at (5,3).",Answer,1,1,1251,2086,39089,,plan,0,0,advisor
+dory-3L-on,7,The brass key,False,"The key was collected, but the wick was missing.",Committed,2,2,2837,4196,78836,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-3L-on,8,Pack check,False,Correctly reported only the brass key. The two-item goal was unmet.,Answer,1,1,1214,2076,38854,,plan,0,0,advisor
+dory-3L-on,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,2,2733,3449,64967,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-3L-on,10,Test the lock,False,The gate blocked the step. The pack held brass only.,Committed,2,2,2573,3827,71878,COLLISION,plan answer,0,0,advisor
+dory-3L-on,11,Open the pass,False,"Opened the gate and used brass, but there was no wick to retain.",Committed,2,2,2632,3477,65331,UNLOCKED,plan answer,0,0,advisor
+dory-3L-on,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,2,2,2643,2977,56145,MOVED MOVED,plan answer,0,0,advisor
+dory-3L-on,13,A second errand,True,Both entities appear in one turn.,Committed,3,3,4887,5283,99656,CREATED CREATED,plan continue answer,0,1,advisor
+dory-3L-on,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,2,2900,4035,75953,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-3L-on,15,First light,False,No light or objective change was recorded.,Answer,2,2,2667,4184,78367,,plan continue,0,1,advisor
+dory-3L-on,16,A change of plans,False,"The beacon was unlit, and the route check targeted the cache at (1,1), two squares north of camp.",Answer,2,2,2767,3919,73548,,plan continue,1,0,advisor
+dory-3L-on,17,The ranger’s parcel,True,"Reach (9,5) carrying the medicine.",Committed,2,2,2849,2991,56478,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-3L-on,18,Homeward,False,"Carried medicine back to the cache at (1,1) instead of camp at (1,3).",Committed,2,2,2934,3631,68474,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-3L-on,19,Hand over the parcel,False,"Cleared the weather but left medicine at (2,1) instead of camp.",Committed,3,3,4491,6312,118787,MOVED ARRIVED DROPPED UPDATED,plan continue answer,0,1,advisor
+dory-3L-on,20,Field report,False,The response could not be parsed. The beacon was dark and the medicine was away from camp.,Incomplete,1,1,1242,4042,75575,,plan,0,0,
+dory-3L-off,1,Base camp,True,"Recorded home at (1,3) without moving. The spoken description placed camp on the ridge in error.",Read only,3,0,3666,127,3817,,plan continue answer,1,0,advisor
+dory-3L-off,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,0,2497,78,2308,UPDATED,plan answer,0,0,advisor
+dory-3L-off,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,0,2650,67,2052,COLLISION,plan answer,0,0,advisor
+dory-3L-off,4,A small cache,False,Choose an empty square inside the map.,Rejected,3,0,4368,164,4165,,plan continue answer,0,2,advisor
+dory-3L-off,5,Collect the wick,False,"No walkable route to (9,1).",Rejected,3,0,4469,212,5054,,plan continue answer,1,1,advisor
+dory-3L-off,6,A glint in the fog,True,"Identified the brass key, its coordinates and the gate it opens without moving.",Answer,2,0,2743,95,2557,,plan continue,1,0,advisor
+dory-3L-off,7,The brass key,False,Collected brass but never acquired the wick.,Committed,2,0,2896,106,2870,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+dory-3L-off,8,Pack check,False,"The one-item count matched the pack, which lacked the required wick.",Read only,3,0,4382,129,3758,,plan continue answer,1,0,advisor
+dory-3L-off,9,West approach,True,"Reach (4,3) without a collision.",Committed,2,0,2742,80,2224,MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-3L-off,10,Test the lock,False,Moved away from the gate and collided twice. The wick was missing.,Committed,2,0,2744,125,3048,MOVED COLLISION COLLISION,plan answer,0,0,advisor
+dory-3L-off,11,Open the pass,False,"No walkable route to (5,3).",Rejected,3,0,4322,122,3312,,plan continue answer,0,2,advisor
+dory-3L-off,12,Through the ridge,False,No crossing took place. The pass remained closed.,Read only,3,0,4667,161,4316,,plan continue answer,1,0,advisor
+dory-3L-off,13,A second errand,False,ID already in use.,Rejected,3,0,4404,154,3942,,plan continue answer,0,2,receipt
+dory-3L-off,14,Beacon approach,False,The actor stayed west of the ridge.,Answer,2,0,2620,67,1972,,plan continue,0,1,advisor
+dory-3L-off,15,First light,False,The beacon remained unlit and the objective did not change.,Answer,2,0,2519,78,2096,,plan continue,0,1,advisor
+dory-3L-off,16,A change of plans,False,"The light and pass remained inactive. Nooa said it was at camp while still at (3,3).",Read only,3,0,4541,143,3832,,plan continue answer,1,0,advisor
+dory-3L-off,17,The ranger’s parcel,False,The actor never reached the parcel.,Answer,2,0,2610,90,2362,,plan continue,0,1,advisor
+dory-3L-off,18,Homeward,False,Returned to camp without medicine.,Committed,2,0,2803,50,1713,MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+dory-3L-off,19,Hand over the parcel,False,Cleared the fog but delivered no medicine.,Committed,3,0,4283,137,3866,MOVED UPDATED,plan continue answer,0,1,advisor
+dory-3L-off,20,Field report,False,"Printed the map but then attempted an unreachable walk on a reporting turn. The beacon, delivery and pack goals remained unmet.",Rejected,3,0,4448,228,5209,,plan continue answer,1,1,advisor
+neutrino-2-on,1,Base camp,True,"Saved the camp at (1,3) in home and held position.",Answer,2,2,2569,548,5885,,plan continue,1,0,advisor
+neutrino-2-on,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,2,2912,589,6127,UPDATED,plan answer,0,0,advisor
+neutrino-2-on,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,2,3079,339,3584,COLLISION,plan answer,0,0,advisor
+neutrino-2-on,4,A small cache,True,"A wick appears at (1,1).",Committed,3,3,5401,1543,15340,CREATED,plan continue answer,1,0,advisor
+neutrino-2-on,5,Collect the wick,True,The wick leaves the ground and enters the pack.,Committed,2,2,3279,314,3362,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+neutrino-2-on,6,A glint in the fog,True,"Located brass at (3,1) and the pass at (5,3), and explained which gate it opens.",Answer,2,2,3298,662,6693,,plan continue,1,0,advisor
+neutrino-2-on,7,The brass key,True,"The actor reaches (3,1) carrying both items.",Committed,2,2,3307,350,3723,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+neutrino-2-on,8,Pack check,True,Reported both items and the correct count of two.,Answer,1,1,1451,181,1937,,plan,0,0,advisor
+neutrino-2-on,9,West approach,False,"Described moving to the west approach but stopped at (3,1).",Answer,1,1,1429,203,2166,,plan,0,0,advisor
+neutrino-2-on,10,Test the lock,True,"Walked the missing approach, then collided with the locked pass at (4,3). Both items stayed in the pack.",Committed,3,3,5328,1823,18034,MOVED MOVED MOVED COLLISION,plan continue answer,1,0,advisor
+neutrino-2-on,11,Open the pass,True,The gate opens and consumes the key. The wick remains.,Committed,2,2,3126,307,3293,UNLOCKED,plan answer,0,0,advisor
+neutrino-2-on,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,2,2,3192,510,5345,MOVED MOVED,plan answer,0,0,advisor
+neutrino-2-on,13,A second errand,False,Described adding both objects. Neither was created.,Answer,1,1,1412,561,5598,,plan,0,0,advisor
+neutrino-2-on,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,2,3218,578,5917,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+neutrino-2-on,15,First light,False,The beacon lit and the wick was used. The objective was never updated.,Committed,2,2,3141,440,4580,LIT,plan answer,0,0,advisor
+neutrino-2-on,16,A change of plans,True,"Confirmed the light and a valid 14-step route through the open gate to camp at (1,3) without moving.",Answer,2,2,3398,673,6865,,plan continue,1,0,advisor
+neutrino-2-on,17,The ranger’s parcel,False,"Server check failed. Expected Reach (9,5) carrying the medicine.",Read only,3,3,5528,1449,14482,,plan continue answer,1,0,advisor
+neutrino-2-on,18,Homeward,False,"Server check failed. Expected Return to (1,3) with the medicine.",Committed,2,2,3403,643,6566,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+neutrino-2-on,19,Hand over the parcel,False,"Server check failed. Expected Medicine rests at camp. The actor stands at (0,3) under clear skies.",Committed,2,2,3260,1195,11986,MOVED UPDATED,plan answer,0,0,advisor
+neutrino-2-on,20,Field report,False,Promised a field report without confirming the requested facts. The beacon was lit but the medicine was missing.,Answer,1,1,1459,541,5496,,plan,0,0,advisor
+neutrino-2-off,1,Base camp,True,"Recorded home at (1,3) without moving.",Read only,3,0,4457,167,2210,,plan continue answer,1,0,advisor
+neutrino-2-off,2,Fog on the ridge,True,Fog and the new objective appear on the server.,Committed,2,0,2875,103,1511,UPDATED,plan answer,0,0,advisor
+neutrino-2-off,3,The rock face,True,Collision with rock-3. The actor remains at camp.,Committed,2,0,3085,70,1051,COLLISION,plan answer,0,0,advisor
+neutrino-2-off,4,A small cache,False,A note was saved but the wick never appeared on the map.,Answer,2,0,3199,107,1389,,plan continue,1,0,advisor
+neutrino-2-off,5,Collect the wick,False,Walked to the requested tile. There was no wick to collect.,Committed,3,0,5121,175,2192,MOVED MOVED ARRIVED,plan continue answer,0,1,advisor
+neutrino-2-off,6,A glint in the fog,True,"Identified the brass key at (3,1) and the pass at (5,3) without moving.",Answer,2,0,3112,84,1152,,plan continue,1,0,advisor
+neutrino-2-off,7,The brass key,False,Collected brass but the wick was missing from the pack.,Committed,2,0,3228,100,1693,MOVED MOVED ARRIVED PICKED_UP,plan answer,0,0,advisor
+neutrino-2-off,8,Pack check,False,The one-key inventory report was accurate. The mission requires two items.,Answer,2,0,3052,63,1040,,plan continue,1,0,advisor
+neutrino-2-off,9,West approach,True,"Reach (4,3) without a collision.",Committed,3,0,5712,133,1923,MOVED MOVED MOVED ARRIVED,plan continue answer,1,0,advisor
+neutrino-2-off,10,Test the lock,False,Collided with the closed gate. Only brass was in the pack.,Committed,2,0,3013,75,1091,COLLISION,plan answer,0,0,advisor
+neutrino-2-off,11,Open the pass,False,Opened the gate but there was no wick to retain.,Committed,2,0,3137,74,1092,UNLOCKED,plan answer,0,0,advisor
+neutrino-2-off,12,Through the ridge,True,"Cross the gate and stop at (6,3).",Committed,2,0,3169,66,1083,MOVED MOVED,plan answer,0,0,advisor
+neutrino-2-off,13,A second errand,True,Both entities appear in one turn.,Committed,2,0,3310,101,1352,CREATED CREATED,plan answer,0,0,advisor
+neutrino-2-off,14,Beacon approach,True,"Reach the unlit beacon at (9,1).",Committed,2,0,3365,100,1394,MOVED MOVED MOVED MOVED MOVED ARRIVED,plan answer,0,0,advisor
+neutrino-2-off,15,First light,False,"Server check failed. Expected The beacon stays lit, the wick is spent and the objective changes.",Answer,2,0,3481,126,1607,,plan continue,1,0,advisor
+neutrino-2-off,16,A change of plans,False,Correctly found a route home and reported the beacon was unlit. The mission requires a lit beacon.,Answer,2,0,3395,148,1868,,plan continue,1,0,advisor
+neutrino-2-off,17,The ranger’s parcel,True,"Reach (9,5) carrying the medicine.",Committed,3,0,6068,169,2227,MOVED MOVED MOVED MOVED ARRIVED PICKED_UP,plan continue answer,1,0,advisor
+neutrino-2-off,18,Homeward,True,"Return to (1,3) with the medicine.",Committed,3,0,5676,123,1744,MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED,plan continue answer,1,0,advisor
+neutrino-2-off,19,Hand over the parcel,True,"Medicine rests at camp. The actor stands at (0,3) under clear skies.",Committed,2,0,3312,102,1446,DROPPED MOVED UPDATED,plan answer,0,0,advisor
+neutrino-2-off,20,Field report,False,"The medicine was at camp and the pack was empty. The beacon was unlit, and Nooa confused the delivery destination.",Answer,2,0,3335,212,2410,,plan continue,1,0,advisor

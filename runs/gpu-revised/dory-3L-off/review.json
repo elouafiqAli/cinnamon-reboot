@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T12:23:19.302Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Recorded home at (1,3) without moving. The spoken description placed camp on the ridge in error."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "Choose an empty square inside the map."
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Identified the brass key, its coordinates and the gate it opens without moving."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "Collected brass but never acquired the wick."
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "The one-item count matched the pack, which lacked the required wick."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "Moved away from the gate and collided twice. The wick was missing."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "No walkable route to (5,3)."
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "No crossing took place. The pass remained closed."
+    },
+    {
+      "number": 13,
+      "passed": false,
+      "reason": "ID already in use."
+    },
+    {
+      "number": 14,
+      "passed": false,
+      "reason": "The actor stayed west of the ridge."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "The beacon remained unlit and the objective did not change."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "The light and pass remained inactive. Nooa said it was at camp while still at (3,3)."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "The actor never reached the parcel."
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "Returned to camp without medicine."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Cleared the fog but delivered no medicine."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "Printed the map but then attempted an unreachable walk on a reporting turn. The beacon, delivery and pack goals remained unmet."
+    }
+  ]
+}

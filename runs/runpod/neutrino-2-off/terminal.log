@@ -1,0 +1,21 @@
+Live campaign log logs/2026-12-28T09-35-34.018Z-6c62ee0e.jsonl
+1 Base camp r0 observation
+2 Fog on the ridge r1 UPDATED
+3 The rock face r2 COLLISION
+4 A small cache r3 CREATED
+5 Collect the wick r4 MOVED MOVED ARRIVED PICKED_UP
+6 A glint in the fog r4 observation
+7 The brass key r4 No collectible brass here.
+8 Pack check r4 observation
+9 West approach r4 observation
+10 Test the lock r5 MOVED
+11 Open the pass r5 observation
+12 Through the ridge r5 TypeScript cell failed: TypeError: cannot read property 'active' of undefined
+13 A second errand r6 CREATED CREATED
+14 Beacon approach r6 No walkable route to (9,1).
+15 First light r6 observation
+16 A change of plans r6 observation
+17 The ranger’s parcel r6 observation
+18 Homeward r7 MOVED MOVED MOVED ARRIVED
+19 Hand over the parcel r7 Carry the item to an empty square first.
+20 Field report r7 observation

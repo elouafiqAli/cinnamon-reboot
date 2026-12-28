@@ -1,0 +1,40 @@
+{
+  "name": "gridworld",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "codegen": "node src/codegen.ts",
+    "check": "npm run codegen && tsc --noEmit",
+    "server": "node src/server.ts",
+    "start": "node src/terminal.ts",
+    "demo": "node src/terminal.ts --demo",
+    "test": "npm run check && node --test test/*.test.ts && .venv/bin/python -m unittest discover -s test",
+    "live": "node src/live.ts",
+    "report": "node src/report.ts",
+    "bench:inkling": "node src/inkling-bench.ts run",
+    "report:all": "npm run report:revised && npm run report:inkling && node src/comparison.ts",
+    "report:inkling": "node src/inkling-bench.ts report runs/inkling-revised && python3 gpu/metrics.py runs/inkling-revised",
+    "report:revised": "node src/matrix-report.ts runs/gpu-revised && python3 gpu/metrics.py runs/gpu-revised",
+    "report:gpu": "node src/matrix-report.ts runs/runpod",
+    "revisit": "node src/revisit.ts",
+    "revisit:verify": "node src/revisit.ts verify"
+  },
+  "dependencies": {
+    "@graphql-codegen/cli": "8.0.0",
+    "@graphql-codegen/typed-document-node": "8.0.0",
+    "@graphql-codegen/typescript-operations": "7.0.5",
+    "@graphql-typed-document-node/core": "3.3.0",
+    "@types/node": "22.20.8",
+    "graphql": "16.15.0",
+    "quickjs-emscripten": "0.32.0",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

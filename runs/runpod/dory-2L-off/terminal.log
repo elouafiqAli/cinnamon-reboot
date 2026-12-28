@@ -1,0 +1,30 @@
+Live campaign log logs/2026-12-28T10-02-08.562Z-50ac8a2d.jsonl
+1 Base camp r0 Choose an empty square inside the map.
+2 Fog on the ridge r1 UPDATED
+3 The rock face r1 No walkable route to (2,3).
+4 A small cache r1 Choose an empty square inside the map.
+5 Collect the wick r1 No walkable route to (9,1).
+6 A glint in the fog r1 observation
+7 The brass key r1 No collectible brass here.
+8 Pack check r1 observation
+9 West approach r1 ValidationError
+10 Test the lock r1 TypeScript cell failed: Error: Start beside an open gate.
+11 Open the pass r1 unlock requires the gate ID. The key is spent automatically.
+12 Through the ridge r1 TypeScript cell failed: Error: Start beside an open gate.
+13 A second errand r2 UPDATED CREATED CREATED
+14 Beacon approach r2 No walkable route to (9,1).
+15 First light r2 ValidationError
+16 A change of plans r2 observation
+17 The ranger’s parcel r2 [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "actions",
+      1,
+      "id"
+    ],
+    "message": "Invalid input: expected st
+18 Homeward r3 ARRIVED
+19 Hand over the parcel r3 Carry the item to an empty square first.
+20 Field report r3 ValidationError

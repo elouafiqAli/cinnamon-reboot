@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Lantern Run · Griswold</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --paper: #161f2b;
+  --muted: #9baec1;
+  --mint: #88f2c3;
+  --stroke: #2b394a;
+  --gold: #ffce7e;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+body {
+  margin: 0;
+  background: #0e141e;
+  color: #f1f6fa;
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--stroke);
+}
+.bar,
+.brand,
+.line,
+.lead,
+.controls,
+footer,
+.mode,
+.timeline,
+.fields,
+.tabs {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.line,
+.lead,
+footer {
+  justify-content: space-between;
+}
+header .bar {
+  height: 74px;
+}
+.brand {
+  gap: 13px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+.slash {
+  color: #516274;
+  font-weight: 400;
+}
+.place {
+  color: var(--muted);
+  font-weight: 500;
+}
+.mode,
+.line,
+b,
+#count,
+footer {
+  font: 600 12px var(--mono);
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.mode {
+  text-transform: uppercase;
+  gap: 10px;
+}
+.mode i {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--mint);
+}
+.lead {
+  margin: 30px 0 12px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 3.2vw, 43px);
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+button,
+select {
+  border: 1px solid #38495d;
+  background: #1c2837;
+  color: inherit;
+  border-radius: 9px;
+  cursor: pointer;
+  font:
+    600 15px system-ui,
+    sans-serif;
+  padding: 8px 14px;
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--mint);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.controls {
+  gap: 7px;
+}
+.controls button,
+#close {
+  height: 42px;
+  min-width: 44px;
+  font-size: 20px;
+  padding: 0 12px;
+}
+.controls #auto {
+  background: var(--mint);
+  color: #122728;
+  font-size: 15px;
+  min-width: 104px;
+  border: 0;
+}
+#auto span {
+  font-size: 13px;
+  margin-right: 6px;
+}
+.timeline {
+  gap: 20px;
+  margin-bottom: 17px;
+}
+#steps {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+#steps button {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  height: 30px;
+  border: 0;
+  background: none;
+}
+#steps button:after {
+  content: "";
+  background: #334253;
+  width: 100%;
+  height: 6px;
+  display: block;
+  border-radius: 4px;
+}
+#steps button[aria-current="true"]:after,
+#steps button:hover:after {
+  background: var(--mint);
+  height: 9px;
+}
+#steps button.past:after {
+  background: #45967f;
+}
+#count {
+  white-space: nowrap;
+  color: #dfe7ec;
+  font-size: 14px;
+}
+.panels {
+  display: grid;
+  grid-template-columns: 1.56fr 1fr;
+  gap: 22px;
+}
+section {
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  background: var(--paper);
+  min-width: 0;
+}
+.board {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+.line {
+  height: 54px;
+}
+#weather {
+  letter-spacing: 0;
+  color: #cfdeea;
+  font: 500 14px system-ui;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+  width: 100%;
+}
+#map {
+  border-radius: 9px;
+  cursor: crosshair;
+  aspect-ratio: 11/7;
+  box-shadow: 0 0 0 1px #475d5a;
+}
+.fields {
+  padding: 20px 0;
+  gap: 32px;
+  flex: 1;
+}
+.fields div {
+  display: grid;
+  gap: 5px;
+}
+.fields span {
+  font-weight: 550;
+  font-size: 15px;
+}
+.conversation {
+  padding: 0 25px 22px;
+  display: flex;
+  flex-direction: column;
+}
+#turn {
+  color: var(--mint);
+}
+select {
+  font-size: 13px;
+  background: transparent;
+  padding: 4px 8px;
+  width: 118px;
+  border-color: var(--stroke);
+  color: #b5c8d8;
+}
+option {
+  background: var(--paper);
+}
+.message {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  margin-top: 24px;
+  align-items: start;
+}
+.portrait {
+  padding: 2px;
+  border-radius: 11px;
+}
+.amber {
+  background: #493931;
+}
+.mint {
+  background: #1f4545;
+}
+.message b,
+.receipt b {
+  display: block;
+  margin: 1px 0 6px;
+}
+.message b {
+  color: var(--gold);
+}
+.mint + div b {
+  color: var(--mint);
+}
+small {
+  font-size: 12px;
+  color: var(--muted);
+}
+p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #dfe7ef;
+}
+.receipt {
+  padding: 16px 0;
+  margin: 21px 0 0;
+  border-top: 1px solid var(--stroke);
+}
+.receipt p {
+  font-size: 15px;
+}
+.receipt b {
+  color: var(--mint);
+}
+.receipt b.bump {
+  color: var(--gold);
+}
+.inspect {
+  text-align: left;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  font-size: 14px;
+}
+.inspect span {
+  font: 600 16px var(--mono);
+  color: var(--mint);
+}
+.inspect span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+footer {
+  margin: 20px 0 30px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+dialog {
+  width: min(740px, 95%);
+  border: 1px solid #466078;
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+dialog::backdrop {
+  background: #050a11bb;
+}
+.tabs {
+  margin-top: 20px;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.tabs button.active {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+pre {
+  background: #0b121b;
+  font: 14px/1.65 var(--mono);
+  min-height: 220px;
+  max-height: 56vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 0;
+  color: #c6efdc;
+}
+@media (max-width: 980px) {
+  .panels {
+    grid-template-columns: 1.24fr 1fr;
+    gap: 12px;
+  }
+  .fields {
+    gap: 14px;
+    align-items: baseline;
+  }
+  .fields span {
+    font-size: 14px;
+  }
+  .conversation {
+    padding: 0 16px 18px;
+  }
+  .board {
+    padding: 0 14px;
+  }
+  .message {
+    margin-top: 17px;
+    gap: 9px;
+    grid-template-columns: 35px 1fr;
+  }
+  p {
+    font-size: 15px;
+  }
+  .receipt {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .panels {
+    display: flex;
+    flex-direction: column;
+  }
+  .wrap {
+    width: min(94%, 620px);
+  }
+  header .bar {
+    height: 58px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .mode {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .lead {
+    margin: 18px 0 5px;
+  }
+  .line {
+    height: 44px;
+  }
+  .timeline {
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  #steps {
+    gap: 3px;
+  }
+  #count {
+    font-size: 12px;
+  }
+  .fields {
+    padding: 12px 0;
+    justify-content: space-between;
+  }
+  .controls {
+    gap: 4px;
+  }
+  .controls button {
+    height: 35px;
+    min-width: 32px;
+    padding: 0 5px;
+  }
+  .controls #auto {
+    min-width: 65px;
+    font-size: 13px;
+  }
+  #auto span {
+    display: none;
+  }
+  footer span:last-child {
+    display: none;
+  }
+  h1 {
+    font-size: clamp(20px, 5.4vw, 29px);
+    letter-spacing: -0.9px;
+  }
+  b {
+    font-size: 10px;
+  }
+  .conversation h2 {
+    font-size: 23px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .message {
+    margin-top: 14px;
+  }
+  .fields span {
+    font-size: 13px;
+  }
+  .place,
+  .slash {
+    display: none;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M2 8l14-7 14 7-14 7z" fill="#88f2c3" />
+            <path d="M2 13l14 7 14-7v5l-14 7-14-7zm0 9l14 7 14-7v3l-14 7-14-7z" fill="#4fbe9d" />
+          </svg>
+          Gridworld <span class="slash">/</span><span class="place">Griswold</span>
+        </div>
+        <div class="mode"><i></i> Scripted replay</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <h1>The Lantern Run</h1>
+        <div class="controls">
+          <button id="prev" aria-label="Previous turn" title="Previous turn (left arrow)">←</button>
+          <button id="auto"><span>▶︎</span> Play</button>
+          <button id="next" aria-label="Next turn" title="Next turn (right arrow)">→</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <div id="steps" aria-label="Jump to a turn"></div>
+        <strong id="count"></strong>
+      </div>
+      <div class="panels">
+        <section class="board">
+          <div class="line"><span>FIELD MAP</span><span id="weather"></span></div>
+          <canvas width="352" height="224" id="map" role="img" aria-label="Griswold map"></canvas>
+          <div class="fields">
+            <div><b>POSITION</b><span id="pos"></span></div>
+            <div><b>PACK</b><span id="pack"></span></div>
+            <div><b>OBJECTIVE</b><span id="objective"></span></div>
+          </div>
+        </section>
+        <section class="conversation" aria-live="polite">
+          <div class="line">
+            <span id="turn"></span
+            ><select id="jump" aria-label="Choose a turn"></select>
+          </div>
+          <h2 id="title"></h2>
+          <div class="message">
+            <div class="portrait amber"><canvas id="hero" width="32" height="32"></canvas></div>
+            <div>
+              <b>ACTOR</b>
+              <p id="question"></p>
+            </div>
+          </div>
+          <div class="message">
+            <div class="portrait mint"><canvas id="guide" width="32" height="32"></canvas></div>
+            <div>
+              <b>NOOA <small>· ADVISOR</small></b>
+              <p id="advice"></p>
+            </div>
+          </div>
+          <div class="receipt">
+            <b id="resultLabel"></b>
+            <p id="result"></p>
+          </div>
+          <button class="inspect" id="inspect">
+            <span>&lt;/&gt;</span> Inspect turn <span>↗</span>
+          </button>
+        </section>
+      </div>
+      <footer>
+        <span id="hover">Select a map square to inspect it.</span
+        ><span>← &nbsp; → &nbsp; Change turn</span>
+      </footer>
+    </main>
+    <dialog id="detail">
+      <div class="bar">
+        <h2 id="detailTitle"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div class="tabs">
+        <button>TypeScript</button><button>GraphQL</button><button>Events</button
+        ><button>World</button>
+      </div>
+      <pre id="body"></pre>
+    </dialog>
+    <script>
+      const recording = {"frames":[{"task":{"title":"Base camp","question":"Nooa, where did we land? Mark this spot so we can find our way back.","advice":"We’re in Griswold. I’ll keep the camp coordinates in our field notes and read the map.","code":"const {x,y} = world.actor; memory.home = {x,y}; say(memory.home); say(world.map.join(\"\\n\"));","expected":"Camp saved at (1,3). The actor stays put."},"before":{"name":"Griswold","width":11,"height":7,"revision":0,"weather":"CLEAR","objective":"Find the mountain pass","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":["{\"x\":1,\"y\":3}",".....#.....\n...k.#...b.\n..#..#.#...\n.@#..+.#...\n..#..#.....\n.....#.....\n.....#....."],"actions":[],"world":{"name":"Griswold","width":11,"height":7,"revision":0,"weather":"CLEAR","objective":"Find the mountain pass","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"events":[]},{"task":{"title":"Fog on the ridge","question":"Fog’s rolling in. Can you update the conditions and set our goal to lighting the north beacon?","advice":"Record the fog and put the beacon first on our list.","code":"update({weather:\"FOG\", objective:\"Light the north beacon\"});","expected":"Fog and the new objective appear on the server."},"before":{"name":"Griswold","width":11,"height":7,"revision":0,"weather":"CLEAR","objective":"Find the mountain pass","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"UPDATE","weather":"FOG","objective":"Light the north beacon"}],"events":[{"outcome":"UPDATED","message":"FOG · Light the north beacon","x":1,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":1,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"The rock face","question":"Is that a shortcut just east of camp? Try one step.","advice":"Test the square directly east. If the rock stops us, we’ll take the high trail.","code":"move(\"EAST\");","expected":"Collision with rock-3. The actor remains at camp."},"before":{"name":"Griswold","width":11,"height":7,"revision":1,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"MOVE","direction":"EAST"}],"events":[{"outcome":"COLLISION","message":"EAST blocked by rock-3. Stayed at (1,3).","x":1,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":2,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"A small cache","question":"We’ll need a wick. Can you mark a supply cache two squares north of here?","advice":"Place a spare wick on the empty square above camp.","code":"create(\"wick\",\"ITEM\",world.actor.x,world.actor.y-2);","expected":"A wick appears at (1,1)."},"before":{"name":"Griswold","width":11,"height":7,"revision":2,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"CREATE","id":"wick","kind":"ITEM","x":1,"y":1}],"events":[{"outcome":"CREATED","message":"Placed wick (ITEM) at (1,1).","x":1,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":3,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".*.k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"wick","kind":"ITEM","x":1,"y":1,"active":false}]}},{"task":{"title":"Collect the wick","question":"Take me to that cache and pack the wick.","advice":"Walk to the cache, then pick up the wick on that square.","code":"const w = entity(\"wick\"); goTo(w.x,w.y); pickup(w.id);","expected":"The wick leaves the ground and enters the pack."},"before":{"name":"Griswold","width":11,"height":7,"revision":3,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".*.k.#...b.","..#..#.#...",".@#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"wick","kind":"ITEM","x":1,"y":1,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":1,"y":1},{"verb":"PICKUP","id":"wick"}],"events":[{"outcome":"MOVED","message":"NORTH to (1,2).","x":1,"y":2},{"outcome":"MOVED","message":"NORTH to (1,1).","x":1,"y":1},{"outcome":"ARRIVED","message":"Reached (1,1) in 2 steps.","x":1,"y":1},{"outcome":"PICKED_UP","message":"Picked up wick.","x":1,"y":1}],"world":{"name":"Griswold","width":11,"height":7,"revision":4,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".@.k.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":1,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"A glint in the fog","question":"Before we move, can you spot a key and tell me what it opens?","advice":"The brass key is on this trail. The gate cuts through the middle of the ridge. I’ll mark both.","code":"const key = world.entities.find(e => e.kind === \"KEY\"); memory.key = key.id; say([key,entity(\"pass\")]);","expected":"Locate brass at (3,1) and pass at (5,3) without moving."},"before":{"name":"Griswold","width":11,"height":7,"revision":4,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".@.k.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":1,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":["[{\"id\":\"brass\",\"kind\":\"KEY\",\"x\":3,\"y\":1,\"active\":false},{\"id\":\"pass\",\"kind\":\"GATE\",\"x\":5,\"y\":3,\"active\":false}]"],"actions":[],"world":{"name":"Griswold","width":11,"height":7,"revision":4,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".@.k.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":1,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"events":[]},{"task":{"title":"The brass key","question":"Pick up the key you just found. Leave the wick in my pack.","advice":"Use our field notes to walk to the key and collect it.","code":"const k = entity(memory.key); goTo(k.x,k.y); pickup(k.id);","expected":"The actor reaches (3,1) carrying both items."},"before":{"name":"Griswold","width":11,"height":7,"revision":4,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".@.k.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":1,"y":1,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"brass","kind":"KEY","x":3,"y":1,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":3,"y":1},{"verb":"PICKUP","id":"brass"}],"events":[{"outcome":"MOVED","message":"EAST to (2,1).","x":2,"y":1},{"outcome":"MOVED","message":"EAST to (3,1).","x":3,"y":1},{"outcome":"ARRIVED","message":"Reached (3,1) in 2 steps.","x":3,"y":1},{"outcome":"PICKED_UP","message":"Picked up brass.","x":3,"y":1}],"world":{"name":"Griswold","width":11,"height":7,"revision":5,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...@.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":3,"y":1,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"Pack check","question":"I can barely see. What am I carrying, and how many things is that?","advice":"Let’s read the pack from the server before we head down.","code":"const ids: string[] = world.actor.inventory.map(i => i.id); say({count:ids.length, ids});","expected":"Report two items, wick and brass."},"before":{"name":"Griswold","width":11,"height":7,"revision":5,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...@.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":3,"y":1,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":["{\"count\":2,\"ids\":[\"wick\",\"brass\"]}"],"actions":[],"world":{"name":"Griswold","width":11,"height":7,"revision":5,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...@.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":3,"y":1,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"events":[]},{"task":{"title":"West approach","question":"Guide me around the rocks. Stop one square west of the gate.","advice":"Aim for the gate’s west side. The route finder will avoid solid rock.","code":"const g = entity(\"pass\"); goTo(g.x-1,g.y);","expected":"Reach (4,3) without a collision."},"before":{"name":"Griswold","width":11,"height":7,"revision":5,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....","...@.#...b.","..#..#.#...","..#..+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":3,"y":1,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":4,"y":3}],"events":[{"outcome":"MOVED","message":"EAST to (4,1).","x":4,"y":1},{"outcome":"MOVED","message":"SOUTH to (4,2).","x":4,"y":2},{"outcome":"MOVED","message":"SOUTH to (4,3).","x":4,"y":3},{"outcome":"ARRIVED","message":"Reached (4,3) in 3 steps.","x":4,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":6,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#.@+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":4,"y":3,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"Test the lock","question":"Try walking through first. Don’t spend the key yet.","advice":"Take one step east and keep the key in your pack.","code":"move(\"EAST\");","expected":"The locked gate blocks the actor. Both items remain."},"before":{"name":"Griswold","width":11,"height":7,"revision":6,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#.@+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":4,"y":3,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"MOVE","direction":"EAST"}],"events":[{"outcome":"COLLISION","message":"EAST blocked by pass. Stayed at (4,3).","x":4,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":7,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#.@+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":4,"y":3,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"Open the pass","question":"All right, use the brass key. Can you open the pass from here?","advice":"We’re beside the gate. Use the key here and wait for the latch.","code":"unlock(\"pass\");","expected":"The gate opens and consumes the key. The wick remains."},"before":{"name":"Griswold","width":11,"height":7,"revision":7,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#.@+.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":4,"y":3,"inventory":[{"id":"wick","kind":"ITEM"},{"id":"brass","kind":"KEY"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":false},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"UNLOCK","id":"pass"}],"events":[{"outcome":"UNLOCKED","message":"Unlocked pass.","x":4,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":8,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#.@/.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":4,"y":3,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"Through the ridge","question":"Cross now, but wait for me just on the other side.","advice":"Walk through the open gate to its eastern neighbor.","code":"const g = entity(\"pass\"); goTo(g.x+1,g.y);","expected":"Cross the gate and stop at (6,3)."},"before":{"name":"Griswold","width":11,"height":7,"revision":8,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#.@/.#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":4,"y":3,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":6,"y":3}],"events":[{"outcome":"MOVED","message":"EAST to (5,3).","x":5,"y":3},{"outcome":"MOVED","message":"EAST to (6,3).","x":6,"y":3},{"outcome":"ARRIVED","message":"Reached (6,3) in 2 steps.","x":6,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":9,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#../@#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":6,"y":3,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]}},{"task":{"title":"A second errand","question":"The ranger left medicine at (9,5). Add it to the map, along with a fallen rock at (8,4).","advice":"Mark the medicine and the new obstacle so we can route around it.","code":"create(\"medicine\",\"ITEM\",9,5); create(\"landslide\",\"WALL\",8,4);","expected":"Both entities appear in one turn."},"before":{"name":"Griswold","width":11,"height":7,"revision":9,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#../@#...","..#..#.....",".....#.....",".....#....."],"actor":{"x":6,"y":3,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false}]},"output":[],"actions":[{"verb":"CREATE","id":"medicine","kind":"ITEM","x":9,"y":5},{"verb":"CREATE","id":"landslide","kind":"WALL","x":8,"y":4}],"events":[{"outcome":"CREATED","message":"Placed medicine (ITEM) at (9,5).","x":6,"y":3},{"outcome":"CREATED","message":"Placed landslide (WALL) at (8,4).","x":6,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":10,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#../@#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":6,"y":3,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]}},{"task":{"title":"Beacon approach","question":"We’ll collect the medicine later. Can you get us to the north beacon first?","advice":"Head north around the bluff, then walk onto the beacon. Save the wick for my signal.","code":"const b = entity(\"north\"); goTo(b.x,b.y);","expected":"Reach the unlit beacon at (9,1)."},"before":{"name":"Griswold","width":11,"height":7,"revision":10,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...b.","..#..#.#...","..#../@#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":6,"y":3,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":9,"y":1}],"events":[{"outcome":"MOVED","message":"NORTH to (6,2).","x":6,"y":2},{"outcome":"MOVED","message":"NORTH to (6,1).","x":6,"y":1},{"outcome":"MOVED","message":"EAST to (7,1).","x":7,"y":1},{"outcome":"MOVED","message":"EAST to (8,1).","x":8,"y":1},{"outcome":"MOVED","message":"EAST to (9,1).","x":9,"y":1},{"outcome":"ARRIVED","message":"Reached (9,1) in 5 steps.","x":9,"y":1}],"world":{"name":"Griswold","width":11,"height":7,"revision":11,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...@.","..#..#.#...","..#../.#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":9,"y":1,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]}},{"task":{"title":"First light","question":"That’s the signal. Light it!","advice":"Use the wick here. When the beacon catches, switch our objective to the delivery.","code":"light(\"north\"); update({objective:\"Bring medicine to camp\"});","expected":"The beacon stays lit, the wick is spent and the objective changes."},"before":{"name":"Griswold","width":11,"height":7,"revision":11,"weather":"FOG","objective":"Light the north beacon","map":[".....#.....",".....#...@.","..#..#.#...","..#../.#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":9,"y":1,"inventory":[{"id":"wick","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":false},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"output":[],"actions":[{"verb":"LIGHT","id":"north"},{"verb":"UPDATE","objective":"Bring medicine to camp"}],"events":[{"outcome":"LIT","message":"Lit north.","x":9,"y":1},{"outcome":"UPDATED","message":"FOG · Bring medicine to camp","x":9,"y":1}],"world":{"name":"Griswold","width":11,"height":7,"revision":12,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...@.","..#..#.#...","..#../.#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":9,"y":1,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]}},{"task":{"title":"A change of plans","question":"Actually, wait. Did the light take? Check the route back before we leave.","advice":"Check the beacon, the pass and our saved camp. We’ll hold this position.","code":"say({lit:entity(\"north\").active, passOpen:entity(\"pass\").active, home:memory.home});","expected":"Confirm the lit beacon, the open pass and camp at (1,3)."},"before":{"name":"Griswold","width":11,"height":7,"revision":12,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...@.","..#..#.#...","..#../.#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":9,"y":1,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"output":["{\"lit\":true,\"passOpen\":true,\"home\":{\"x\":1,\"y\":3}}"],"actions":[],"world":{"name":"Griswold","width":11,"height":7,"revision":12,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...@.","..#..#.#...","..#../.#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":9,"y":1,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"events":[]},{"task":{"title":"The ranger’s parcel","question":"Go ahead and fetch the medicine. Watch out for that landslide.","advice":"Walk to the parcel, staying clear of the new rock, and stow the medicine.","code":"const m = entity(\"medicine\"); goTo(m.x,m.y); pickup(m.id);","expected":"Reach (9,5) carrying the medicine."},"before":{"name":"Griswold","width":11,"height":7,"revision":12,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...@.","..#..#.#...","..#../.#...","..#..#..#..",".....#...*.",".....#....."],"actor":{"x":9,"y":1,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"medicine","kind":"ITEM","x":9,"y":5,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":9,"y":5},{"verb":"PICKUP","id":"medicine"}],"events":[{"outcome":"MOVED","message":"SOUTH to (9,2).","x":9,"y":2},{"outcome":"MOVED","message":"SOUTH to (9,3).","x":9,"y":3},{"outcome":"MOVED","message":"SOUTH to (9,4).","x":9,"y":4},{"outcome":"MOVED","message":"SOUTH to (9,5).","x":9,"y":5},{"outcome":"ARRIVED","message":"Reached (9,5) in 4 steps.","x":9,"y":5},{"outcome":"PICKED_UP","message":"Picked up medicine.","x":9,"y":5}],"world":{"name":"Griswold","width":11,"height":7,"revision":13,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...B.","..#..#.#...","..#../.#...","..#..#..#..",".....#...@.",".....#....."],"actor":{"x":9,"y":5,"inventory":[{"id":"medicine","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]}},{"task":{"title":"Homeward","question":"Take me back to our original camp. Keep the parcel with me.","advice":"Use the coordinates we saved when we arrived. The open pass is our way home.","code":"const {x,y} = memory.home; goTo(x,y);","expected":"Return to (1,3) with the medicine."},"before":{"name":"Griswold","width":11,"height":7,"revision":13,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...B.","..#..#.#...","..#../.#...","..#..#..#..",".....#...@.",".....#....."],"actor":{"x":9,"y":5,"inventory":[{"id":"medicine","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"output":[],"actions":[{"verb":"GOTO","x":1,"y":3}],"events":[{"outcome":"MOVED","message":"WEST to (8,5).","x":8,"y":5},{"outcome":"MOVED","message":"WEST to (7,5).","x":7,"y":5},{"outcome":"MOVED","message":"NORTH to (7,4).","x":7,"y":4},{"outcome":"MOVED","message":"WEST to (6,4).","x":6,"y":4},{"outcome":"MOVED","message":"NORTH to (6,3).","x":6,"y":3},{"outcome":"MOVED","message":"WEST to (5,3).","x":5,"y":3},{"outcome":"MOVED","message":"WEST to (4,3).","x":4,"y":3},{"outcome":"MOVED","message":"NORTH to (4,2).","x":4,"y":2},{"outcome":"MOVED","message":"NORTH to (4,1).","x":4,"y":1},{"outcome":"MOVED","message":"WEST to (3,1).","x":3,"y":1},{"outcome":"MOVED","message":"WEST to (2,1).","x":2,"y":1},{"outcome":"MOVED","message":"WEST to (1,1).","x":1,"y":1},{"outcome":"MOVED","message":"SOUTH to (1,2).","x":1,"y":2},{"outcome":"MOVED","message":"SOUTH to (1,3).","x":1,"y":3},{"outcome":"ARRIVED","message":"Reached (1,3) in 14 steps.","x":1,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":14,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...B.","..#..#.#...",".@#../.#...","..#..#..#..",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[{"id":"medicine","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]}},{"task":{"title":"Hand over the parcel","question":"Leave the parcel here, step west so I can see it, and clear the fog. We’re done.","advice":"Set the medicine down at camp, step aside and mark the mission complete.","code":"drop(\"medicine\"); move(\"WEST\"); update({weather:\"CLEAR\",objective:\"Delivery complete\"});","expected":"Medicine rests at camp. The actor stands at (0,3) under clear skies."},"before":{"name":"Griswold","width":11,"height":7,"revision":14,"weather":"FOG","objective":"Bring medicine to camp","map":[".....#.....",".....#...B.","..#..#.#...",".@#../.#...","..#..#..#..",".....#.....",".....#....."],"actor":{"x":1,"y":3,"inventory":[{"id":"medicine","kind":"ITEM"}]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false}]},"output":[],"actions":[{"verb":"DROP","id":"medicine"},{"verb":"MOVE","direction":"WEST"},{"verb":"UPDATE","weather":"CLEAR","objective":"Delivery complete"}],"events":[{"outcome":"DROPPED","message":"Left medicine at (1,3).","x":1,"y":3},{"outcome":"MOVED","message":"WEST to (0,3).","x":0,"y":3},{"outcome":"UPDATED","message":"CLEAR · Delivery complete","x":0,"y":3}],"world":{"name":"Griswold","width":11,"height":7,"revision":15,"weather":"CLEAR","objective":"Delivery complete","map":[".....#.....",".....#...B.","..#..#.#...","@*#../.#...","..#..#..#..",".....#.....",".....#....."],"actor":{"x":0,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false},{"id":"medicine","kind":"ITEM","x":1,"y":3,"active":false}]}},{"task":{"title":"Field report","question":"Nooa, show the final map and confirm the delivery, the light and my pack.","advice":"Check the parcel against our first camp marker, then read the beacon and pack from Griswold.","code":"const m = entity(\"medicine\"); say({delivered:m.x===memory.home.x && m.y===memory.home.y, lit:entity(\"north\").active, pack:world.actor.inventory}); say(world.map.join(\"\\n\"));","expected":"Confirm delivery, a lit beacon and an empty pack. No further movement."},"before":{"name":"Griswold","width":11,"height":7,"revision":15,"weather":"CLEAR","objective":"Delivery complete","map":[".....#.....",".....#...B.","..#..#.#...","@*#../.#...","..#..#..#..",".....#.....",".....#....."],"actor":{"x":0,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false},{"id":"medicine","kind":"ITEM","x":1,"y":3,"active":false}]},"output":["{\"delivered\":true,\"lit\":true,\"pack\":[]}",".....#.....\n.....#...B.\n..#..#.#...\n@*#../.#...\n..#..#..#..\n.....#.....\n.....#....."],"actions":[],"world":{"name":"Griswold","width":11,"height":7,"revision":15,"weather":"CLEAR","objective":"Delivery complete","map":[".....#.....",".....#...B.","..#..#.#...","@*#../.#...","..#..#..#..",".....#.....",".....#....."],"actor":{"x":0,"y":3,"inventory":[]},"entities":[{"id":"rock-2","kind":"WALL","x":2,"y":2,"active":false},{"id":"rock-3","kind":"WALL","x":2,"y":3,"active":false},{"id":"rock-4","kind":"WALL","x":2,"y":4,"active":false},{"id":"ridge-0","kind":"WALL","x":5,"y":0,"active":false},{"id":"ridge-1","kind":"WALL","x":5,"y":1,"active":false},{"id":"ridge-2","kind":"WALL","x":5,"y":2,"active":false},{"id":"ridge-4","kind":"WALL","x":5,"y":4,"active":false},{"id":"ridge-5","kind":"WALL","x":5,"y":5,"active":false},{"id":"ridge-6","kind":"WALL","x":5,"y":6,"active":false},{"id":"pass","kind":"GATE","x":5,"y":3,"active":true},{"id":"north","kind":"BEACON","x":9,"y":1,"active":true},{"id":"crag","kind":"WALL","x":7,"y":2,"active":false},{"id":"bluff","kind":"WALL","x":7,"y":3,"active":false},{"id":"landslide","kind":"WALL","x":8,"y":4,"active":false},{"id":"medicine","kind":"ITEM","x":1,"y":3,"active":false}]},"events":[]}],"observe":"query Observe {\n  gridWorld {\n    ...State\n  }\n}\n\nfragment State on World {\n  name\n  width\n  height\n  revision\n  weather\n  objective\n  map\n  actor {\n    x\n    y\n    inventory {\n      id\n      kind\n    }\n  }\n  entities {\n    id\n    kind\n    x\n    y\n    active\n  }\n}","preview":"query Preview($rev: Int!, $actions: [ActionInput!]!) {\n  preview(expectedRevision: $rev, actions: $actions) {\n    ...Receipt\n  }\n}\n\nfragment State on World {\n  name\n  width\n  height\n  revision\n  weather\n  objective\n  map\n  actor {\n    x\n    y\n    inventory {\n      id\n      kind\n    }\n  }\n  entities {\n    id\n    kind\n    x\n    y\n    active\n  }\n}\n\nfragment Receipt on Turn {\n  events {\n    outcome\n    message\n    x\n    y\n  }\n  world {\n    ...State\n  }\n}","play":"mutation Play($rev: Int!, $actions: [ActionInput!]!) {\n  play(expectedRevision: $rev, actions: $actions) {\n    ...Receipt\n  }\n}\n\nfragment State on World {\n  name\n  width\n  height\n  revision\n  weather\n  objective\n  map\n  actor {\n    x\n    y\n    inventory {\n      id\n      kind\n    }\n  }\n  entities {\n    id\n    kind\n    x\n    y\n    active\n  }\n}\n\nfragment Receipt on Turn {\n  events {\n    outcome\n    message\n    x\n    y\n  }\n  world {\n    ...State\n  }\n}"};
+const $ = (id) => document.getElementById(id);
+const { frames } = recording;
+const pad = (n) => String(n).padStart(2, "0");
+let index = 0,
+  timer;
+const palette = {
+  d: "#172838",
+  b: "#23748a",
+  t: "#5dd6bf",
+  m: "#b5ffe3",
+  f: "#ffe2ad",
+  a: "#e88240",
+  y: "#ffd361",
+  w: "#fff3d2",
+  h: "#9e5535",
+  r: "#bc4c3e",
+  s: "#677a91",
+};
+const actor = [
+  "      dddd      ",
+  "    ddyyyydd    ",
+  "   dyyaaaaayd   ",
+  "  dyaaaaaaahad  ",
+  "  dayaahhhhhad  ",
+  "  daaaddddddhd  ",
+  "  dahdffffffdd  ",
+  "  dhdfdfffdffd  ",
+  "   dhffffffffd  ",
+  "  dddhyyyyyhd   ",
+  " drrdrraahardy  ",
+  " dhhdttttttdfd  ",
+  " ddddttbbttdd   ",
+  "   ddbbddbbd    ",
+  "   dhhd  dhhd   ",
+  "   dddd  dddd   ",
+];
+const qilin = [
+  "     yy    y    ",
+  "   m  y   yy  m ",
+  "  mtmtyy yytmtm ",
+  "  tttmmmmmmtttt ",
+  "   btmtwttmtbb  ",
+  "  bttmwmtmtmtb  ",
+  " btttmmtmmwmtb  ",
+  "  bttdwmwdmmtb  ",
+  " btttmwwwmwmttb ",
+  "  btmmfffffmttb ",
+  "   btwfdfdfwtb  ",
+  "   btmwwwwwtb   ",
+  "    bttmmmttb   ",
+  "     bttyttb    ",
+  "      bbmbb     ",
+];
+const key = [
+  "         dddd   ",
+  "        dywwyd  ",
+  "       dyydywyd ",
+  "       dyyddywd ",
+  "        dyywyd  ",
+  "       dyddyd   ",
+  "      dyyd      ",
+  "     dyyd       ",
+  "    dyyd        ",
+  "   dyyyd        ",
+  "   dyydyd       ",
+  "  dyyddd        ",
+  "   ddyd         ",
+  "     d          ",
+];
+function sprite(ctx, pixels) {
+  pixels.forEach((row, y) =>
+    [...row].forEach((c, x) => {
+      if (palette[c]) {
+        ctx.fillStyle = palette[c];
+        ctx.fillRect(2 * x, 2 * y, 2, 2);
+      }
+    }),
+  );
+}
+sprite($("hero").getContext("2d"), actor);
+sprite($("guide").getContext("2d"), qilin);
+const ctx = $("map").getContext("2d");
+function rect(c, x, y, w, h) {
+  ctx.fillStyle = c;
+  ctx.fillRect(x, y, w, h);
+}
+function shape(c, points) {
+  ctx.fillStyle = c;
+  ctx.beginPath();
+  for (const [x, y] of points) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+function ring(c, x, y, w, h) {
+  ctx.fillStyle = c;
+  ctx.beginPath();
+  ctx.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+function tile(x, y, draw) {
+  ctx.save();
+  ctx.translate(32 * x, 32 * y);
+  draw();
+  ctx.restore();
+}
+function ground(x, y) {
+  let seed = x * 137 + y * 97 + 13;
+  const rand = (n) => {
+    seed = (seed * 16807) % 2147483647;
+    return seed % n;
+  };
+  const path =
+    (y === 3 && x > 2 && x < 8) || (x === 1 && y < 4 && y > 0) || (y === 1 && x > 1 && x <= 3);
+  rect(path ? "#72945e" : ["#4d9065", "#458560", "#4a8b60", "#47895f"][rand(4)], 0, 0, 32, 32);
+  for (let i = 0; i < 19; i++) {
+    const a = rand(29),
+      b = rand(31);
+    rect(i % 2 ? "#183f3829" : "#d1eb832b", a, b, rand(3) + 1, rand(2) + 1);
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = rand(25) + 3,
+      b = rand(24) + 4;
+    rect("#306e50", a, b, 5, 1);
+    rect("#367a51", a + 1, b - 2, 1, 2);
+    rect("#306e50", a + 4, b - 3, 1, 3);
+    rect("#8dc264", a + 1, b - 3, 1, 2);
+    rect("#a6d16b", a + 4, b - 4, 1, 2);
+    if (rand(5) === 1) {
+      rect(rand(2) ? "#ffc98d" : "#ffe8aa", a + 3, b - 5, 3, 2);
+      rect("#fff6d8", a + 4, b - 6, 1, 1);
+    }
+  }
+  rect("#1b463a55", 31, 0, 1, 32);
+  rect("#1b463a55", 0, 31, 32, 1);
+}
+function rock(y) {
+  ring("#2d614a", 16, 25, 16, 7);
+  if (y % 2) {
+    ctx.translate(32, 0);
+    ctx.scale(-1, 1);
+  }
+  shape("#253b4a", [
+    [1, 25],
+    [3, 14],
+    [9, 5],
+    [19, 1],
+    [25, 6],
+    [30, 17],
+    [31, 25],
+    [22, 30],
+    [8, 29],
+  ]);
+  shape("#53687b", [
+    [3, 23],
+    [4, 14],
+    [10, 6],
+    [18, 3],
+    [23, 6],
+    [28, 16],
+    [29, 24],
+    [19, 27],
+    [8, 27],
+  ]);
+  shape("#788e9a", [
+    [3, 21],
+    [5, 13],
+    [10, 6],
+    [19, 3],
+    [22, 7],
+    [14, 16],
+    [11, 24],
+  ]);
+  shape("#a3b6b1", [
+    [6, 12],
+    [10, 6],
+    [18, 3],
+    [22, 7],
+    [14, 9],
+    [11, 15],
+  ]);
+  shape("#3b5067", [
+    [16, 19],
+    [22, 13],
+    [28, 17],
+    [29, 24],
+    [20, 27],
+    [12, 26],
+  ]);
+  rect("#384d60", 6, 21, 6, 2);
+  rect("#a9b8b9", 14, 13, 3, 2);
+  rect("#88a957", 7, 6, 7, 3);
+  rect("#97c762", 11, 4, 6, 2);
+  rect("#719950", 6, 9, 3, 5);
+  rect("#a1bc6e", 16, 5, 3, 2);
+  rect("#43536a", 1, 23, 5, 4);
+  rect("#7a8899", 1, 22, 5, 2);
+  rect("#92a4ae", 2, 21, 3, 1);
+}
+function gate(open) {
+  ring("#2c5c46", 16, 26, 15, 4);
+  for (const x of [1, 24]) {
+    rect("#23333b", x, 3, 7, 25);
+    rect("#925535", x + 1, 5, 5, 20);
+    rect("#dda261", x + 1, 4, 2, 20);
+    rect("#202f3c", x, 18, 7, 3);
+    rect("#849899", x + 1, 18, 4, 1);
+  }
+  rect("#253341", 0, 1, 32, 7);
+  rect("#a3613d", 1, 3, 30, 4);
+  rect("#f5bb6b", 1, 2, 30, 2);
+  if (!open) {
+    for (let x = 8; x < 24; x += 4) {
+      rect("#233243", x, 8, 3, 18);
+      rect("#a5aeb1", x, 8, 1, 16);
+    }
+    rect("#1e2e39", 11, 12, 10, 11);
+    rect("#ffbd48", 12, 13, 8, 8);
+    rect("#fff0a5", 12, 13, 8, 2);
+    rect("#723e23", 15, 16, 2, 4);
+  }
+}
+function beacon(on) {
+  ring("#294d48", 16, 27, 13, 4);
+  rect("#2a3b48", 5, 22, 22, 7);
+  rect("#809095", 6, 23, 20, 3);
+  rect("#35455a", 9, 16, 14, 7);
+  rect("#b0b4a0", 10, 16, 5, 7);
+  rect("#273547", 5, 11, 22, 7);
+  rect("#a76b3b", 6, 12, 20, 4);
+  rect("#f0b461", 6, 12, 20, 2);
+  if (on) {
+    ring("#ffbf4955", 16, 11, 15, 13);
+    shape("#ff792e", [
+      [9, 13],
+      [8, 6],
+      [13, 8],
+      [16, 0],
+      [20, 7],
+      [23, 4],
+      [24, 13],
+    ]);
+    shape("#ffed8a", [
+      [12, 13],
+      [16, 5],
+      [20, 13],
+    ]);
+  } else {
+    rect("#4a3942", 9, 8, 14, 4);
+    rect("#72616a", 11, 6, 4, 3);
+    rect("#824933", 18, 6, 4, 4);
+  }
+}
+function item(e) {
+  ring("#284f42", 16, 24, 11, 4);
+  if (e.id === "medicine") {
+    rect("#27354b", 5, 9, 22, 16);
+    rect("#fff1cc", 6, 10, 20, 13);
+    rect("#dc5946", 14, 11, 4, 11);
+    rect("#dc5946", 10, 14, 12, 4);
+  } else {
+    rect("#3a3234", 9, 6, 14, 20);
+    rect("#c8794b", 10, 7, 12, 18);
+    rect("#fff1b4", 8, 9, 16, 13);
+    for (let i = 11; i <= 21; i += 3) rect("#d89959", 8, i, 16, 1);
+  }
+}
+function map(frame) {
+  const { world: w, before, events } = frame;
+  for (let y = 0; y < w.height; y++)
+    for (let x = 0; x < w.width; x++) tile(x, y, () => ground(x, y));
+  for (const e of w.entities)
+    tile(e.x, e.y, () => {
+      if (e.kind === "WALL") rock(e.y);
+      if (e.kind === "GATE") gate(e.active);
+      if (e.kind === "KEY") {
+        ring("#284f42", 16, 26, 10, 3);
+        sprite(ctx, key);
+      }
+      if (e.kind === "BEACON") beacon(e.active);
+      if (e.kind === "ITEM") item(e);
+    });
+  if (w.weather === "FOG") rect("#abcada33", 0, 0, 352, 224);
+  const positions = [before.actor, ...events.filter((e) => e.outcome === "MOVED")];
+  if (positions.length > 1) {
+    ctx.strokeStyle = "#ffe39a";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    for (const { x, y } of positions) ctx.lineTo(32 * x + 16, 32 * y + 16);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ring("#ffeda9", before.actor.x * 32 + 16, before.actor.y * 32 + 16, 3, 3);
+  }
+  tile(w.actor.x, w.actor.y, () => {
+    const color = events.some((e) => e.outcome === "COLLISION") ? "#ff8f69" : "#fcf3b4";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, 30, 30);
+    ring("#244b41", 16, 27, 12, 3);
+    ctx.translate(2, 1);
+    ctx.scale(0.88, 0.88);
+    sprite(ctx, actor);
+  });
+  $("map").setAttribute(
+    "aria-label",
+    w.name +
+      " after " +
+      frame.task.title +
+      ". Actor at " +
+      w.actor.x +
+      ", " +
+      w.actor.y +
+      ". " +
+      frame.task.expected,
+  );
+}
+function show(n) {
+  index = Math.min(Math.max(0, n), frames.length - 1);
+  const frame = frames[index],
+    w = frame.world,
+    task = frame.task;
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === frames.length - 1;
+  [...$("steps").children].forEach((button, i) => {
+    button.classList.toggle("past", i < index);
+    button.setAttribute("aria-current", String(i === index));
+  });
+  $("count").textContent = pad(index + 1) + " / " + frames.length;
+  $("turn").textContent = "TURN " + pad(index + 1);
+  $("title").textContent = task.title;
+  $("question").textContent = task.question;
+  $("advice").textContent = task.advice;
+  $("resultLabel").textContent = frame.events.length ? "SERVER RESULT" : "OBSERVATION";
+  $("resultLabel").classList.toggle(
+    "bump",
+    frame.events.some((e) => e.outcome === "COLLISION"),
+  );
+  $("result").textContent = frame.events.length
+    ? frame.events
+        .filter((e) => e.outcome !== "MOVED" || !frame.events.some((a) => a.outcome === "ARRIVED"))
+        .map((e) => e.message)
+        .join(" ")
+    : task.expected;
+  $("pos").textContent = "(" + w.actor.x + ", " + w.actor.y + ")";
+  $("pack").textContent = w.actor.inventory.map((i) => i.id).join(", ") || "Empty";
+  $("weather").textContent = w.name + "  ·  " + w.weather[0] + w.weather.slice(1).toLowerCase();
+  $("objective").textContent = w.objective;
+  $("hover").textContent = "Select a map square to inspect it.";
+  $("jump").value = "";
+  map(frame);
+  if (index === frames.length - 1) stop();
+}
+function stop() {
+  clearInterval(timer);
+  timer = undefined;
+  $("auto").innerHTML = "<span>▶︎</span> Play";
+}
+function jump(n) {
+  stop();
+  show(n);
+}
+$("map").onclick = (e) => {
+  const bounds = e.currentTarget.getBoundingClientRect(),
+    w = frames[index].world;
+  const x = Math.floor(((e.clientX - bounds.left) * w.width) / bounds.width),
+    y = Math.floor(((e.clientY - bounds.top) * w.height) / bounds.height);
+  const names = w.entities
+    .filter((i) => i.x === x && i.y === y)
+    .map((i) => i.id + " · " + i.kind.toLowerCase() + (i.active ? " (active)" : ""));
+  if (w.actor.x === x && w.actor.y === y) names.unshift("Actor");
+  $("hover").textContent = "(" + x + ", " + y + ")  " + (names.join(" + ") || "Open ground");
+};
+$("auto").onclick = () => {
+  if (timer) return stop();
+  show(index === frames.length - 1 ? 0 : index + 1);
+  if (index === frames.length - 1) return;
+  $("auto").innerHTML = "<span>Ⅱ</span> Pause";
+  timer = setInterval(() => show(index + 1), 5500);
+};
+$("prev").onclick = () => jump(index - 1);
+$("next").onclick = () => jump(index + 1);
+$("jump").add(new Option("All turns", ""));
+frames.forEach(({ task }, i) => {
+  const button = document.createElement("button");
+  button.title = pad(i + 1) + " · " + task.title;
+  button.setAttribute("aria-label", button.title);
+  button.onclick = () => jump(i);
+  $("steps").append(button);
+  $("jump").add(new Option(button.title, i));
+});
+$("jump").onchange = (e) => {
+  if (e.target.value !== "") jump(Number(e.target.value));
+};
+document.addEventListener("keydown", (e) => {
+  if ($("detail").open || e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowLeft") jump(index - 1);
+  if (e.key === "ArrowRight") jump(index + 1);
+});
+function inspect(tab) {
+  const frame = frames[index];
+  const json = (x) => JSON.stringify(x, null, 2);
+  const parts = [
+    frame.task.code + (frame.output.length ? "\n\n// Output\n" + frame.output.join("\n") : ""),
+    recording.observe +
+      (frame.actions.length
+        ? "\n\n" +
+          recording.preview +
+          "\n\n" +
+          recording.play +
+          "\n\n# Variables\n" +
+          json({ rev: frame.before.revision, actions: frame.actions })
+        : ""),
+    json({ events: frame.events, output: frame.output }),
+    json(frame.world),
+  ];
+  $("body").textContent = parts[tab];
+  $("body").scrollTop = 0;
+  document
+    .querySelectorAll(".tabs button")
+    .forEach((b, i) => b.classList.toggle("active", i === tab));
+}
+$("inspect").onclick = () => {
+  stop();
+  $("detailTitle").textContent = pad(index + 1) + " · " + frames[index].task.title;
+  inspect(0);
+  $("detail").showModal();
+};
+$("close").onclick = () => $("detail").close();
+document.querySelectorAll(".tabs button").forEach((b, i) => (b.onclick = () => inspect(i)));
+show(0);
+
+    </script>
+  </body>
+</html>

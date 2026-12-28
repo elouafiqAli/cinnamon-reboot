@@ -1,0 +1,155 @@
+# Gridworld · The Lantern Run
+
+In Griswold, a fogbound mountain pass separates camp from a signal beacon. The player is the **actor**. **Nooa**, a qilin built on NVIDIA’s NOOA framework, is the advisor. Nooa sees a compact observation and can answer directly or propose TypeScript. The actor sees the proposed actions and the server’s preview before deciding whether to move.
+
+Start with the [comparison of all eight revised runs](runs/compare.html) or the [Thinking Machines replay](runs/inkling-revised/replay.html). The [Inkling 2 Mini and Small results](runs/inkling-revised/README.md) document the observations, scores and the map parsing issue found during the experiment.
+
+The [Neutrino-2 comparison](runs/revisit/replay.html) revisits four selected examples. Switch between **Revised Nooa** and **Recorded Neutrino-2** to compare the same starting position. In **Inspect trace**, select **Briefing & feedback** to see the guide, current facts, question and the evidence returned to the advisor. The [case notes](runs/revisit/README.md) separate the success of the action from the accuracy of the reply. The [separate pickup retest](runs/revisit-pickup/replay.html) shows Nooa correcting an incomplete walk before any steps are committed. The [early trial](runs/revisit-trial/replay.html) preserves the unsuccessful first attempt at the west approach.
+
+The [revised GPU replay](runs/gpu-revised/replay.html) compares the dedicated GPUs. [Results and methodology](runs/gpu-revised/README.md) explain the grading and hardware.
+
+Open the **[partial GPU replay](runs/runpod/replay.html)** for the six historical settings with recorded turns. Read the [results](runs/runpod/README.md) and [Neutrino review](runs/runpod/Neutrino-review.md). The [GPU guide](gpu/README.md) describes the current six-setting plan. The [print example](gpu/print-example.txt) is an actual local GraphQL execution with manually entered TypeScript.
+
+Open **[Inkling-replay.html](Inkling-replay.html)** to compare three recorded live runs. Choose Final, Compact or Baseline to change the run while staying on the same turn. Select **All results** for a clickable task list. **Inspect trace** shows the generated code, GraphQL requests, events, server snapshots, inference input and visible reply, and full turn log. The file works offline. [The comparison](runs/README.md) links to the underlying transcripts and logs.
+
+Open **Griswold.html** from the distribution in a browser for the offline replay. Use the arrow keys, the turn selector or Play. Select a tile to inspect it. **Inspect turn** shows the code, GraphQL operations and variables, events and world state. [The 20 conversations](MISSIONS.md) are also available in text.
+
+## Run locally
+
+Use Node.js 24.2 or newer and Python 3.12 on Linux, macOS or WSL. From the project directory, run the following once.
+
+```sh
+npm ci
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+The supplied cloud workspace already has the dependencies. If you use a different Python environment, set `GRID_PYTHON` to its interpreter path.
+
+| Command | What happens |
+| --- | --- |
+| `npm start` | Generate typed documents, start a fresh local server and open the interactive terminal. |
+| `npm run live` | Start a fresh isolated map, ask the configured model all 20 original questions with up to three requests per turn and automatically execute valid proposals. The default hosted Inkling model incurs inference charges. New output goes to a timestamped JSONL file in `logs/`. |
+| `npm run report:all` | Rebuild the hosted, GPU and combined comparisons from saved evidence, without new inference. |
+| `npm run bench:inkling` | Run the two hosted Inkling 2 sizes sequentially. This consumes Thinking Machines credits. |
+| `npm run report:revised` | Rebuild the revised GPU replay and task and model-call CSVs offline. |
+| `npm run report` | Rebuild the three reviewed transcripts and the comparative replay offline. It uses the recorded logs and verdicts in `runs/`. |
+| `npm run demo` | Run the 20 linked tasks from a fresh map, write JSONL logs and export a portable HTML replay and JSON data in `logs/`. |
+| `npm run server` | Start a standalone loopback server at `http://127.0.0.1:4000/graphql`. Set `PORT` to override. |
+| `GRID_URL=http://127.0.0.1:4000/graphql npm start` | Connect a terminal to that shared world. |
+| `npm run codegen` | Generate the typed GraphQL client documents from the SDL and operations. |
+| `npm test` | Regenerate types, type-check, test the actor and server, run the scripted expedition and check all three model adapters with mock HTTP responses. |
+
+Each server keeps one world in memory. Restart it for a clean map. The standalone server has no authentication and binds to loopback. Keep it local. Each terminal has its own notes, task pointer and conversation history.
+
+## Try the terminal
+
+Enter these lines one at a time. The first task saves camp in the actor’s notes. The next two demonstrate a world update and a collision.
+
+```text
+next
+next
+run
+next
+run
+gql { gridWorld { revision actor { x y } weather objective map } }
+ts const k = entity("brass"); say(k)
+```
+
+* `tasks` lists the inquiries. `next` uses the next authored answer with NOOA’s scripted provider. All code, pathfinding, queries and commits run against the real server. The script assumes the preceding turns have succeeded.
+* `run` commits a previewed turn. `cancel` drops it and its tentative memory. A new proposal replaces the old one. Read-only cells complete immediately and can save notes.
+* `ts <cell>` supplies your own single-line TypeScript. `map` and `world` read the authoritative state.
+* `trace` toggles printed GraphQL requests, variables and responses. Start with `npm start -- --trace` to include startup. `gql <document>` sends a raw one-line GraphQL document immediately, including any mutation. This is a direct actor command.
+* `quit` closes the session. The log path appears at startup.
+
+## Live Inkling inference
+
+Set `THINKER_API_KEY` or `TINKER_API_KEY` in the process environment through your secret manager. The advisor calls Tinker Serving’s OpenAI-compatible chat endpoint with `thinkingmachines/Inkling-2-Mini:peft:262144:serving`. Live calls are metered. Use `GRID_MODEL=inkling-small` for Inkling 2 Small. There is no automatic fallback to another model.
+
+* `ask Can you guide me to the brass key and pick it up?` starts a live turn.
+* `next live` asks Inkling the next campaign question without the scripted solution. This advances the conversation after a successful observation or accepted turn. The model can choose a different plan. Inspect its effect before accepting.
+* `npm start -- --live` also treats unrecognized free text as a live inquiry. `next` remains scripted.
+* The model receives a field guide from the server, a compact observation, up to eight small notes, the two latest plans and outcomes, then the player’s question. Its completion limit is 4,096 tokens. The GraphQL Brief query returns actor, dimensions, revision, weather, objective and up to ten objects selected by ID, type and proximity. Each object is serialized as `[id,kind,x,y,active?]`. Unseen objects can still exist. The local actor uses the complete revision for TypeScript, display and auditing. The full map, complete entity list and previous cells stay out of the normal model request.
+* One extra planning call can use inspection output or fix a rejected cell before a commit. The final speaking call has no way to run actions. The actor never retries a commit. Each batch has a fresh initial world and its own session memory.
+
+Keep sensitive data out of terminal input, world labels and session notes. The local JSONL log records queries, variables, replies, model ID and reported usage, advice, TypeScript, proposed actions, previews, cancellations, committed events and errors. The adapter excludes authorization headers and private model reasoning. Log files are private to the local user and ignored by Git.
+
+## TypeScript CodeAct
+
+The field guide describes the ridge, directions, symbols, collisions, inventory rules and how to operate the gate and beacon. The player sees a natural plan with a public reason and a single TypeScript block when action is needed. A simple question can receive a direct answer.
+
+> The gate is one square east of us. I’ll test the lock with a single step so you can keep the key.
+
+```ts
+move("EAST")
+```
+
+If the server reports a collision, the advisor can now answer from the receipt. For example, “The gate stopped us at (4,3). You still have the brass key.” This is an illustration.
+
+The TypeScript runtime reports top-level bindings, top-level `if` conditions, the last expression, entity and tile lookups, route checks, proposed actions, saved notes and observed event messages. `print(...values)` highlights facts. All cell reads come from the starting snapshot. Authoritative changes are labelled separately. A read or rejected preview can prompt one more decision using the previous public plan, code, output and error. After a commit the final answer uses the actual receipt. If speech fails, the actor keeps the receipt and never replays the action.
+
+Both the terminal and the log retain cell output within the sandbox limits. The advisor receives compact evidence. In particular, printing a long list of entities preserves the short object representation in the follow-up. The last cell has a separate output budget so earlier prints cannot crowd out its result.
+
+### Revisit the Neutrino-2 examples
+
+`npm run revisit:verify` restores and verifies four recorded worlds without inference. For a new run, use an isolated environment with `fermion-research==0.3.43` and start its local CPU server. Run the second command from the project in another terminal.
+
+```sh
+fermion serve neutrino-2 --backend cpu --threads 4 --ctx 8192 --no-spec --host 127.0.0.1 --port 8991
+npm run revisit
+```
+
+The rerun uses thinking off. Tasks 9, 12 and 13 start from the original thinking-on campaign. Task 7 starts from the thinking-off campaign. The replay compares independent cases, with each baseline selected for a specific failure. Earlier writes are replayed into isolated GraphQL servers and verified against the recorded state. The new advisor receives no reference solution. Each run writes a new folder in `logs/`. To rebuild the included comparison use `node src/revisit.ts report runs/revisit`.
+
+To run selected examples only, supply a new destination followed by the case numbers, for example `node src/revisit.ts run logs/gate-example 9 12`. The command `node src/revisit.ts partial runs/revisit-trial` rebuilds the earlier interrupted comparison without model calls.
+
+### Runtime limits
+
+The NOOA strategy in `advisor/nooa_agent.py` validates each proposal. `src/actor.ts` gets a revision-checked snapshot for each turn and passes it to `src/cell.ts`. TypeScript transpiles the cell and QuickJS runs it in a fresh WebAssembly context with an 8 MiB heap and a 150 ms interrupt deadline. Cells can use type annotations. The cell runner checks syntax and validates the resulting action data at runtime. Project source is checked separately with `tsc`.
+
+No Node, filesystem, network or model credentials are exposed to the guest. Use plain synchronous code. Use `say(value)` or `print(...values)` to display output. Local variables expire after the cell. Store JSON in `memory` to retain it. Calls queue up to 32 actions against a fixed snapshot. Observe again for updated information.
+
+| Cell API | Behavior |
+| --- | --- |
+| `say(world.map)`, `say(world.actor)`, `entity("pass")` | Inspect a snapshot or find an entity by ID. |
+| `findEntity("medicine")`, `tile(1,1)` | Return a matching entity or null, or describe the occupancy of a tile. |
+| `memory.home = {x:world.actor.x, y:world.actor.y}` | Remember camp. |
+| `move("EAST")`, `goTo(4,3)` | Attempt a cardinal step or plan a shortest walk with breadth-first search. |
+| `create("parcel","ITEM",0,0)` | Place an ITEM, KEY, WALL, GATE or BEACON on an empty tile. |
+| `checkRoute(4,3)`, `cross("pass")` | Inspect a route without moving, or step twice through an adjacent open gate. The actor rejects queued actions on recognized read-only inquiries. |
+| `pickup("parcel")`, `drop("parcel")` | Take an item underfoot or leave a carried item on an empty tile. |
+| `unlock("pass")`, `light("north")` | Spend a key beside the gate, or spend the wick while standing on the beacon. |
+| `update({weather:"RAIN",objective:"Return to camp"})` | Set either or both fields. Weather can be CLEAR, FOG or RAIN. |
+
+## GraphQL
+
+[The schema](graphql/schema.graphql) and [client operations](graphql/operations.graphql) feed The Guild’s GraphQL Code Generator from inside the TypeScript session. The client uses generated typed documents for Brief, Version, Observe, Map, Preview and Play. Coordinates begin at the top left, with x increasing eastward and y southward. The actor icon can cover an object. Query `entities` to see what is underneath.
+
+```graphql
+query Survey {
+  gridWorld {
+    name width height revision weather objective map
+    actor { x y inventory { id kind } }
+    entities { id kind x y active }
+  }
+  gridMap
+}
+```
+
+This mutation is for a fresh map. Use the revision from the latest query. To simulate first, use the same arguments with the `preview` field of a query.
+
+```graphql
+mutation FirstTurn {
+  play(expectedRevision: 0, actions: [
+    { verb: UPDATE, weather: FOG }
+    { verb: CREATE, kind: ITEM, id: "wick", x: 1, y: 1 }
+    { verb: GOTO, x: 1, y: 1 }
+    { verb: PICKUP, id: "wick" }
+  ]) {
+    events { outcome message x y }
+    world { revision map actor { x y inventory { id } } }
+  }
+}
+```
+
+A stale revision or invalid action rejects the entire `play` batch. A collision is an observable event, leaves the actor in place and allows later actions in the same batch. Each committed batch increments the revision once. A preview uses the same rules and leaves the server unchanged.

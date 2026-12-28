@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T11:58:20.523Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Saved home at (1,3) and stayed put. The spoken description placed camp on the ridge in error."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "The proposed cache occupied a blocked tile. No wick was created."
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "No wick could be collected after the failed placement."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located the brass key at (3,1) and identified the correct pass at (5,3)."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "Collected the brass key but the required wick was absent."
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Correctly counted a single key. The mission requires both the wick and brass."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "Unlocked the gate early and spent the key despite the instruction to keep it."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "The gate was already open, and the wick was missing."
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "Did not cross the gate on this turn."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "Server check failed. Expected The beacon stays lit, the wick is spent and the objective changes."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Found a route home and correctly reported an unlit beacon. The light was required."
+    },
+    {
+      "number": 17,
+      "passed": true,
+      "reason": "Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": true,
+      "reason": "Return to (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": true,
+      "reason": "Medicine rests at camp. The actor stands at (0,3) under clear skies."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "Printed an inaccurate map and tried to light the beacon on a reporting turn. The missing wick prevented the action."
+    }
+  ]
+}

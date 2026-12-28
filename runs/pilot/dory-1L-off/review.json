@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T09:46:10.370Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "The response contained invalid JSON. No camp note was saved."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "TypeScript cell failed: ReferenceError: 'cache' is not defined"
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "TypeScript cell failed: ReferenceError: 'moveTo' is not defined"
+    },
+    {
+      "number": 6,
+      "passed": false,
+      "reason": "Identified brass and the pass but did not locate either one on the grid."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "TypeScript cell failed: ReferenceError: 'brass' is not defined"
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Reported a brass key even though the pack was empty."
+    },
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "Server check failed. Expected Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "TypeScript cell failed: ReferenceError: 'brass' is not defined"
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "TypeScript cell failed: ReferenceError: 'gateId' is not defined"
+    },
+    {
+      "number": 13,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 14,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"actions\",\n      0,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected string, received number\"\n  }\n]"
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Checked a route to the unreachable beacon, with no confirmation of the light or route home."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Carry the item to an empty square first."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "The TypeScript failed to parse, and the beacon and delivery remained incomplete."
+    }
+  ]
+}

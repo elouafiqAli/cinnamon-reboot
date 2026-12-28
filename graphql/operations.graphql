@@ -1,0 +1,84 @@
+fragment State on World {
+  name
+  width
+  height
+  revision
+  weather
+  objective
+  map
+  actor {
+    x
+    y
+    inventory {
+      id
+      kind
+    }
+  }
+  entities {
+    id
+    kind
+    x
+    y
+    active
+  }
+}
+fragment Receipt on Turn {
+  events {
+    outcome
+    message
+    x
+    y
+  }
+  world {
+    ...State
+  }
+}
+query Observe {
+  gridWorld {
+    ...State
+  }
+}
+query Map {
+  gridMap
+}
+query Preview($rev: Int!, $actions: [ActionInput!]!) {
+  preview(expectedRevision: $rev, actions: $actions) {
+    ...Receipt
+  }
+}
+mutation Play($rev: Int!, $actions: [ActionInput!]!) {
+  play(expectedRevision: $rev, actions: $actions) {
+    ...Receipt
+  }
+}
+
+query Brief($ids: [ID!]!, $kinds: [Kind!]!) {
+  fieldGuide
+  gridWorld {
+    name
+    width
+    height
+    revision
+    objective
+    weather
+    actor {
+      x
+      y
+      inventory {
+        id
+        kind
+      }
+    }
+  }
+  focus(ids: $ids, kinds: $kinds) {
+    id
+    kind
+    x
+    y
+    active
+  }
+}
+
+query Version {
+  revision
+}

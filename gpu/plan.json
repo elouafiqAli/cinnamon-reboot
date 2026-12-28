@@ -1,0 +1,38 @@
+[
+  {
+    "model": "dory",
+    "loops": 4,
+    "thinking": "on",
+    "turns": 20
+  },
+  {
+    "model": "dory",
+    "loops": 4,
+    "thinking": "off",
+    "turns": 20
+  },
+  {
+    "model": "dory",
+    "loops": 3,
+    "thinking": "on",
+    "turns": 20
+  },
+  {
+    "model": "dory",
+    "loops": 3,
+    "thinking": "off",
+    "turns": 20
+  },
+  {
+    "model": "neutrino-2",
+    "loops": null,
+    "thinking": "on",
+    "turns": 20
+  },
+  {
+    "model": "neutrino-2",
+    "loops": null,
+    "thinking": "off",
+    "turns": 20
+  }
+]

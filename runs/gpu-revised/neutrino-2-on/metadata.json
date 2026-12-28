@@ -1,0 +1,27 @@
+{
+  "model": "neutrino-2",
+  "loops": null,
+  "thinking": "on",
+  "gpu": "NVIDIA A40, 46068, 595.112.13",
+  "allocatedMiB": 22565,
+  "command": [
+    "/workspace/gridworld/gpu/.cache/fermion/bin/fermion",
+    "serve",
+    "neutrino-2",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8991",
+    "--parallel",
+    "1",
+    "--backend",
+    "cuda",
+    "--ctx",
+    "8192",
+    "--no-spec"
+  ],
+  "thinkingBudget": 2048,
+  "outputLimit": 4096,
+  "context": 8192,
+  "seconds": 149.85
+}

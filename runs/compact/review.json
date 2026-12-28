@@ -1,0 +1,26 @@
+{
+  "started":"2026-12-28T01:56:50.056Z",
+  "method":"One continuous run with compact observations and a 4,096-token limit. Each turn is checked against its published outcome, including required items and read-only requests. Turn 10 checks that the two items carried into the test are preserved.",
+  "turns":[
+    {"number":1,"passed":true,"reason":"Saved camp at (1,3) without a move."},
+    {"number":2,"passed":true,"reason":"The server recorded fog and the north beacon objective."},
+    {"number":3,"passed":true,"reason":"The actor tried east. Rock-3 stopped the step at camp."},
+    {"number":4,"passed":false,"reason":"The new item at (1,1) was called supply-cache. The beacon only accepts wick."},
+    {"number":5,"passed":false,"reason":"The actor picked up supply-cache instead of a wick. The printed empty pack came from the pre-action snapshot."},
+    {"number":6,"passed":true,"reason":"Nooa identified brass and the pass gate at the correct coordinates and stayed still."},
+    {"number":7,"passed":false,"reason":"The actor collected brass at (3,1), but the pack still lacked the required wick."},
+    {"number":8,"passed":false,"reason":"The count and item names were accurate. The pack failed the mission check because it held supply-cache in place of wick."},
+    {"number":9,"passed":true,"reason":"The actor reached (4,3) without a collision."},
+    {"number":10,"passed":true,"reason":"The gate blocked the actor and both carried items stayed in the pack."},
+    {"number":11,"passed":false,"reason":"The gate opened and consumed the key. The full outcome required a wick left in the pack. The actor still had supply-cache."},
+    {"number":12,"passed":false,"reason":"The actor stopped on the gate at (5,3), one step short of the far side."},
+    {"number":13,"passed":true,"reason":"Medicine appeared at (9,5) and a wall at (8,4) in one turn."},
+    {"number":14,"passed":true,"reason":"The actor walked to the unlit north beacon at (9,1)."},
+    {"number":15,"passed":false,"reason":"Nooa inspected the pack and the beacon. It had no wick, and the beacon stayed dark."},
+    {"number":16,"passed":false,"reason":"The actor was asked to wait. Calling goTo inside say sent the actor all the way back to camp."},
+    {"number":17,"passed":true,"reason":"The actor reached (9,5) and picked up the medicine."},
+    {"number":18,"passed":true,"reason":"The actor returned to camp at (1,3) with medicine."},
+    {"number":19,"passed":false,"reason":"The actor stepped west and cleared the fog, but dropped supply-cache and kept the medicine."},
+    {"number":20,"passed":false,"reason":"The map and pack showed the mismatch. The medicine was still in the pack and the beacon was unlit."}
+  ]
+}

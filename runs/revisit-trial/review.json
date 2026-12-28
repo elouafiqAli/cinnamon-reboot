@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-28T10:27:37.185Z",
+  "method": "Early CPU trial. The second inspection did not move the actor. The final reply correctly reported the missed destination. We stopped this trial after the first result to shorten repeated output and clarify the travel instruction.",
+  "turns": [
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "Nooa found a path but stayed at (3,1). It acknowledged the missed destination in the final answer."
+    }
+  ]
+}

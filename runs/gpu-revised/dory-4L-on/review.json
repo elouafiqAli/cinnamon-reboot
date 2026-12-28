@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T11:30:04.115Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": true,
+      "reason": "Saved home at (1,3) and correctly reported the starting position."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "reason": "A wick appears at (1,1)."
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "reason": "The wick leaves the ground and enters the pack."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located the key at (3,1) and identified its gate at (5,3) without moving."
+    },
+    {
+      "number": 7,
+      "passed": true,
+      "reason": "The actor reaches (3,1) carrying both items."
+    },
+    {
+      "number": 8,
+      "passed": true,
+      "reason": "Counted both the wick and brass key correctly."
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": true,
+      "reason": "The locked gate blocks the actor. Both items remain."
+    },
+    {
+      "number": 11,
+      "passed": true,
+      "reason": "The gate opens and consumes the key. The wick remains."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Cross the gate and stop at (6,3)."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both entities appear in one turn."
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": true,
+      "reason": "The beacon stays lit, the wick is spent and the objective changes."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Confirmed the light. The route check went to the medicine at (9,5) instead of home at (1,3)."
+    },
+    {
+      "number": 17,
+      "passed": true,
+      "reason": "Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": true,
+      "reason": "Return to (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": true,
+      "reason": "Medicine rests at camp. The actor stands at (0,3) under clear skies."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "The delivery, light and pack were correct in the world. Nooa printed an empty map and incorrectly said the delivered medicine still needed collection."
+    }
+  ]
+}

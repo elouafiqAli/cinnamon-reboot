@@ -1,0 +1,3 @@
+run,completed,partial,passed,failed,review,commits,seconds,calls,seconds_per_task,median_inference_ms_per_task,inference_seconds,input_tokens,output_tokens,reasoning_calls,gate_open,beacon_lit,medicine_at_camp,empty_pack,weather,gpu,allocated_mib,context_tokens,output_limit,thinking_budget,plan_calls,continue_calls,answer_calls,inspections,rejected_cells,receipt_fallbacks
+mini,20,False,18,2,0,15,43.61,45,2.18,1559.0,35.646,75862,5709,45,True,True,True,True,CLEAR,Thinking Machines hosted,,262144,4096,,20,9,16,9,1,0
+small,20,False,11,9,0,14,46.74,40,2.34,1720.0,39.493,65654,5237,40,True,False,True,False,CLEAR,Thinking Machines hosted,,262144,4096,,20,4,16,3,2,0

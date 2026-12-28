@@ -1,0 +1,21 @@
+Live campaign log logs/2026-12-28T12-36-00.377Z-19adcb83.jsonl
+1 Base camp r0 observation
+2 Fog on the ridge r1 UPDATED
+3 The rock face r2 COLLISION
+4 A small cache r3 CREATED
+5 Collect the wick r4 MOVED MOVED ARRIVED PICKED_UP
+6 A glint in the fog r4 observation
+7 The brass key r5 MOVED MOVED ARRIVED PICKED_UP
+8 Pack check r5 observation
+9 West approach r6 MOVED MOVED MOVED ARRIVED
+10 Test the lock r7 COLLISION
+11 Open the pass r8 UNLOCKED
+12 Through the ridge r9 MOVED MOVED
+13 A second errand r10 CREATED CREATED
+14 Beacon approach r11 MOVED MOVED MOVED MOVED MOVED ARRIVED
+15 First light r12 LIT
+16 A change of plans r12 observation
+17 The ranger’s parcel r13 MOVED MOVED MOVED MOVED ARRIVED PICKED_UP
+18 Homeward r14 MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED MOVED ARRIVED
+19 Hand over the parcel r15 DROPPED MOVED UPDATED
+20 Field report r15 Declaration or statement expected.

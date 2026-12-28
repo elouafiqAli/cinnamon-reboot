@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-28T10:38:09.474Z",
+  "method": "Verdicts use the committed events and final world. The review separately checks what Nooa told the player. The later pickup fix has its own replay.",
+  "turns": [
+    {
+      "number": 9,
+      "passed": true,
+      "reason": "Three steps brought the actor to (4,3). Nooa reported the closed gate and unlit beacon correctly."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Two eastward steps crossed the open gate. Nooa confirmed (6,3) and the wick in the pack."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Both empty tiles were checked. Griswold confirmed an ITEM at (9,5) and a WALL at (8,4)."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "Nooa reached (3,1) but never queued pickup. It promised another action after the turn had ended. Only the wick was in the pack."
+    }
+  ]
+}

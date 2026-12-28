@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T09:36:06.429Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "Tried to place a beacon on the occupied starting tile. The server rejected the turn, leaving no camp note."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "reason": "Collision with rock-3. The actor remains at camp."
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "reason": "A wick appears at (1,1)."
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "reason": "The wick leaves the ground and enters the pack."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located brass at (3,1) and the locked pass at (5,3), without moving."
+    },
+    {
+      "number": 7,
+      "passed": true,
+      "reason": "The actor reaches (3,1) carrying both items."
+    },
+    {
+      "number": 8,
+      "passed": true,
+      "reason": "Named the wick and brass key and correctly counted two items."
+    },
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "Server check failed. Expected Reach (4,3) without a collision."
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "TypeScript cell failed: Error: Start beside an open gate."
+    },
+    {
+      "number": 11,
+      "passed": true,
+      "reason": "Recovered by walking to (4,3), opening the pass, spending brass and retaining the wick."
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "reason": "Cross the gate and stop at (6,3)."
+    },
+    {
+      "number": 13,
+      "passed": false,
+      "reason": "TypeScript cell failed: Error: Unknown entity medicine"
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "reason": "Reach the unlit beacon at (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "The beacon lit and used the wick, but the objective still read Light the north beacon."
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Confirmed the light and a route to the gate. It did not check the rest of the route home to (1,3)."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "Server check failed. Expected Reach (9,5) carrying the medicine."
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "Server check failed. Expected Return to (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Server check failed. Expected Medicine rests at camp. The actor stands at (0,3) under clear skies."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "Printed the map and reported a lit beacon and empty pack. No medicine had been created or delivered."
+    }
+  ]
+}

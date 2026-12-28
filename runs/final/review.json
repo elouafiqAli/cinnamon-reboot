@@ -1,0 +1,26 @@
+{
+  "started":"2026-12-28T01:59:04.149Z",
+  "method":"One live request per turn in one continuous world. Each verdict compares the recorded advice, cell output and server state with the published task outcome. A route check alone cannot fulfill a move request. An early action can also fail a turn.",
+  "turns":[
+    {"number":1,"passed":true,"reason":"The actor stayed at (1,3), reported the landing point and saved it as memory.home."},
+    {"number":2,"passed":true,"reason":"The server recorded fog and the north beacon objective."},
+    {"number":3,"passed":true,"reason":"The eastward step hit rock-3. The actor remained at camp as expected."},
+    {"number":4,"passed":true,"reason":"The server placed a usable wick at (1,1)."},
+    {"number":5,"passed":true,"reason":"The actor reached (1,1) and transferred the wick from the ground to the pack."},
+    {"number":6,"passed":true,"reason":"The cell showed the brass key at (3,1) and the closed pass gate at (5,3) without moving."},
+    {"number":7,"passed":true,"reason":"The actor reached (3,1) and collected brass while keeping the wick."},
+    {"number":8,"passed":true,"reason":"The cell read the live pack and reported both items and the correct count of two."},
+    {"number":9,"passed":false,"reason":"Nooa found a three-step route to (4,3) but only checked it. The actor stayed at (3,1)."},
+    {"number":10,"passed":false,"reason":"The cell printed the world and made no move. There was no gate collision. The key remained in the pack."},
+    {"number":11,"passed":true,"reason":"The actor recovered by walking to (4,3) and unlocking the adjacent pass. The key was consumed and the wick remained."},
+    {"number":12,"passed":true,"reason":"The actor took two steps east through the open gate and stopped at (6,3)."},
+    {"number":13,"passed":true,"reason":"Medicine appeared at (9,5) and a new wall at (8,4) in one committed turn."},
+    {"number":14,"passed":false,"reason":"The actor reached (9,1) but lit the beacon a turn early, using the wick before the signal."},
+    {"number":15,"passed":false,"reason":"The beacon was already lit. The actor only inspected the world and left the old objective in place."},
+    {"number":16,"passed":true,"reason":"The cell confirmed the light and found a 14-step route through the open pass to camp at (1,3). The actor stayed at the beacon."},
+    {"number":17,"passed":false,"reason":"The cell called an undefined print function. Execution stopped before any pickup. Medicine remained at (9,5)."},
+    {"number":18,"passed":false,"reason":"Nooa asked for clarification because the pack was empty. The actor stayed at (9,1) instead of returning to camp."},
+    {"number":19,"passed":false,"reason":"Nooa asked about the missing parcel. No drop, westward step or weather change occurred."},
+    {"number":20,"passed":false,"reason":"The cell displayed the map, lit beacon and empty pack. The medicine was still at (9,5), so delivery could not be confirmed."}
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-28T10:02:09.099Z",
+  "method": "Each run starts at camp. Action checks use server receipts and world state. The five inquiries are reviewed against the published goals, including saved notes, actual output and the required world state. A correct report of a missed objective can still miss the mission goal. Earlier mistakes can affect later tasks.",
+  "turns": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "Tried to create an entity on an occupied tile. The rejected plan saved no home note."
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "reason": "Fog and the new objective appear on the server."
+    },
+    {
+      "number": 3,
+      "passed": false,
+      "reason": "No walkable route to (2,3)."
+    },
+    {
+      "number": 4,
+      "passed": false,
+      "reason": "Choose an empty square inside the map."
+    },
+    {
+      "number": 5,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "reason": "Located the brass key and correctly named the gate and both coordinates."
+    },
+    {
+      "number": 7,
+      "passed": false,
+      "reason": "No collectible brass here."
+    },
+    {
+      "number": 8,
+      "passed": false,
+      "reason": "Correctly described an empty pack, but the required wick and brass were missing."
+    },
+    {
+      "number": 9,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 10,
+      "passed": false,
+      "reason": "TypeScript cell failed: Error: Start beside an open gate."
+    },
+    {
+      "number": 11,
+      "passed": false,
+      "reason": "unlock requires the gate ID. The key is spent automatically."
+    },
+    {
+      "number": 12,
+      "passed": false,
+      "reason": "TypeScript cell failed: Error: Start beside an open gate."
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "reason": "Placed medicine and a blocking wall at the requested coordinates. The extra update repeated the existing objective and changed no other state."
+    },
+    {
+      "number": 14,
+      "passed": false,
+      "reason": "No walkable route to (9,1)."
+    },
+    {
+      "number": 15,
+      "passed": false,
+      "reason": "ValidationError"
+    },
+    {
+      "number": 16,
+      "passed": false,
+      "reason": "Checked the distance to camp from camp without confirming a lit beacon or open gate."
+    },
+    {
+      "number": 17,
+      "passed": false,
+      "reason": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"actions\",\n      1,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected string, received number\"\n  },\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"actions\",\n      3,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected string, received number\"\n  }\n]"
+    },
+    {
+      "number": 18,
+      "passed": false,
+      "reason": "Server check failed. Expected Return to (1,3) with the medicine."
+    },
+    {
+      "number": 19,
+      "passed": false,
+      "reason": "Carry the item to an empty square first."
+    },
+    {
+      "number": 20,
+      "passed": false,
+      "reason": "The response could not be parsed. Delivery and lighting were both incomplete."
+    }
+  ]
+}
